@@ -71,8 +71,9 @@ When the user's local day is over, the day gets an outcome: for each planned tas
 - A day that is reset: tasks removed by the reset are not dropped; the fresh copies count from then on.
 - The user never opens the app on a day: the day still gets an outcome (planned tasks dropped, or no plan).
 - Daylight-saving changes: the local day is 23 or 25 hours long; outcomes still cover the whole local day.
-- Time zone changes mid-day: the day being lived keeps its date; the new zone applies from the next day.
+- Time zone changes mid-day: days already stored keep their dates; the new zone applies from the moment it is received, so "today" always matches the device's date.
 - Two devices with different time zones: the most recent one wins.
+- Days before the account was created have no outcome (they are not "no plan" days).
 
 ## Requirements *(mandatory)*
 
@@ -91,7 +92,7 @@ When the user's local day is over, the day gets an outcome: for each planned tas
 
 ### Key Entities
 
-- **User time zone**: the user's latest known time zone and when it was last seen.
+- **User time zone**: the user's latest known time zone.
 - **Activity record**: one plan change: kind, task, day, time, actor (user/Buddy), task name at that moment.
 - **Day outcome**: one finished local day of one user: done tasks, dropped tasks, or no plan.
 - **Routine item link**: on a daily task, which routine item it was copied from, if any.
@@ -100,7 +101,7 @@ When the user's local day is over, the day gets an outcome: for each planned tas
 
 ### Measurable Outcomes
 
-- **SC-001**: For every day in the last 90 days, the day's outcome matches what the user saw on the Today page at the end of that day, in 100% of a scripted 14-day test.
+- **SC-001**: For every finished day in range, the day's outcome matches that day's saved tasks (done or not done, removed tasks excluded), in 100% of a scripted 7-day test.
 - **SC-002**: A user in UTC+7 sees the Today page move to the new date at their local midnight, with the server in UTC.
 - **SC-003**: A routine item skipped on 3 of the last 7 days is reported with exactly 3 drops.
 - **SC-004**: Every change made by Buddy is told apart from the user's own changes, with 0 mislabelled records in the scripted test.
@@ -109,6 +110,7 @@ When the user's local day is over, the day gets an outcome: for each planned tas
 ## Assumptions
 
 - Dev phase: history starts empty; no backfill of past days.
+- A "visit" (FR-001) is signing in, opening or reloading the app, and returning to its tab.
 - The device's reported time zone is trusted; it only affects the user's own data.
 - Ownership checks on routine endpoints (bug-0002) and one daily plan per user and date (B015) are fixed after E002, for backend production v1. Until then this feature assumes one plan per user and date.
 - Buddy's use of this history is out of scope here (F021, F023). There is no screen for raw history.
