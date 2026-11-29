@@ -121,7 +121,7 @@
 - [X] T037 [BE] `./gradlew build -PtestDb=postgres` green.
 - [X] T038 [BE] Check SC-005: run `DailyRoutineComponentTest` and `TaskChangesComponentTest` on Postgres on `main` and on this branch, 3 runs each; the branch's median must be within 10% (else batch the record inserts, e.g. `hibernate.jdbc.batch_size`). Note the result in the PR. **Result (Postgres, 3 runs each, summed test time of both classes): main 6.8–7.1 s, branch 6.4–6.7 s, no slowdown.**
 - [X] T039 [FE] Update `ui-personal-routine-manager/CLAUDE.md` (time zone sync at session start and on tab visible; Today follows local midnight); run `pnpm build && pnpm lint && pnpm test` and `pnpm test:e2e -- today-board`.
-- [ ] T040 [ROOT] After BE and FE merge, update the submodule pointers on the root branch and run [quickstart.md](quickstart.md) manual checks 1–3.
+- [X] T040 [ROOT] After BE and FE merge, update the submodule pointers on the root branch and run [quickstart.md](quickstart.md) manual checks 1–3.
 
 ---
 
