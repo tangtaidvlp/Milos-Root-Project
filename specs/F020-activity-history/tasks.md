@@ -56,12 +56,12 @@
 
 ### Frontend (FE, parallel with all BE work)
 
-- [ ] T014 [P] [US1] [FE] `fe/src/lib/timeZone.ts`: `deviceTimeZone()` (`Intl.DateTimeFormat().resolvedOptions().timeZone`, `''` → `null`) and `shouldSendTimeZone(current, lastSent)`; unit tests `fe/src/lib/timeZone.test.ts`.
-- [ ] T015 [US1] [FE] `saveTimeZone(userId, timeZone)` in `fe/src/features/settings/api/userSettings.ts`: `PUT /api/v1/users/${userId}/time-zone` with `{ timeZone }` via `apiRequest`.
-- [ ] T016 [US1] [FE] `fe/src/features/settings/hooks/useTimeZoneSync.ts`: `syncTimeZone(userId)` (sends when `shouldSendTimeZone`, remembers the value only on success, logs and swallows errors), `resetTimeZoneSync()`, and `useTimeZoneSync(userId)` (on `visibilitychange` → visible, calls `syncTimeZone`). Unit tests `useTimeZoneSync.test.ts` with `vi.mock('../api/userSettings.ts')`: sends once, skips unchanged, resends after device zone change, retries after a failed send, resets on `resetTimeZoneSync`.
-- [ ] T017 [US1] [FE] `fe/src/features/auth/hooks/useAuthSession.ts`: in `startSession` await `syncTimeZone(id)` in parallel with `fetchOnboardingStatus` before the user is set; call `resetTimeZoneSync()` on sign-out and when the refresh fails; call `useTimeZoneSync(user?.id)` inside `useAuthSession` (it owns the user). Update `useAuthSession.test.ts`.
-- [ ] T018 [P] [US1] [FE] `fe/src/features/daily/hooks/useSelectedDate.ts`: export pure `followToday(selected, previousToday, currentToday)` (moves to the new today only when `selected === previousToday`); re-read today on a timer to the next local midnight and on `visibilitychange`. Tests in `useSelectedDate.test.ts` (on today → follows; on another date → stays).
-- [ ] T019 [US1] [FE] `fe/e2e/today-board.spec.ts`: new test with `test.use({ timezoneId: 'Pacific/Kiritimati' })`: after sign-in the app sent `PUT …/time-zone` with `Pacific/Kiritimati`, and Today shows the device-local date with the routine's tasks. **Needs BE T009 + T011.**
+- [X] T014 [P] [US1] [FE] `fe/src/lib/timeZone.ts`: `deviceTimeZone()` (`Intl.DateTimeFormat().resolvedOptions().timeZone`, `''` → `null`) and `shouldSendTimeZone(current, lastSent)`; unit tests `fe/src/lib/timeZone.test.ts`.
+- [X] T015 [US1] [FE] `saveTimeZone(userId, timeZone)` in `fe/src/features/settings/api/userSettings.ts`: `PUT /api/v1/users/${userId}/time-zone` with `{ timeZone }` via `apiRequest`.
+- [X] T016 [US1] [FE] `fe/src/features/settings/hooks/useTimeZoneSync.ts`: `syncTimeZone(userId)` (sends when `shouldSendTimeZone`, remembers the value only on success, logs and swallows errors), `resetTimeZoneSync()`, and `useTimeZoneSync(userId)` (on `visibilitychange` → visible, calls `syncTimeZone`). Unit tests `useTimeZoneSync.test.ts` with `vi.mock('../api/userSettings.ts')`: sends once, skips unchanged, resends after device zone change, retries after a failed send, resets on `resetTimeZoneSync`.
+- [X] T017 [US1] [FE] `fe/src/features/auth/hooks/useAuthSession.ts`: in `startSession` await `syncTimeZone(id)` in parallel with `fetchOnboardingStatus` before the user is set; call `resetTimeZoneSync()` on sign-out and when the refresh fails; call `useTimeZoneSync(user?.id)` inside `useAuthSession` (it owns the user). Update `useAuthSession.test.ts`.
+- [X] T018 [P] [US1] [FE] `fe/src/features/daily/hooks/useSelectedDate.ts`: export pure `followToday(selected, previousToday, currentToday)` (moves to the new today only when `selected === previousToday`); re-read today on a timer to the next local midnight and on `visibilitychange`. Tests in `useSelectedDate.test.ts` (on today → follows; on another date → stays).
+- [X] T019 [US1] [FE] `fe/e2e/today-board.spec.ts`: new test with `test.use({ timezoneId: 'Pacific/Kiritimati' })`: after sign-in the app sent `PUT …/time-zone` with `Pacific/Kiritimati`, and Today shows the device-local date with the routine's tasks. **Needs BE T009 + T011.**
 
 **Checkpoint**: US1 done on both sides.
 
@@ -120,7 +120,7 @@
 - [X] T036 [P] [BE] Update `ms-personal-routine-manager/CLAUDE.md`: user time zone + "today" rule, activity history (kinds, actor, recorder), day outcomes endpoint, routine item link, 15-min sweep, retention, `db/F020-activity-history.sql` in the schema list, new endpoints in the table.
 - [X] T037 [BE] `./gradlew build -PtestDb=postgres` green.
 - [X] T038 [BE] Check SC-005: run `DailyRoutineComponentTest` and `TaskChangesComponentTest` on Postgres on `main` and on this branch, 3 runs each; the branch's median must be within 10% (else batch the record inserts, e.g. `hibernate.jdbc.batch_size`). Note the result in the PR. **Result (Postgres, 3 runs each, summed test time of both classes): main 6.8–7.1 s, branch 6.4–6.7 s, no slowdown.**
-- [ ] T039 [FE] Update `ui-personal-routine-manager/CLAUDE.md` (time zone sync at session start and on tab visible; Today follows local midnight); run `pnpm build && pnpm lint && pnpm test` and `pnpm test:e2e -- today-board`.
+- [X] T039 [FE] Update `ui-personal-routine-manager/CLAUDE.md` (time zone sync at session start and on tab visible; Today follows local midnight); run `pnpm build && pnpm lint && pnpm test` and `pnpm test:e2e -- today-board`.
 - [ ] T040 [ROOT] After BE and FE merge, update the submodule pointers on the root branch and run [quickstart.md](quickstart.md) manual checks 1–3.
 
 ---
