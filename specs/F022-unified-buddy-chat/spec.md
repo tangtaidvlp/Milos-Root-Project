@@ -83,7 +83,7 @@ If Buddy changes data but cannot finish its reply, the user is told what was cha
 ### Edge Cases
 
 - A very long conversation: older messages are summarised; Buddy still knows its recent changes (F021).
-- Two tabs open: both show the same conversation; new messages appear after a refresh of the panel at the latest.
+- Two tabs open: both show the same conversation; messages sent in the other tab appear after a page reload at the latest.
 - Signed out with the panel open: the panel closes and the conversation is not shown to the next user on the device.
 - Rate limit reached: the user sees when they can send again, as today.
 
