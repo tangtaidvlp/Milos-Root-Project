@@ -38,9 +38,9 @@
 
 ### Frontend (contract first)
 
-- [ ] T008 [P] [FE] `bc/api/buddyCheckIn.ts`: `postCheckIn(userId)` (POST `/api/v1/users/{userId}/buddy/check-in`, body `{localTime: currentLocalTime()}`, via `apiRequest`), pure `parseCheckInResponse(raw)` → `{posted: true, message} | {posted: false}` (bad shape → not posted). Unit test `bc/api/buddyCheckIn.test.ts` (posted, not posted, malformed message, missing fields).
-- [ ] T009 [P] [FE] `bc/utils/buddyMessages.ts`: `publishBuddyMessage(msg)`, `subscribeBuddyMessages(fn)` → unsubscribe, hook `useBuddyMessages(handler)` (latest handler via ref), pure `appendIfNew(thread, msg)` (no-op when that `seq` is present; keeps seq order). Unit test `buddyMessages.test.ts`.
-- [ ] T010 [P] [FE] Settings: `fe/src/features/settings/types/settings.ts` (`morningCheckIn: boolean`), `fe/src/features/settings/utils/settingsSchema.ts` (definition, default `true`, normalize: boolean else `true`); cases in `settingsSchema.test.ts`.
+- [X] T008 [P] [FE] `bc/api/buddyCheckIn.ts`: `postCheckIn(userId)` (POST `/api/v1/users/{userId}/buddy/check-in`, body `{localTime: currentLocalTime()}`, via `apiRequest`), pure `parseCheckInResponse(raw)` → `{posted: true, message} | {posted: false}` (bad shape → not posted). Unit test `bc/api/buddyCheckIn.test.ts` (posted, not posted, malformed message, missing fields).
+- [X] T009 [P] [FE] `bc/utils/buddyMessages.ts`: `publishBuddyMessage(msg)`, `subscribeBuddyMessages(fn)` → unsubscribe, hook `useBuddyMessages(handler)` (latest handler via ref), pure `appendIfNew(thread, msg)` (no-op when that `seq` is present; keeps seq order). Unit test `buddyMessages.test.ts`.
+- [X] T010 [P] [FE] Settings: `fe/src/features/settings/types/settings.ts` (`morningCheckIn: boolean`), `fe/src/features/settings/utils/settingsSchema.ts` (definition, default `true`, normalize: boolean else `true`); cases in `settingsSchema.test.ts`.
 
 **Checkpoint**: foundation ready on both sides.
 
@@ -72,13 +72,13 @@
 
 ### Frontend
 
-- [ ] T023 [US1] [FE] `bc/hooks/useMorningCheckIn.ts` per [ui-check-in.md § Trigger](contracts/ui-check-in.md): `useMorningCheckIn(userId, onPosted)`; module-level last key `userId|deviceDate`; request on mount; `visibilitychange` → visible with a new date → `await syncTimeZone(...)` then request; errors swallowed; result applied even after a StrictMode remount.
-- [ ] T024 [US1] [FE] Test `bc/hooks/useMorningCheckIn.test.ts` (`vi.mock('../api/buddyCheckIn.ts')`): one request on mount; StrictMode → still one; posted → `onPosted(message)` once; not posted or rejected → no call, no throw; visible same date → no request; visible new date → `syncTimeZone` then request; other user id → new request.
-- [ ] T025 [US1] [FE] `bc/components/BuddyChat.tsx`: `useBuddyMessages` → `appendIfNew` into the thread; a message published while the first history page is loading is kept and merged with `appendIfNew` after it loads (no loss, no duplicate). `bc/components/BuddyPanel.tsx`: `openBuddy({auto: true})` path — no focus move on wide; on ≤ 760 px focus "Close Buddy".
-- [ ] T026 [US1] [FE] `fe/src/components/layout/AppShell.tsx`: `useMorningCheckIn(user.id, msg => { publishBuddyMessage(msg); openBuddy({auto: true}) })`.
-- [ ] T027 [US1] [FE] `bc/components/BuddyPanel.test.tsx` cases: auto-open shows the published check-in in the `log`, focus unchanged (wide); phone width → focus on "Close Buddy"; chat already open with history containing seq 41 + publish seq 41 → shown once; publish seq 42 → appended; publish seq 42 while the history request is pending (history without it) → shown once after load.
-- [ ] T028 [US1] [FE] `pnpm lint && pnpm test` green.
-- [ ] T029 [US1] [FE] `fe/e2e/helpers.ts`: `registerAndOnboard` starts `page.waitForResponse('**/buddy/check-in')` before clicking "Ready to roll", then closes the panel if it opened (option `{ keepCheckIn: true }` skips the close). `signIn` is unchanged (onboarded users signing in again the same day get no second check-in). New `fe/e2e/morning-check-in.spec.ts` part 1: fresh user with `keepCheckIn` → panel opens by itself on Today with Buddy's welcome (≤ 5 s), focus not in "Message Buddy"; reply "hello" → echo reply; reload → panel closed, open → exactly one check-in in the thread; 390 px viewport (second fresh user) → panel full screen, focus on "Close Buddy". All existing journeys still pass. **Needs BE T020.**
+- [X] T023 [US1] [FE] `bc/hooks/useMorningCheckIn.ts` per [ui-check-in.md § Trigger](contracts/ui-check-in.md): `useMorningCheckIn(userId, onPosted)`; module-level last key `userId|deviceDate`; request on mount; `visibilitychange` → visible with a new date → `await syncTimeZone(...)` then request; errors swallowed; result applied even after a StrictMode remount.
+- [X] T024 [US1] [FE] Test `bc/hooks/useMorningCheckIn.test.ts` (`vi.mock('../api/buddyCheckIn.ts')`): one request on mount; StrictMode → still one; posted → `onPosted(message)` once; not posted or rejected → no call, no throw; visible same date → no request; visible new date → `syncTimeZone` then request; other user id → new request.
+- [X] T025 [US1] [FE] `bc/components/BuddyChat.tsx`: `useBuddyMessages` → `appendIfNew` into the thread; a message published while the first history page is loading is kept and merged with `appendIfNew` after it loads (no loss, no duplicate). `bc/components/BuddyPanel.tsx`: `openBuddy({auto: true})` path — no focus move on wide; on ≤ 760 px focus "Close Buddy".
+- [X] T026 [US1] [FE] `fe/src/components/layout/AppShell.tsx`: `useMorningCheckIn(user.id, msg => { publishBuddyMessage(msg); openBuddy({auto: true}) })`.
+- [X] T027 [US1] [FE] `bc/components/BuddyPanel.test.tsx` cases: auto-open shows the published check-in in the `log`, focus unchanged (wide); phone width → focus on "Close Buddy"; chat already open with history containing seq 41 + publish seq 41 → shown once; publish seq 42 → appended; publish seq 42 while the history request is pending (history without it) → shown once after load.
+- [X] T028 [US1] [FE] `pnpm lint && pnpm test` green.
+- [X] T029 [US1] [FE] `fe/e2e/helpers.ts`: `registerAndOnboard` starts `page.waitForResponse('**/buddy/check-in')` before clicking "Ready to roll", then closes the panel if it opened (option `{ keepCheckIn: true }` skips the close). `signIn` is unchanged (onboarded users signing in again the same day get no second check-in). New `fe/e2e/morning-check-in.spec.ts` part 1: fresh user with `keepCheckIn` → panel opens by itself on Today with Buddy's welcome (≤ 5 s), focus not in "Message Buddy"; reply "hello" → echo reply; reload → panel closed, open → exactly one check-in in the thread; 390 px viewport (second fresh user) → panel full screen, focus on "Close Buddy". All existing journeys still pass. **Needs BE T020.**
 
 **Checkpoint**: US1 done on both sides; MVP.
 
@@ -122,10 +122,10 @@ No FE work: F022's `changes` bus reloads Today.
 
 ### Frontend
 
-- [ ] T036 [US3] [FE] `fe/src/features/settings/hooks/useUserSettings.ts`: `morningCheckIn` from loaded settings (default `true`, reset on sign-out), `setMorningCheckIn(value)` applies at once and saves, reverts with the existing save-failure notice. Cases in `useUserSettings.test.ts`.
-- [ ] T037 [US3] [FE] `fe/src/features/profile/pages/ProfilePage.tsx`: Preferences row, `<input type="checkbox" role="switch">` labelled "Morning check-in", next to F021's switch.
-- [ ] T038 [US3] [FE] `pnpm lint && pnpm test` green.
-- [ ] T039 [US3] [FE] `fe/e2e/settings-persistence.spec.ts`: "Morning check-in" on by default; turn off, reload → still off. **Needs BE T034.**
+- [X] T036 [US3] [FE] `fe/src/features/settings/hooks/useUserSettings.ts`: `morningCheckIn` from loaded settings (default `true`, reset on sign-out), `setMorningCheckIn(value)` applies at once and saves, reverts with the existing save-failure notice. Cases in `useUserSettings.test.ts`.
+- [X] T037 [US3] [FE] `fe/src/features/profile/pages/ProfilePage.tsx`: Preferences row, `<input type="checkbox" role="switch">` labelled "Morning check-in", next to F021's switch.
+- [X] T038 [US3] [FE] `pnpm lint && pnpm test` green.
+- [X] T039 [US3] [FE] `fe/e2e/settings-persistence.spec.ts`: "Morning check-in" on by default; turn off, reload → still off. **Needs BE T034.**
 
 **Checkpoint**: US3 done.
 
@@ -152,8 +152,8 @@ FE: none; the new-user welcome is in `morning-check-in.spec.ts` (T029), day trav
 - [X] T041 [P] [BE] `ms-personal-routine-manager/docs/test-flows.md`: new test classes.
 - [X] T042 [P] [BE] `ms-personal-routine-manager/CLAUDE.md`: morning check-in (endpoint row, `buddy_check_in` claim/states, `CHECK_IN` call with no tools, text check + template, `copyRoutineToDay`, `morningCheckIn` key, `app.buddy.check-in.*`, `db/F023-morning-check-in.sql` in the schema list).
 - [X] T043 [BE] `./gradlew build -PtestDb=postgres` green (incl. the race test on PostgreSQL).
-- [ ] T044 [P] [FE] `ui-personal-routine-manager/CLAUDE.md`: `buddy-chat` check-in hook, message bus, auto-open focus rule, e2e helper behaviour, `morning-check-in` journey.
-- [ ] T045 [FE] `pnpm build && pnpm lint && pnpm test` and `pnpm test:e2e` (backend `SPRING_PROFILES_ACTIVE=fast SPRING_AI_ACTIVE=false`). **Needs BE T020, T034.**
+- [X] T044 [P] [FE] `ui-personal-routine-manager/CLAUDE.md`: `buddy-chat` check-in hook, message bus, auto-open focus rule, e2e helper behaviour, `morning-check-in` journey.
+- [X] T045 [FE] `pnpm build && pnpm lint && pnpm test` and `pnpm test:e2e` (backend `SPRING_PROFILES_ACTIVE=fast SPRING_AI_ACTIVE=false`). **Needs BE T020, T034.**
 - [ ] T046 [ROOT] After BE and FE merge: update submodule pointers on the root branch; apply `db/F023-morning-check-in.sql` to the local DB; run [quickstart.md](quickstart.md) manual checks 1–10 and the SC-001–SC-004 scripted runs with live Gemini; note results in the PR.
 
 ---
