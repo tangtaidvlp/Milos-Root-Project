@@ -161,7 +161,7 @@
 - [X] T043 [BE] `./gradlew build -PtestDb=postgres` green.
 - [ ] T044 [BE] SC-002: run quickstart §5 (20 messages, live Gemini, `main` vs branch); median must be ≤ 120%, else lower `app.buddy.context.max-chars`. Note the result in the PR.
 - [X] T045 [FE] Update `ui-personal-routine-manager/CLAUDE.md` (feature `buddy-noticed`, setting, e2e list); run `pnpm build && pnpm lint && pnpm test` and `pnpm test:e2e -- personal-target settings-persistence`.
-- [ ] T046 [ROOT] After BE and FE merge, update the submodule pointers on the root branch and run [quickstart.md](quickstart.md) manual checks 1–4.
+- [X] T046 [ROOT] After BE and FE merge, update the submodule pointers on the root branch and run [quickstart.md](quickstart.md) manual checks 1–4.
 
 ---
 
