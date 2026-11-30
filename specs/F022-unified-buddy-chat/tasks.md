@@ -25,7 +25,7 @@
 
 - [X] T001 [BE] Create `ms-personal-routine-manager/db/F022-unified-buddy-chat.sql` exactly per [data-model §3](data-model.md) (header: run once, before the new backend starts, on local and prod DBs; it empties the chat).
 - [X] T002 [P] [BE] `app.ai.max-tool-calls: 8` in `ms-personal-routine-manager/src/main/resources/application.yml` and `maxToolCalls` (default 8, ≥ 1) in `be/config/AiCallProperties.java`.
-- [ ] T003 [P] [FE] Add dev dependency `@axe-core/playwright` (exact version, ≥ 2 weeks old) in `fe/package.json` + `pnpm-lock.yaml`.
+- [X] T003 [P] [FE] Add dev dependency `@axe-core/playwright` (exact version, ≥ 2 weeks old) in `fe/package.json` + `pnpm-lock.yaml`.
 
 ## Phase 2: Foundational (blocks all stories)
 
@@ -40,10 +40,10 @@
 
 ### Frontend (contract first)
 
-- [ ] T010 [P] [FE] `bc/types/buddyPage.ts` (`BuddyPage` union per [ui-buddy-panel.md](contracts/ui-buddy-panel.md); `BuddyChange` = `{scope:'DAY', date} | {scope:'ROUTINE', routineType:'DAILY'|'WEEKEND'} | {scope:'REFLECTION', date} | {scope:'GOALS'}`); `bc/types/buddyReply.ts` add `changes: BuddyChange[]`; `bc/utils/buddyReply.ts` parse `changes` (drop malformed items, missing → `[]`) + cases in `buddyReply.test.ts`.
-- [ ] T011 [FE] `bc/api/buddyChat.ts`: `sendBuddyMessage(userId, message, page)` (POST `/api/v1/users/{userId}/buddy/messages` with `localTime: currentLocalTime()`, parsed with `parseBuddyReply`) and `fetchBuddyHistory(userId, before?)` (GET, `assertChatHistoryPage`), via `apiRequest`.
-- [ ] T012 [P] [FE] `bc/utils/buddyPageStore.ts`: `currentBuddyPage()` (default `{kind:'OTHER'}`), `setBuddyPage(page)`, hook `useBuddyPage(page)` (effect sets it, cleanup resets to `OTHER`; re-runs when kind/date/routineId change). Unit test `buddyPageStore.test.ts` (default, set, reset).
-- [ ] T013 [P] [FE] `bc/utils/buddyChanges.ts`: `publishBuddyChanges(changes)`, `subscribeBuddyChanges(fn)` → unsubscribe, hook `useBuddyChanges(handler)` (latest handler via ref); pure `hasDay(changes, date)`, `hasReflection(changes, date)`, `routineTypesIn(changes)`, `hasGoals(changes)`. Unit test `buddyChanges.test.ts` (pub/sub, unsubscribe, empty list publishes nothing, each matcher).
+- [X] T010 [P] [FE] `bc/types/buddyPage.ts` (`BuddyPage` union per [ui-buddy-panel.md](contracts/ui-buddy-panel.md); `BuddyChange` = `{scope:'DAY', date} | {scope:'ROUTINE', routineType:'DAILY'|'WEEKEND'} | {scope:'REFLECTION', date} | {scope:'GOALS'}`); `bc/types/buddyReply.ts` add `changes: BuddyChange[]`; `bc/utils/buddyReply.ts` parse `changes` (drop malformed items, missing → `[]`) + cases in `buddyReply.test.ts`.
+- [X] T011 [FE] `bc/api/buddyChat.ts`: `sendBuddyMessage(userId, message, page)` (POST `/api/v1/users/{userId}/buddy/messages` with `localTime: currentLocalTime()`, parsed with `parseBuddyReply`) and `fetchBuddyHistory(userId, before?)` (GET, `assertChatHistoryPage`), via `apiRequest`.
+- [X] T012 [P] [FE] `bc/utils/buddyPageStore.ts`: `currentBuddyPage()` (default `{kind:'OTHER'}`), `setBuddyPage(page)`, hook `useBuddyPage(page)` (effect sets it, cleanup resets to `OTHER`; re-runs when kind/date/routineId change). Unit test `buddyPageStore.test.ts` (default, set, reset).
+- [X] T013 [P] [FE] `bc/utils/buddyChanges.ts`: `publishBuddyChanges(changes)`, `subscribeBuddyChanges(fn)` → unsubscribe, hook `useBuddyChanges(handler)` (latest handler via ref); pure `hasDay(changes, date)`, `hasReflection(changes, date)`, `routineTypesIn(changes)`, `hasGoals(changes)`. Unit test `buddyChanges.test.ts` (pub/sub, unsubscribe, empty list publishes nothing, each matcher).
 
 **Checkpoint**: foundation ready on both sides.
 
@@ -70,13 +70,13 @@
 
 ### Frontend
 
-- [ ] T021 [US1] [FE] `bc/components/BuddyChat.tsx`: take `userId`, `greeting`, `renderProposal?`, `tourId?`, `inputRef?`; history via `fetchBuddyHistory`, send via `sendBuddyMessage(userId, message, currentBuddyPage())`, then `publishBuddyChanges(reply.changes)`; thread `role="log"` `aria-label="Buddy conversation"`; input labelled "Message Buddy", `maxLength={2000}`; remove `onSend`, `loadHistory`, `onAfterSend`, `topSlot`, `compactHeader`, `panelId`, `onHide`, `focusHideButton`, `isHidden`, `title`/`subtitle`/`placeholder` props (one text each). `bc/utils/chatHistory.ts`: remove `ONBOARDING_WRAPPER` and its test cases.
-- [ ] T022 [US1] [FE] `bc/components/BuddyPanel.tsx` per [ui-buddy-panel.md](contracts/ui-buddy-panel.md): launcher "Open Buddy" (`aria-expanded`, `aria-controls="buddy-panel"`), `<aside id="buddy-panel" aria-label="Buddy" hidden={!open}>` with "Close Buddy"; `BuddyChat` mounted on first open and kept mounted; open → focus input; Close/Escape → focus launcher; scroll position kept across close/reopen (save `scrollTop` on close, restore on open); goal card via `goalProposalRenderer(() => publishBuddyChanges([{scope:'GOALS'}]))`; `BuddyPanel.module.css` with tokens only, ≥ 44 px launcher, works at 320 px.
-- [ ] T023 [US1] [FE] Component test `bc/components/BuddyPanel.test.tsx` (`vi.mock('../api/buddyChat.ts')`): closed at start and no history request; open → history loaded, focus in input; send → user bubble, reply in the `log`, `sendBuddyMessage` called with the current page; close and reopen → thread and unsent text kept, focus back on launcher after close; Escape closes; send failure shows the error bubble; 2000-char cap on the input; "Show earlier messages" loads the older page and keeps order (FR-007).
-- [ ] T024 [US1] [FE] `fe/src/components/layout/AppShell.tsx` + `AppShell.css`: `open` state (starts closed) and `<BuddyPanel key={user.id}>` beside `<main>`; wide: panel column; ≤ 760 px: full screen, `main` `inert` while open; `data-buddy="open|closed"` on `.app-shell`.
-- [ ] T025 [US1] [FE] Remove per-page chats (SC-004): `fe/src/features/daily/pages/DailyRoutinePage.tsx` (both `BuddyChat`, `ChatPanelRail`, chat FAB, "View schedule", `mobileView`, `chatPanel`); `fe/src/features/default-routine/pages/DefaultRoutinePage.tsx` and `components/DefaultRoutineEditor.tsx` (`chatPanel` prop; `renderAside`/`extraFabs` stay for onboarding); `fe/src/features/personal-target/pages/PersonalTargetPage.tsx` (chat column, `data-mobile-view`, "View goals"); FR-009: `ReflectionNote` moves from the reflection chat's `topSlot` into the reflection intro (`.rf-intro`) of `DailyRoutinePage.tsx`, shown when `reflectionReady`; delete `fe/src/components/layout/ChatPanelRail.tsx`, `fe/src/features/default-routine/api/defaultRoutineChat.ts`, `fe/src/features/personal-target/api/personalTargetChat.ts`, `submitDailyRoutineChat`/`fetchDailyRoutineChatHistory` in `daily/api/dailyRoutineTasks.ts`, `submitReflectionChat`/`fetchReflectionChatHistory` in `reflection/api/reflection.ts`, `sendToBuddy` in `useDailyPlan.ts`/`useDefaultRoutines.ts`, `sendChat` in `useReflectionMode.ts`, `CHAT_PANEL_KEY`/`CHAT_PANEL_STATES`/`ChatPanelState` in `fe/src/lib/devicePreference.ts` (+ test cases); unused `.ob-*`/`.dr-*` chat CSS in `fe/src/App.css` that only the removed markup used.
-- [ ] T026 [US1] [FE] `fe/src/features/onboarding/pages/OnboardingPage.jsx`: one `BuddyChat` (onboarding greeting, `tourId="routine-buddy"`) in `renderAside` instead of one per tab; `useBuddyPage` with the active tab's routine id; delete `submitOnboardingChat` in `onboarding/api/completeOnboarding.ts`. Walkthrough step targeting `routine-buddy` still works.
-- [ ] T027 [US1] [FE] Playwright `fe/e2e/buddy-panel.spec.ts` (journey, part 1): on Today open "Open Buddy" → focus in "Message Buddy"; send "hello" → echo reply in the log; type unsent text; go to Personal Target via the sidebar → panel open, both messages and the text kept; no "Chat with Routine Buddy" / "Show Buddy chat" buttons anywhere (SC-004); Close → focus on launcher; reload → panel closed, reopen → messages loaded; **axe** (`@axe-core/playwright`, tags `wcag2a, wcag2aa, wcag21a, wcag21aa, wcag22aa`, `include('#buddy-panel')`) with the panel open at 1440 px and 320 px, light and dark theme → 0 violations (SC-005). Update `fe/e2e/radial-view.spec.ts` (remove "Hide Buddy chat"), `fe/e2e/personal-target.spec.ts` (chat test moves to the panel), `fe/e2e/undo.spec.ts` (open the panel before typing in "Message Buddy"), `fe/e2e/today-board.spec.ts` (width comment), `fe/e2e/reflection.spec.ts` ("Buddy's note" region is on the page, not in the chat). Sign out with the panel open, sign in as a new user → panel closed and none of the first user's messages shown (edge case). **Needs BE T018–T019.**
+- [X] T021 [US1] [FE] `bc/components/BuddyChat.tsx`: take `userId`, `greeting`, `renderProposal?`, `tourId?`, `inputRef?`; history via `fetchBuddyHistory`, send via `sendBuddyMessage(userId, message, currentBuddyPage())`, then `publishBuddyChanges(reply.changes)`; thread `role="log"` `aria-label="Buddy conversation"`; input labelled "Message Buddy", `maxLength={2000}`; remove `onSend`, `loadHistory`, `onAfterSend`, `topSlot`, `compactHeader`, `panelId`, `onHide`, `focusHideButton`, `isHidden`, `title`/`subtitle`/`placeholder` props (one text each). `bc/utils/chatHistory.ts`: remove `ONBOARDING_WRAPPER` and its test cases.
+- [X] T022 [US1] [FE] `bc/components/BuddyPanel.tsx` per [ui-buddy-panel.md](contracts/ui-buddy-panel.md): launcher "Open Buddy" (`aria-expanded`, `aria-controls="buddy-panel"`), `<aside id="buddy-panel" aria-label="Buddy" hidden={!open}>` with "Close Buddy"; `BuddyChat` mounted on first open and kept mounted; open → focus input; Close/Escape → focus launcher; scroll position kept across close/reopen (save `scrollTop` on close, restore on open); goal card via `goalProposalRenderer(() => publishBuddyChanges([{scope:'GOALS'}]))`; `BuddyPanel.module.css` with tokens only, ≥ 44 px launcher, works at 320 px.
+- [X] T023 [US1] [FE] Component test `bc/components/BuddyPanel.test.tsx` (`vi.mock('../api/buddyChat.ts')`): closed at start and no history request; open → history loaded, focus in input; send → user bubble, reply in the `log`, `sendBuddyMessage` called with the current page; close and reopen → thread and unsent text kept, focus back on launcher after close; Escape closes; send failure shows the error bubble; 2000-char cap on the input; "Show earlier messages" loads the older page and keeps order (FR-007).
+- [X] T024 [US1] [FE] `fe/src/components/layout/AppShell.tsx` + `AppShell.css`: `open` state (starts closed) and `<BuddyPanel key={user.id}>` beside `<main>`; wide: panel column; ≤ 760 px: full screen, `main` `inert` while open; `data-buddy="open|closed"` on `.app-shell`.
+- [X] T025 [US1] [FE] Remove per-page chats (SC-004): `fe/src/features/daily/pages/DailyRoutinePage.tsx` (both `BuddyChat`, `ChatPanelRail`, chat FAB, "View schedule", `mobileView`, `chatPanel`); `fe/src/features/default-routine/pages/DefaultRoutinePage.tsx` and `components/DefaultRoutineEditor.tsx` (`chatPanel` prop; `renderAside`/`extraFabs` stay for onboarding); `fe/src/features/personal-target/pages/PersonalTargetPage.tsx` (chat column, `data-mobile-view`, "View goals"); FR-009: `ReflectionNote` moves from the reflection chat's `topSlot` into the reflection intro (`.rf-intro`) of `DailyRoutinePage.tsx`, shown when `reflectionReady`; delete `fe/src/components/layout/ChatPanelRail.tsx`, `fe/src/features/default-routine/api/defaultRoutineChat.ts`, `fe/src/features/personal-target/api/personalTargetChat.ts`, `submitDailyRoutineChat`/`fetchDailyRoutineChatHistory` in `daily/api/dailyRoutineTasks.ts`, `submitReflectionChat`/`fetchReflectionChatHistory` in `reflection/api/reflection.ts`, `sendToBuddy` in `useDailyPlan.ts`/`useDefaultRoutines.ts`, `sendChat` in `useReflectionMode.ts`, `CHAT_PANEL_KEY`/`CHAT_PANEL_STATES`/`ChatPanelState` in `fe/src/lib/devicePreference.ts` (+ test cases); unused `.ob-*`/`.dr-*` chat CSS in `fe/src/App.css` that only the removed markup used.
+- [X] T026 [US1] [FE] `fe/src/features/onboarding/pages/OnboardingPage.jsx`: one `BuddyChat` (onboarding greeting, `tourId="routine-buddy"`) in `renderAside` instead of one per tab; `useBuddyPage` with the active tab's routine id; delete `submitOnboardingChat` in `onboarding/api/completeOnboarding.ts`. Walkthrough step targeting `routine-buddy` still works.
+- [X] T027 [US1] [FE] Playwright `fe/e2e/buddy-panel.spec.ts` (journey, part 1): on Today open "Open Buddy" → focus in "Message Buddy"; send "hello" → echo reply in the log; type unsent text; go to Personal Target via the sidebar → panel open, both messages and the text kept; no "Chat with Routine Buddy" / "Show Buddy chat" buttons anywhere (SC-004); Close → focus on launcher; reload → panel closed, reopen → messages loaded; **axe** (`@axe-core/playwright`, tags `wcag2a, wcag2aa, wcag21a, wcag21aa, wcag22aa`, `include('#buddy-panel')`) with the panel open at 1440 px and 320 px, light and dark theme → 0 violations (SC-005). Update `fe/e2e/radial-view.spec.ts` (remove "Hide Buddy chat"), `fe/e2e/personal-target.spec.ts` (chat test moves to the panel), `fe/e2e/undo.spec.ts` (open the panel before typing in "Message Buddy"), `fe/e2e/today-board.spec.ts` (width comment), `fe/e2e/reflection.spec.ts` ("Buddy's note" region is on the page, not in the chat). Sign out with the panel open, sign in as a new user → panel closed and none of the first user's messages shown (edge case). **Needs BE T018–T019.**
 
 **Checkpoint**: US1 done on both sides; MVP.
 
@@ -99,11 +99,11 @@
 
 ### Frontend
 
-- [ ] T031 [P] [US2] [FE] `fe/src/features/daily/pages/DailyRoutinePage.tsx`: `useBuddyPage(inReflection ? {kind:'REFLECTION', date: selectedDate} : {kind:'TODAY', date: selectedDate})`.
-- [ ] T032 [P] [US2] [FE] `fe/src/features/default-routine/pages/DefaultRoutinePage.tsx`: `useBuddyPage` with `routines[scheduleMode]?.id` (`OTHER` while unknown).
-- [ ] T033 [P] [US2] [FE] `fe/src/features/personal-target/pages/PersonalTargetPage.tsx`: `useBuddyPage({kind:'PERSONAL_TARGET'})`.
-- [ ] T034 [US2] [FE] `BuddyPanel.test.tsx` case: after `setBuddyPage` changes (simulated navigation) the next send carries the new page.
-- [ ] T035 [US2] [FE] `pnpm lint && pnpm test` green.
+- [X] T031 [P] [US2] [FE] `fe/src/features/daily/pages/DailyRoutinePage.tsx`: `useBuddyPage(inReflection ? {kind:'REFLECTION', date: selectedDate} : {kind:'TODAY', date: selectedDate})`.
+- [X] T032 [P] [US2] [FE] `fe/src/features/default-routine/pages/DefaultRoutinePage.tsx`: `useBuddyPage` with `routines[scheduleMode]?.id` (`OTHER` while unknown).
+- [X] T033 [P] [US2] [FE] `fe/src/features/personal-target/pages/PersonalTargetPage.tsx`: `useBuddyPage({kind:'PERSONAL_TARGET'})`.
+- [X] T034 [US2] [FE] `BuddyPanel.test.tsx` case: after `setBuddyPage` changes (simulated navigation) the next send carries the new page.
+- [X] T035 [US2] [FE] `pnpm lint && pnpm test` green.
 
 **Checkpoint**: US2 done.
 
@@ -129,13 +129,13 @@
 
 ### Frontend
 
-- [ ] T042 [P] [US3] [FE] `fe/src/features/daily/hooks/useDailyPlan.ts`: `useBuddyChanges` → `hasDay(changes, date)` → recorded reload `refresh({label: "Buddy's changes"})` (one undo step, F018), then `onChanged`. Test in `useDailyPlan.test.ts`: matching change reloads and records one step; other date ignored.
-- [ ] T043 [P] [US3] [FE] `fe/src/features/reflection/hooks/useReflectionMode.ts`: while reflecting, `hasReflection` or `hasDay` for its date → `refresh()`. Test in `useReflectionMode.test.ts`.
-- [ ] T044 [P] [US3] [FE] `fe/src/features/default-routine/hooks/useDefaultRoutines.ts`: `routineTypesIn(changes)` → recorded reload of the matching tab(s) (`DAILY` = Weekday), label "Buddy's changes".
-- [ ] T045 [P] [US3] [FE] `fe/src/features/personal-target/pages/PersonalTargetPage.tsx`: `hasGoals` → reload the goals list.
-- [ ] T046 [US3] [FE] `BuddyPanel.test.tsx` case: a reply with `changes` publishes them once; a confirmed goal card publishes `GOALS`.
-- [ ] T047 [US3] [FE] `pnpm lint && pnpm test` green.
-- [ ] T048 [US3] [FE] `fe/e2e/buddy-panel.spec.ts` part 2: on Today send `add Yoga at 18:00` → "Yoga" on the board within 2 s of the reply without reload (SC-003); Undo removes it (one step). **Needs BE T040.**
+- [X] T042 [P] [US3] [FE] `fe/src/features/daily/hooks/useDailyPlan.ts`: `useBuddyChanges` → `hasDay(changes, date)` → recorded reload `refresh({label: "Buddy's changes"})` (one undo step, F018), then `onChanged`. Test in `useDailyPlan.test.ts`: matching change reloads and records one step; other date ignored.
+- [X] T043 [P] [US3] [FE] `fe/src/features/reflection/hooks/useReflectionMode.ts`: while reflecting, `hasReflection` or `hasDay` for its date → `refresh()`. Test in `useReflectionMode.test.ts`.
+- [X] T044 [P] [US3] [FE] `fe/src/features/default-routine/hooks/useDefaultRoutines.ts`: `routineTypesIn(changes)` → recorded reload of the matching tab(s) (`DAILY` = Weekday), label "Buddy's changes".
+- [X] T045 [P] [US3] [FE] `fe/src/features/personal-target/pages/PersonalTargetPage.tsx`: `hasGoals` → reload the goals list.
+- [X] T046 [US3] [FE] `BuddyPanel.test.tsx` case: a reply with `changes` publishes them once; a confirmed goal card publishes `GOALS`.
+- [X] T047 [US3] [FE] `pnpm lint && pnpm test` green.
+- [X] T048 [US3] [FE] `fe/e2e/buddy-panel.spec.ts` part 2: on Today send `add Yoga at 18:00` → "Yoga" on the board within 2 s of the reply without reload (SC-003); Undo removes it (one step). **Needs BE T040.**
 
 **Checkpoint**: US3 done.
 
@@ -158,7 +158,7 @@
 
 ### Frontend
 
-- [ ] T052 [US4] [FE] `BuddyPanel.test.tsx` case: a 200 fallback reply renders as a normal Buddy message and its `changes` are published (no FE code change expected; fix if the test fails).
+- [X] T052 [US4] [FE] `BuddyPanel.test.tsx` case: a 200 fallback reply renders as a normal Buddy message and its `changes` are published (no FE code change expected; fix if the test fails).
 
 **Checkpoint**: all stories done.
 
@@ -169,8 +169,8 @@
 - [X] T053 [P] [BE] `ms-personal-routine-manager/docs/test-flows.md`: new/removed test classes.
 - [X] T054 [P] [BE] `ms-personal-routine-manager/CLAUDE.md`: AI integration (one `BuddyAiService`, one client, no default tools, tools per request, read tools, `BuddyTurn`, cap, fallback), chat history (one conversation per user, `page` label, new routes), endpoint table (`/api/v1/users/{userId}/buddy/messages` replaces `/api/ai/chat/**`), schema list `db/F022-unified-buddy-chat.sql`; remove per-chat paragraphs (Personal Target chat, reflection chat client, "one chat per screen").
 - [X] T055 [BE] `./gradlew build -PtestDb=postgres` green.
-- [ ] T056 [P] [FE] `ui-personal-routine-manager/CLAUDE.md`: `buddy-chat` building block (panel in `AppShell`, `useBuddyPage`, `useBuddyChanges`, API), remove per-page chat, F016 chat-rail and onboarding-wrapper notes; reflection note location; e2e list (`buddy-panel`).
-- [ ] T057 [FE] `pnpm build && pnpm lint && pnpm test` and `pnpm test:e2e -- buddy-panel today-board reflection personal-target undo radial-view` (backend `SPRING_PROFILES_ACTIVE=fast SPRING_AI_ACTIVE=false`). **Needs BE T040.**
+- [X] T056 [P] [FE] `ui-personal-routine-manager/CLAUDE.md`: `buddy-chat` building block (panel in `AppShell`, `useBuddyPage`, `useBuddyChanges`, API), remove per-page chat, F016 chat-rail and onboarding-wrapper notes; reflection note location; e2e list (`buddy-panel`).
+- [X] T057 [FE] `pnpm build && pnpm lint && pnpm test` and `pnpm test:e2e -- buddy-panel today-board reflection personal-target undo radial-view` (backend `SPRING_PROFILES_ACTIVE=fast SPRING_AI_ACTIVE=false`). **Needs BE T040.**
 - [ ] T058 [ROOT] After BE and FE merge: update submodule pointers on the root branch; apply `db/F022-unified-buddy-chat.sql` to the local DB; run [quickstart.md](quickstart.md) manual checks 1–10 and the SC-001/SC-002 scripts with live Gemini; note results in the PR.
 
 ---
