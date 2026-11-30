@@ -122,11 +122,11 @@
 
 ### Frontend (FE, parallel with all BE work)
 
-- [ ] T030 [P] [US3] [FE] `fe/src/features/buddy-noticed/types/noticedItem.ts` and `fe/src/features/buddy-noticed/utils/noticedItems.ts`: `parseNoticedItems(raw)` (keeps well-formed items, drops malformed ones, `[]` for a bad payload) and `formatNoticedOn(isoDate)` (e.g. `Noticed 17 Nov`); unit tests `noticedItems.test.ts` (valid, missing fields, wrong types, empty).
-- [ ] T031 [US3] [FE] `fe/src/features/buddy-noticed/api/noticedItems.ts`: `fetchNoticedItems(userId)`, `clearNoticedItem(userId, id)`, `clearAllNoticedItems(userId)` via `apiRequest` per the contract.
-- [ ] T032 [US3] [FE] `fe/src/features/buddy-noticed/components/BuddyNoticedSection.tsx`: section headed "What Buddy noticed"; `<ul>` of items (text as plain text + date); per item a "Clear" button (`aria-label` `Clear: <text>`); "Clear all" behind the existing `ConfirmDialog`; empty state ("Nothing noticed yet. Buddy looks at your last week once a day."); loading and error-with-retry states; optimistic removal, restored with a message on failure; works at 320px; design tokens only. Component test `BuddyNoticedSection.test.tsx` (`vi.mock('../api/noticedItems.ts')`): lists items, clear one removes it, failed clear restores it and shows the error, "Clear all" after confirming empties the list.
-- [ ] T033 [US3] [FE] `fe/src/features/personal-target/pages/PersonalTargetPage.tsx`: render `BuddyNoticedSection` (below goals and tone; on phones in the goals view).
-- [ ] T034 [US3] [FE] `pnpm lint && pnpm test` green.
+- [X] T030 [P] [US3] [FE] `fe/src/features/buddy-noticed/types/noticedItem.ts` and `fe/src/features/buddy-noticed/utils/noticedItems.ts`: `parseNoticedItems(raw)` (keeps well-formed items, drops malformed ones, `[]` for a bad payload) and `formatNoticedOn(isoDate)` (e.g. `Noticed 17 Nov`); unit tests `noticedItems.test.ts` (valid, missing fields, wrong types, empty).
+- [X] T031 [US3] [FE] `fe/src/features/buddy-noticed/api/noticedItems.ts`: `fetchNoticedItems(userId)`, `clearNoticedItem(userId, id)`, `clearAllNoticedItems(userId)` via `apiRequest` per the contract.
+- [X] T032 [US3] [FE] `fe/src/features/buddy-noticed/components/BuddyNoticedSection.tsx`: section headed "What Buddy noticed"; `<ul>` of items (text as plain text + date); per item a "Clear" button (`aria-label` `Clear: <text>`); "Clear all" behind the existing `ConfirmDialog`; empty state ("Nothing noticed yet. Buddy looks at your last week once a day."); loading and error-with-retry states; optimistic removal, restored with a message on failure; works at 320px; design tokens only. Component test `BuddyNoticedSection.test.tsx` (`vi.mock('../api/noticedItems.ts')`): lists items, clear one removes it, failed clear restores it and shows the error, "Clear all" after confirming empties the list.
+- [X] T033 [US3] [FE] `fe/src/features/personal-target/pages/PersonalTargetPage.tsx`: render `BuddyNoticedSection` (below goals and tone; on phones in the goals view).
+- [X] T034 [US3] [FE] `pnpm lint && pnpm test` green.
 
 **Checkpoint**: US3 done on both sides.
 
@@ -145,10 +145,10 @@
 
 ### Frontend
 
-- [ ] T037 [P] [US4] [FE] `fe/src/features/settings/types/settings.ts` (`showBuddyNoticed: boolean`) and `fe/src/features/settings/utils/settingsSchema.ts` (definition, default `true`, normalize: boolean else `true`); cases in `settingsSchema.test.ts`.
-- [ ] T038 [US4] [FE] `fe/src/features/settings/hooks/useUserSettings.ts`: keep `showBuddyNoticed` from the loaded account settings (default `true` until loaded, reset on sign-out); `setShowBuddyNoticed(value)` applies at once and saves with `saveUserSettings`; on failure reverts and uses the existing save-failure notice (`SettingsSaveNotice`). Tests in `useUserSettings.test.ts` (loads value, save sent, revert on failure, reset).
-- [ ] T039 [US4] [FE] `fe/src/features/profile/pages/ProfilePage.tsx`: Preferences row with a labelled switch (`<input type="checkbox" role="switch">`, label `Show "What Buddy noticed"`); `PersonalTargetPage.tsx`: render `BuddyNoticedSection` only when `showBuddyNoticed` is on (no fetch when off).
-- [ ] T040 [US4] [FE] Playwright: `fe/e2e/personal-target.spec.ts` — "What Buddy noticed" visible by default with the empty state; `fe/e2e/settings-persistence.spec.ts` — turn it off in Profile → section gone on Personal Target; a new browser context signed in as the same user → still gone; turn on → back. **Needs BE T028 + T036.**
+- [X] T037 [P] [US4] [FE] `fe/src/features/settings/types/settings.ts` (`showBuddyNoticed: boolean`) and `fe/src/features/settings/utils/settingsSchema.ts` (definition, default `true`, normalize: boolean else `true`); cases in `settingsSchema.test.ts`.
+- [X] T038 [US4] [FE] `fe/src/features/settings/hooks/useUserSettings.ts`: keep `showBuddyNoticed` from the loaded account settings (default `true` until loaded, reset on sign-out); `setShowBuddyNoticed(value)` applies at once and saves with `saveUserSettings`; on failure reverts and uses the existing save-failure notice (`SettingsSaveNotice`). Tests in `useUserSettings.test.ts` (loads value, save sent, revert on failure, reset).
+- [X] T039 [US4] [FE] `fe/src/features/profile/pages/ProfilePage.tsx`: Preferences row with a labelled switch (`<input type="checkbox" role="switch">`, label `Show "What Buddy noticed"`); `PersonalTargetPage.tsx`: render `BuddyNoticedSection` only when `showBuddyNoticed` is on (no fetch when off).
+- [X] T040 [US4] [FE] Playwright: `fe/e2e/personal-target.spec.ts` — "What Buddy noticed" visible by default with the empty state; `fe/e2e/settings-persistence.spec.ts` — turn it off in Profile → section gone on Personal Target; a new browser context signed in as the same user → still gone; turn on → back. **Needs BE T028 + T036.**
 
 **Checkpoint**: all stories done.
 
@@ -160,7 +160,7 @@
 - [X] T042 [P] [BE] Update `ms-personal-routine-manager/CLAUDE.md`: Buddy context (builder, sections, budget, base rules, `BuddyPage`, no `defaultSystem`), tools bound by `ToolContext`, noticed items (job, rules, endpoints, lifecycle), `showBuddyNoticed` key, `db/F021-buddy-shared-context.sql` in the schema list, endpoint table row, remove `AiRoutineFunctions` mentions.
 - [X] T043 [BE] `./gradlew build -PtestDb=postgres` green.
 - [ ] T044 [BE] SC-002: run quickstart §5 (20 messages, live Gemini, `main` vs branch); median must be ≤ 120%, else lower `app.buddy.context.max-chars`. Note the result in the PR.
-- [ ] T045 [FE] Update `ui-personal-routine-manager/CLAUDE.md` (feature `buddy-noticed`, setting, e2e list); run `pnpm build && pnpm lint && pnpm test` and `pnpm test:e2e -- personal-target settings-persistence`.
+- [X] T045 [FE] Update `ui-personal-routine-manager/CLAUDE.md` (feature `buddy-noticed`, setting, e2e list); run `pnpm build && pnpm lint && pnpm test` and `pnpm test:e2e -- personal-target settings-persistence`.
 - [ ] T046 [ROOT] After BE and FE merge, update the submodule pointers on the root branch and run [quickstart.md](quickstart.md) manual checks 1–4.
 
 ---
