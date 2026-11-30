@@ -10,12 +10,12 @@ One row per user per local day the user visited. It is the claim, the check-in s
 |---|---|---|
 | `id` | UUID PK | generated |
 | `user_id` | UUID, not null | owner; plain column (no JPA relation, like F021 `noticed_item`). Prod FK → `users(id) ON DELETE CASCADE` |
-| `day` | DATE, not null | user's local day (F020 `UserTimeService.today`) |
+| `check_date` | DATE, not null | user's local day (F020 `UserTimeService.today`); not named `day`: DAY is reserved in H2 |
 | `status` | VARCHAR(8), not null | `PENDING`, `POSTED`, `FAILED`, `SKIPPED` (persisted ids, never rename) |
 | `attempts` | INTEGER, not null | AI attempts that day; `SKIPPED` = 0 |
 | `claimed_at` | TIMESTAMPTZ, not null | `clock.instant()` at insert / last claim |
 
-Unique `ux_buddy_check_in_user_day (user_id, day)`, also in the entity's `@Table(uniqueConstraints)` so tests have it. It serves the claim and the "last visit" lookup.
+Unique `ux_buddy_check_in_user_day (user_id, check_date)`, also in the entity's `@Table(uniqueConstraints)` so tests have it. It serves the claim and the "last visit" lookup.
 
 ### States
 
@@ -59,11 +59,11 @@ The check-in is a normal `ASSISTANT` message with `page` null in the user's one 
 CREATE TABLE IF NOT EXISTS buddy_check_in (
     id         UUID PRIMARY KEY,
     user_id    UUID        NOT NULL REFERENCES users (id) ON DELETE CASCADE,
-    day        DATE        NOT NULL,
+    check_date DATE        NOT NULL,
     status     VARCHAR(8)  NOT NULL,
     attempts   INTEGER     NOT NULL,
     claimed_at TIMESTAMPTZ NOT NULL,
-    CONSTRAINT ux_buddy_check_in_user_day UNIQUE (user_id, day)
+    CONSTRAINT ux_buddy_check_in_user_day UNIQUE (user_id, check_date)
 );
 ```
 

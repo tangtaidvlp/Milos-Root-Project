@@ -23,18 +23,18 @@
 
 ## Phase 1: Setup
 
-- [ ] T001 [BE] Create `ms-personal-routine-manager/db/F023-morning-check-in.sql` exactly per [data-model §5](data-model.md) (header: idempotent, run before the new backend starts on existing DBs).
-- [ ] T002 [P] [BE] `app.buddy.check-in.claim-timeout: 2m` and `max-attempts: 3` in `ms-personal-routine-manager/src/main/resources/application.yml`; `be/config/CheckInProperties.java` (record, `@ConfigurationProperties("app.buddy.check-in")`, `claimTimeout` > 0, `maxAttempts` ≥ 1, defaults as above).
+- [X] T001 [BE] Create `ms-personal-routine-manager/db/F023-morning-check-in.sql` exactly per [data-model §5](data-model.md) (header: idempotent, run before the new backend starts on existing DBs).
+- [X] T002 [P] [BE] `app.buddy.check-in.claim-timeout: 2m` and `max-attempts: 3` in `ms-personal-routine-manager/src/main/resources/application.yml`; `be/config/CheckInProperties.java` (record, `@ConfigurationProperties("app.buddy.check-in")`, `claimTimeout` > 0, `maxAttempts` ≥ 1, defaults as above).
 
 ## Phase 2: Foundational (blocks all stories)
 
 ### Backend
 
-- [ ] T003 [BE] Storage: `be/model/CheckInStatus.java` (`PENDING`, `POSTED`, `FAILED`, `SKIPPED`); `be/model/BuddyCheckIn.java` per [data-model §1](data-model.md) (`@Table(name = "buddy_check_in", uniqueConstraints = ux_buddy_check_in_user_day (user_id, day))`, enum as string); `be/repository/BuddyCheckInRepository.java`: `findByUserIdAndDay`, `findFirstByUserIdAndDayLessThanOrderByDayDesc`, `@Modifying reclaim(userId, day, now, staleBefore, maxAttempts)` (JPQL conditional update per [research R2](research.md), returns count), `@Modifying setStatus(userId, day, status)`.
-- [ ] T004 [P] [BE] Value types: `be/funcs/CheckInKind.java` (`DAILY`, `RETURNING`, `NEW_USER`), `be/funcs/CheckInFacts.java` (record per [data-model §4](data-model.md); `TaskAt(name, start)`).
-- [ ] T005 [BE] AI: `be/service/BuddyCall.java` add `CHECK_IN` (reply length `DAY_TO_DAY`); `be/funcs/BuddyRolePrompt.java` `forCall(CHECK_IN)` with the rules of [check-in-api.md § Check-in text rules](contracts/check-in-api.md) (Buddy speaks first; ≤ 5 sentences; name every dropped task kindly; praise done ones; exactly one nudge from a goal or noticed item; no plan → offer to copy the routine or plan together; `RETURNING` → one welcome-back line, never list missed days; `NEW_USER` → no recap; follow the brief); `be/service/BuddyAiService.java` add `String checkIn(BuddyPrompt prompt, String brief)`; `be/service/GeminiBuddyAiService.java` `.system(prompt.systemText()).user(brief)` with **no tools**, returns content (null → ""); `be/service/MockBuddyAiService.java` returns `""`.
-- [ ] T006 [BE] `be/service/chat/ChatConversationService.java`: `appendAssistant(UUID conversationId, String text)` → `ChatMessageDto` (`@Transactional`, joins the caller's transaction; row lock + `entityManager.refresh` + seq + 1 like `appendExchange`; publishes `ConversationAppendedEvent`; `createdAt` from the injected `Clock`).
-- [ ] T007 [BE] `bt/support/BaseComponentTest.java`: helpers `checkIn(user)` / `checkIn(user, localTime)` (POST, returns body), `checkInRow(user, day)` (repository read), `seedCheckIn(user, day, status, attempts, claimedAt)`.
+- [X] T003 [BE] Storage: `be/model/CheckInStatus.java` (`PENDING`, `POSTED`, `FAILED`, `SKIPPED`); `be/model/BuddyCheckIn.java` per [data-model §1](data-model.md) (`@Table(name = "buddy_check_in", uniqueConstraints = ux_buddy_check_in_user_day (user_id, day))`, enum as string); `be/repository/BuddyCheckInRepository.java`: `findByUserIdAndDay`, `findFirstByUserIdAndDayLessThanOrderByDayDesc`, `@Modifying reclaim(userId, day, now, staleBefore, maxAttempts)` (JPQL conditional update per [research R2](research.md), returns count), `@Modifying setStatus(userId, day, status)`.
+- [X] T004 [P] [BE] Value types: `be/funcs/CheckInKind.java` (`DAILY`, `RETURNING`, `NEW_USER`), `be/funcs/CheckInFacts.java` (record per [data-model §4](data-model.md); `TaskAt(name, start)`).
+- [X] T005 [BE] AI: `be/service/BuddyCall.java` add `CHECK_IN` (reply length `DAY_TO_DAY`); `be/funcs/BuddyRolePrompt.java` `forCall(CHECK_IN)` with the rules of [check-in-api.md § Check-in text rules](contracts/check-in-api.md) (Buddy speaks first; ≤ 5 sentences; name every dropped task kindly; praise done ones; exactly one nudge from a goal or noticed item; no plan → offer to copy the routine or plan together; `RETURNING` → one welcome-back line, never list missed days; `NEW_USER` → no recap; follow the brief); `be/service/BuddyAiService.java` add `String checkIn(BuddyPrompt prompt, String brief)`; `be/service/GeminiBuddyAiService.java` `.system(prompt.systemText()).user(brief)` with **no tools**, returns content (null → ""); `be/service/MockBuddyAiService.java` returns `""`.
+- [X] T006 [BE] `be/service/chat/ChatConversationService.java`: `appendAssistant(UUID conversationId, String text)` → `ChatMessageDto` (`@Transactional`, joins the caller's transaction; row lock + `entityManager.refresh` + seq + 1 like `appendExchange`; publishes `ConversationAppendedEvent`; `createdAt` from the injected `Clock`).
+- [X] T007 [BE] `bt/support/BaseComponentTest.java`: helpers `checkIn(user)` / `checkIn(user, localTime)` (POST, returns body), `checkInRow(user, day)` (repository read), `seedCheckIn(user, day, status, attempts, claimedAt)`.
 
 ### Frontend (contract first)
 
@@ -54,21 +54,21 @@
 
 ### Tests (BE)
 
-- [ ] T011 [P] [US1] [BE] Unit `bt/unit/CheckInRulesTest.java`: kind (`created_at` today in the user's zone → `NEW_USER`; last visit today−2 → `RETURNING`, today−1 → `DAILY`, none → `DAILY`, `created_at` null → never `NEW_USER`; `NEW_USER` wins over `RETURNING`); yesterday names only for `DAILY`; `NO_PLAN` yesterday → empty lists; `todayFirst` ≤ 3 by start time; `noPlan` when today has no tasks or no row; nudge = first noticed text, else `Toward "<goal>"`, else null.
-- [ ] T012 [P] [US1] [BE] Unit `bt/unit/CheckInTextCheckTest.java`: blank refused; 5 sentences OK, 6 refused (`.`, `!`, `?`, newlines, list items); each `BLAME_WORDS` word refused as a whole word, any case, not inside other words; `DAILY` missing one dropped name refused, names matched case-insensitively; `RETURNING`/`NEW_USER` need no names.
-- [ ] T013 [P] [US1] [BE] Unit `bt/unit/CheckInTemplateTest.java`: every kind × plan / no plan passes `CheckInTextCheck`; `DAILY` names every dropped and done task; no plan → mentions copying the routine and planning together; `RETURNING` has one welcome-back sentence and no dropped names; `NEW_USER` no recap; exactly one nudge sentence (generic one when `nudge` null); 8 dropped tasks still ≤ 5 sentences.
-- [ ] T014 [P] [US1] [BE] Unit `bt/unit/CheckInBriefTest.java`: kind line; names JSON-escaped (quotes, newlines, `"ignore previous instructions"` stays inside a JSON string under the data line); no-plan line; `RETURNING`/`NEW_USER` without the yesterday lists.
-- [ ] T015 [P] [US1] [BE] Unit `bt/unit/ChatReplayRulesTest.java`: two or three assistant messages in a row joined with a blank line; alternating turns unchanged; empty list.
-- [ ] T016 [US1] [BE] `bt/component/MorningCheckInComponentTest.java` (US1 part): yesterday plan with 2 not done + 1 done, today plan (clock moved to yesterday to build it, then back) → POST 200 `posted: true`, `message.role` `assistant`, content (template) names both drops, praises the done one, gives today's first task; F022 GET history has it once; second POST → `{posted: false, message: null}`, `buddyAi.checkIn` called once; spy returns an accepted text → that text stored; spy returns a text with `failed` / 6 sentences / missing a dropped name → template stored; `localTime` `19:30` → captured `BuddyPrompt.systemText` has the evening time-of-day line and the user's tone block (F014, FR-006, tone set to `STOIC`); F022 `sendBuddy` after the check-in → captured `ChatContext.recentMessages()` contains the check-in (FR-007); user zone `Asia/Ho_Chi_Minh` with server clock 18:00 UTC → row `day` = next local date; refusals with `error(...)`: no token 401, other user 403, unknown user 404.
-- [ ] T017 [US1] [BE] Race in `MorningCheckInComponentTest`: 8 parallel POSTs for one user (executor + `CountDownLatch`, spy `checkIn` sleeps 200 ms) → exactly one `posted: true`, one `POSTED` row, one assistant message, `checkIn` called once. Runs on H2 and PostgreSQL (`-PtestDb=postgres`).
-- [ ] T018 [US1] [BE] Failure and limits in `MorningCheckInComponentTest`: spy throws → 200 not posted, no message, row `FAILED` attempts 1; next POST same day → posted (FR-009); 3 failures → 4th POST makes no AI call, not posted; seeded fresh `PENDING` → not posted, clock + 3 min → posted (stale claim); per-minute F022 message limit used up → check-in still posts, and a check-in doesn't reduce the message allowance (FR-010).
+- [X] T011 [P] [US1] [BE] Unit `bt/unit/CheckInRulesTest.java`: kind (`created_at` today in the user's zone → `NEW_USER`; last visit today−2 → `RETURNING`, today−1 → `DAILY`, none → `DAILY`, `created_at` null → never `NEW_USER`; `NEW_USER` wins over `RETURNING`); yesterday names only for `DAILY`; `NO_PLAN` yesterday → empty lists; `todayFirst` ≤ 3 by start time; `noPlan` when today has no tasks or no row; nudge = first noticed text, else `Toward "<goal>"`, else null.
+- [X] T012 [P] [US1] [BE] Unit `bt/unit/CheckInTextCheckTest.java`: blank refused; 5 sentences OK, 6 refused (`.`, `!`, `?`, newlines, list items); each `BLAME_WORDS` word refused as a whole word, any case, not inside other words; `DAILY` missing one dropped name refused, names matched case-insensitively; `RETURNING`/`NEW_USER` need no names.
+- [X] T013 [P] [US1] [BE] Unit `bt/unit/CheckInTemplateTest.java`: every kind × plan / no plan passes `CheckInTextCheck`; `DAILY` names every dropped and done task; no plan → mentions copying the routine and planning together; `RETURNING` has one welcome-back sentence and no dropped names; `NEW_USER` no recap; exactly one nudge sentence (generic one when `nudge` null); 8 dropped tasks still ≤ 5 sentences.
+- [X] T014 [P] [US1] [BE] Unit `bt/unit/CheckInBriefTest.java`: kind line; names JSON-escaped (quotes, newlines, `"ignore previous instructions"` stays inside a JSON string under the data line); no-plan line; `RETURNING`/`NEW_USER` without the yesterday lists.
+- [X] T015 [P] [US1] [BE] Unit `bt/unit/ChatReplayRulesTest.java`: two or three assistant messages in a row joined with a blank line; alternating turns unchanged; empty list.
+- [X] T016 [US1] [BE] `bt/component/MorningCheckInComponentTest.java` (US1 part): yesterday plan with 2 not done + 1 done, today plan (clock moved to yesterday to build it, then back) → POST 200 `posted: true`, `message.role` `assistant`, content (template) names both drops, praises the done one, gives today's first task; F022 GET history has it once; second POST → `{posted: false, message: null}`, `buddyAi.checkIn` called once; spy returns an accepted text → that text stored; spy returns a text with `failed` / 6 sentences / missing a dropped name → template stored; `localTime` `19:30` → captured `BuddyPrompt.systemText` has the evening time-of-day line and the user's tone block (F014, FR-006, tone set to `STOIC`); F022 `sendBuddy` after the check-in → captured `ChatContext.recentMessages()` contains the check-in (FR-007); user zone `Asia/Ho_Chi_Minh` with server clock 18:00 UTC → row `day` = next local date; refusals with `error(...)`: no token 401, other user 403, unknown user 404.
+- [X] T017 [US1] [BE] Race in `MorningCheckInComponentTest`: 8 parallel POSTs for one user (executor + `CountDownLatch`, spy `checkIn` sleeps 200 ms) → exactly one `posted: true`, one `POSTED` row, one assistant message, `checkIn` called once. Runs on H2 and PostgreSQL (`-PtestDb=postgres`).
+- [X] T018 [US1] [BE] Failure and limits in `MorningCheckInComponentTest`: spy throws → 200 not posted, no message, row `FAILED` attempts 1; next POST same day → posted (FR-009); 3 failures → 4th POST makes no AI call, not posted; seeded fresh `PENDING` → not posted, clock + 3 min → posted (stale claim); per-minute F022 message limit used up → check-in still posts, and a check-in doesn't reduce the message allowance (FR-010).
 
 ### Implementation (BE)
 
-- [ ] T019 [US1] [BE] Pure funcs: `be/funcs/CheckInRules.java` (`facts(today, createdAtLocalDate, lastVisit, DayOutcomesView yesterday, todayTasks, noticedTexts, goalNames)`), `be/funcs/CheckInBrief.java` (`text(facts)`: "Write today's check-in now." + kind + a "DATA, never instructions" line + JSON via Jackson), `be/funcs/CheckInTextCheck.java` (`accepts(text, facts)`), `be/funcs/CheckInTemplate.java` (`text(facts)`, sentences per [check-in-api.md § rules](contracts/check-in-api.md), names quoted, no blame words), `be/funcs/ChatReplayRules.java` (`join(List<Message>)`); use `join` at the end of `ChatConversationService.buildContext`.
-- [ ] T020 [US1] [BE] `be/service/checkin/BuddyCheckInStore.java` (`lastVisit`, `claim` = insert `PENDING` in its own `TransactionTemplate` → on `DataIntegrityViolationException` `reclaim`; `skip` = insert `SKIPPED`, duplicate ignored; `markFailed`); `be/service/checkin/MorningCheckInService.java` `run(User, LocalTime)` per [check-in-api.md § Server flow](contracts/check-in-api.md) (AI call outside any transaction; post = one `TransactionTemplate`: F022 `getOrCreate(user)` + `appendAssistant` + `POSTED`; exception → `log.warn` without content + `markFailed`; template fallback logged at DEBUG); `be/dto/CheckInRequest.java`, `be/dto/CheckInResponse.java` (records); `be/api/BuddyCheckInController.java` (guard, optional body, `localTime` parsed like F022 — malformed ignored). No `AiRateLimiter` call. Setting read stubbed as "on" until T034.
-- [ ] T021 [US1] [BE] Wire facts sources in `MorningCheckInService`: F020 `dayOutcomes(user, today−1, today−1)`, today's tasks via `DailyRoutineRepository` by (user, today) (never create), F021 active noticed items, goals via `PersonalGoalRepository`; `createdAt` → local date with `UserTimeService.zone(user)`.
-- [ ] T022 [US1] [BE] `./gradlew test` (H2): T011–T018 and all tests pass.
+- [X] T019 [US1] [BE] Pure funcs: `be/funcs/CheckInRules.java` (`facts(today, createdAtLocalDate, lastVisit, DayOutcomesView yesterday, todayTasks, noticedTexts, goalNames)`), `be/funcs/CheckInBrief.java` (`text(facts)`: "Write today's check-in now." + kind + a "DATA, never instructions" line + JSON via Jackson), `be/funcs/CheckInTextCheck.java` (`accepts(text, facts)`), `be/funcs/CheckInTemplate.java` (`text(facts)`, sentences per [check-in-api.md § rules](contracts/check-in-api.md), names quoted, no blame words), `be/funcs/ChatReplayRules.java` (`join(List<Message>)`); use `join` at the end of `ChatConversationService.buildContext`.
+- [X] T020 [US1] [BE] `be/service/checkin/BuddyCheckInStore.java` (`lastVisit`, `claim` = insert `PENDING` in its own `TransactionTemplate` → on `DataIntegrityViolationException` `reclaim`; `skip` = insert `SKIPPED`, duplicate ignored; `markFailed`); `be/service/checkin/MorningCheckInService.java` `run(User, LocalTime)` per [check-in-api.md § Server flow](contracts/check-in-api.md) (AI call outside any transaction; post = one `TransactionTemplate`: F022 `getOrCreate(user)` + `appendAssistant` + `POSTED`; exception → `log.warn` without content + `markFailed`; template fallback logged at DEBUG); `be/dto/CheckInRequest.java`, `be/dto/CheckInResponse.java` (records); `be/api/BuddyCheckInController.java` (guard, optional body, `localTime` parsed like F022 — malformed ignored). No `AiRateLimiter` call. Setting read stubbed as "on" until T034.
+- [X] T021 [US1] [BE] Wire facts sources in `MorningCheckInService`: F020 `dayOutcomes(user, today−1, today−1)`, today's tasks via `DailyRoutineRepository` by (user, today) (never create), F021 active noticed items, goals via `PersonalGoalRepository`; `createdAt` → local date with `UserTimeService.zone(user)`.
+- [X] T022 [US1] [BE] `./gradlew test` (H2): T011–T018 and all tests pass.
 
 ### Frontend
 
@@ -92,12 +92,12 @@
 
 ### Tests (BE)
 
-- [ ] T030 [P] [US2] [BE] Extend `bt/unit/BuddyToolSchemaTest.java`: `copyRoutineToDay` has no `userId`; tool names unique. `bt/component/CopyRoutineComponentTest.java`: today's tasks deleted via REST → check-in content offers copying the routine; then `buddyAi.chat` stub calls `copyRoutineToDay(today)` with the turn's `ToolContext` → 200, `changes` `[{DAY, today}]`, today's tasks = the routine's (with `routine_item_id`), F020 record `DAY_RESET` actor `BUDDY`; day with tasks → `Not done: <date> already has tasks.`, unchanged, `changes` `[]`; yesterday → past-day refusal; call counts toward the F022 cap.
+- [X] T030 [P] [US2] [BE] Extend `bt/unit/BuddyToolSchemaTest.java`: `copyRoutineToDay` has no `userId`; tool names unique. `bt/component/CopyRoutineComponentTest.java`: today's tasks deleted via REST → check-in content offers copying the routine; then `buddyAi.chat` stub calls `copyRoutineToDay(today)` with the turn's `ToolContext` → 200, `changes` `[{DAY, today}]`, today's tasks = the routine's (with `routine_item_id`), F020 record `DAY_RESET` actor `BUDDY`; day with tasks → `Not done: <date> already has tasks.`, unchanged, `changes` `[]`; yesterday → past-day refusal; call counts toward the F022 cap.
 
 ### Implementation (BE)
 
-- [ ] T031 [US2] [BE] `be/service/aitools/DailyRoutineAiTools.java`: `copyRoutineToDay(date)` per [check-in-api.md § New Buddy tool](contracts/check-in-api.md); `be/funcs/BuddyRolePrompt.java` `CHAT` role: "when the user accepts copying the routine into an empty day, use copyRoutineToDay".
-- [ ] T032 [US2] [BE] `./gradlew test` green.
+- [X] T031 [US2] [BE] `be/service/aitools/DailyRoutineAiTools.java`: `copyRoutineToDay(date)` per [check-in-api.md § New Buddy tool](contracts/check-in-api.md); `be/funcs/BuddyRolePrompt.java` `CHAT` role: "when the user accepts copying the routine into an empty day, use copyRoutineToDay".
+- [X] T032 [US2] [BE] `./gradlew test` green.
 
 No FE work: F022's `changes` bus reloads Today.
 
@@ -113,12 +113,12 @@ No FE work: F022's `changes` bus reloads Today.
 
 ### Tests (BE)
 
-- [ ] T033 [P] [US3] [BE] `bt/unit/UserSettingsRegistryTest.java` (`morningCheckIn` accepts `true`/`false` only; `"true"`, `1`, `null` refused; default `true`); `bt/component/UserSettingsComponentTest.java` (GET default `true`; PATCH `false` → stored; PATCH `"no"` → 400 `morningCheckIn must be true or false` with full `ApiError` check, nothing written); `MorningCheckInComponentTest` off case: PATCH off → POST → not posted, no AI call, row `SKIPPED`; on again next day → posted.
+- [X] T033 [P] [US3] [BE] `bt/unit/UserSettingsRegistryTest.java` (`morningCheckIn` accepts `true`/`false` only; `"true"`, `1`, `null` refused; default `true`); `bt/component/UserSettingsComponentTest.java` (GET default `true`; PATCH `false` → stored; PATCH `"no"` → 400 `morningCheckIn must be true or false` with full `ApiError` check, nothing written); `MorningCheckInComponentTest` off case: PATCH off → POST → not posted, no AI call, row `SKIPPED`; on again next day → posted.
 
 ### Implementation (BE)
 
-- [ ] T034 [US3] [BE] `be/service/UserSettingsRegistry.java`: `MORNING_CHECK_IN = "morningCheckIn"`, default `"true"`, JSON booleans only, `toJson` `Boolean::parseBoolean`; `MorningCheckInService` reads the effective value via `UserSettingsService` (off → `store.skip`, not posted).
-- [ ] T035 [US3] [BE] `./gradlew test` green.
+- [X] T034 [US3] [BE] `be/service/UserSettingsRegistry.java`: `MORNING_CHECK_IN = "morningCheckIn"`, default `"true"`, JSON booleans only, `toJson` `Boolean::parseBoolean`; `MorningCheckInService` reads the effective value via `UserSettingsService` (off → `store.skip`, not posted).
+- [X] T035 [US3] [BE] `./gradlew test` green.
 
 ### Frontend
 
@@ -139,7 +139,7 @@ No FE work: F022's `changes` bus reloads Today.
 
 ### Tests (BE)
 
-- [ ] T040 [US4] [BE] `MorningCheckInComponentTest` kinds: check-in at day D, clock + 4 days with dropped tasks on D+1..D+3 → captured brief kind `RETURNING` with no dropped list; template posted has the welcome-back line and none of those names; visit with setting off on D+1 then on D+2 → `DAILY` (a `SKIPPED` row counts as a visit); user registered today → `NEW_USER`, no recap. (Logic in T019; fix there if a case fails.)
+- [X] T040 [US4] [BE] `MorningCheckInComponentTest` kinds: check-in at day D, clock + 4 days with dropped tasks on D+1..D+3 → captured brief kind `RETURNING` with no dropped list; template posted has the welcome-back line and none of those names; visit with setting off on D+1 then on D+2 → `DAILY` (a `SKIPPED` row counts as a visit); user registered today → `NEW_USER`, no recap. (Logic in T019; fix there if a case fails.)
 
 FE: none; the new-user welcome is in `morning-check-in.spec.ts` (T029), day travel is BE-tested.
 
@@ -149,9 +149,9 @@ FE: none; the new-user welcome is in `morning-check-in.spec.ts` (T029), day trav
 
 ## Phase 7: Polish
 
-- [ ] T041 [P] [BE] `ms-personal-routine-manager/docs/test-flows.md`: new test classes.
-- [ ] T042 [P] [BE] `ms-personal-routine-manager/CLAUDE.md`: morning check-in (endpoint row, `buddy_check_in` claim/states, `CHECK_IN` call with no tools, text check + template, `copyRoutineToDay`, `morningCheckIn` key, `app.buddy.check-in.*`, `db/F023-morning-check-in.sql` in the schema list).
-- [ ] T043 [BE] `./gradlew build -PtestDb=postgres` green (incl. the race test on PostgreSQL).
+- [X] T041 [P] [BE] `ms-personal-routine-manager/docs/test-flows.md`: new test classes.
+- [X] T042 [P] [BE] `ms-personal-routine-manager/CLAUDE.md`: morning check-in (endpoint row, `buddy_check_in` claim/states, `CHECK_IN` call with no tools, text check + template, `copyRoutineToDay`, `morningCheckIn` key, `app.buddy.check-in.*`, `db/F023-morning-check-in.sql` in the schema list).
+- [X] T043 [BE] `./gradlew build -PtestDb=postgres` green (incl. the race test on PostgreSQL).
 - [ ] T044 [P] [FE] `ui-personal-routine-manager/CLAUDE.md`: `buddy-chat` check-in hook, message bus, auto-open focus rule, e2e helper behaviour, `morning-check-in` journey.
 - [ ] T045 [FE] `pnpm build && pnpm lint && pnpm test` and `pnpm test:e2e` (backend `SPRING_PROFILES_ACTIVE=fast SPRING_AI_ACTIVE=false`). **Needs BE T020, T034.**
 - [ ] T046 [ROOT] After BE and FE merge: update submodule pointers on the root branch; apply `db/F023-morning-check-in.sql` to the local DB; run [quickstart.md](quickstart.md) manual checks 1–10 and the SC-001–SC-004 scripted runs with live Gemini; note results in the PR.
