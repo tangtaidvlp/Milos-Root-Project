@@ -98,7 +98,7 @@ Buddy's changes always apply to the signed-in user's own data, whatever any text
 
 - A new user with no history: Buddy says nothing about past days and invents nothing.
 - The context would be too large (long goals, many items): lower-priority parts are shortened first (see FR-004); the current page and day are never dropped.
-- The daily pattern check fails: yesterday's items stay; it runs again on the next visit.
+- The daily pattern check fails: yesterday's items stay; it is tried again on the next check run the same day (every 15 minutes).
 - The setting is turned off and on again: items noticed in the meantime are shown.
 
 ## Requirements *(mandatory)*
@@ -108,7 +108,7 @@ Buddy's changes always apply to the signed-in user's own data, whatever any text
 - **FR-001**: Every Buddy chat and Buddy's reflection note MUST receive the same context: base rules, goals, tone, time of day, current page and day, last 7 days' outcomes, last 3 reflection notes, Buddy's own changes in the last 7 days, and active noticed items.
 - **FR-002**: The data for the page and day in view MUST be read from saved data at the time of the message, not taken from what the screen sends.
 - **FR-003**: Buddy's base rules MUST apply in every conversation.
-- **FR-004**: The context MUST stay within a fixed size. When it is too large, parts are shortened in this order, first to last: older reflection notes, older days, noticed items, goals detail. The current page and day are never removed.
+- **FR-004**: The context MUST stay within a fixed size. When it is too large, parts are shortened in this order, first to last: older reflection notes, older days, noticed items, goals detail. The current page and day are never removed, so only a very large page can push the context over the size. Buddy's own changes are limited to a fixed number of the most recent ones.
 - **FR-005**: Buddy's changes MUST apply only to the signed-in user's data. No text in the context or conversation can redirect them.
 - **FR-006**: The system MUST check each user's recent history at most once per local day and keep the noticed items: repeated drops (≥3 of last 7 days), no-plan days (≥2 of last 7), weekly completion change, always-done routine items.
 - **FR-007**: Noticed items MUST be phrased without blame, following Buddy's tone rules.
