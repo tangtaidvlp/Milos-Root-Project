@@ -91,7 +91,7 @@ When the user returns after 2 or more days away, the check-in welcomes them back
 - **FR-002**: There MUST be at most one check-in per user per local day, across devices and tabs.
 - **FR-003**: The check-in MUST include yesterday's outcome (dropped tasks named, praise for done ones), today's plan in short, and exactly one nudge toward a goal or a noticed item. It is at most 5 sentences.
 - **FR-004**: When today has no tasks, the check-in MUST offer to plan, including copying the routine.
-- **FR-005**: After a gap of 2 or more days, the check-in MUST welcome the user back in one line and MUST NOT list the missed days.
+- **FR-005**: After a gap of 2 or more days (the last visit was 2 or more days before today), the check-in MUST welcome the user back in one line and MUST NOT list the missed days.
 - **FR-006**: The check-in MUST follow the user's chosen tone and Buddy's no-blame rules.
 - **FR-007**: The check-in MUST be a normal message the user can reply to.
 - **FR-008**: Each user MUST have a "Morning check-in" on/off setting, on by default, saved per user.
@@ -116,5 +116,5 @@ When the user returns after 2 or more days away, the check-in welcomes them back
 ## Assumptions
 
 - Needs F020 (local day, day outcomes), F021 (shared context, noticed items), F022 (one conversation and panel on every page).
-- "Visit" means the user opens any signed-in page.
+- "Visit" means the user opens any signed-in page after onboarding (onboarding itself is not a visit).
 - In-app only; notifications are out of scope.
