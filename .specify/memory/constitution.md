@@ -137,11 +137,11 @@ readable; mocks of our own code give false confidence.
 
 ### III. Versioned, Backward-Compatible Data Changes
 
-- **Until production phase 1** (current local phase): Hibernate `ddl-auto` MAY build and
+- **Until production phase 1** (ended 2026-12-01): Hibernate `ddl-auto` MAY build and
   update the schema so the model can change quickly. A change the `prod` database needs (it
   runs `ddl-auto: validate`) ships as an idempotent `db/<feature>.sql` script, applied before
   the new image starts.
-- **From production phase 1:** Flyway is adopted with the first stable schema as its baseline
+- **From production phase 1** (current; baseline `V1__baseline.sql`): Flyway is adopted with the first stable schema as its baseline
   migration. From then on, schema changes MUST be versioned Flyway migrations committed with
   the code and executed automatically on startup or in the deploy pipeline. Production keeps
   `ddl-auto: validate`, and Hibernate MUST NOT generate schema outside `fast`. CI tests MUST
