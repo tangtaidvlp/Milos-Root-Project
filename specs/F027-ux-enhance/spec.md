@@ -90,7 +90,7 @@ A done task's "Done" badge on the Circle view label has a green background and w
 
 ### Functional Requirements
 
-- **FR-001**: The Circle view MUST show a day category overview card everywhere the Circle view appears (Today, Default routine, Reflection compare).
+- **FR-001**: Both board views (Circle and Timeline) MUST show the day category overview above the board everywhere they appear (Today, Default routine, Reflection compare, Onboarding Timeline).
 - **FR-002**: The bar MUST give each category one segment whose width is its total task minutes ÷ 24 h. Tasks without a category form one "Uncategorised" segment in a neutral colour.
 - **FR-003**: Unplanned time MUST show as a grey "free" segment with its hours as text. When planned time ≥ 24 h, there is no free segment and segments scale to the planned total.
 - **FR-004**: The overview MUST show the bar and a legend with a colour dot and name per category, in bar order (largest first, Uncategorised last). No card, title or summary (user feedback).
@@ -122,7 +122,7 @@ A done task's "Done" badge on the Circle view label has a green background and w
 ## Assumptions
 
 - The bar measures **planned** time (all tasks of the day, done or not), not done time; Analytics already covers done time.
-- The bar sits above the clock face inside the Circle board; the timeline view gets no bar (not requested).
+- The bar sits above the board in both Circle and Timeline views (user feedback).
 - Percentages and hours round to whole percent and one decimal hour (e.g. "14.5 h"), like Analytics.
 - "Day/Month" uses the app's current date locale (en-GB): numeric "6/12" on bars.
 - "How tasks going" is used exactly as written.
