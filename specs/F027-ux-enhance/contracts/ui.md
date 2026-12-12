@@ -2,7 +2,7 @@
 
 ## DayCategoryBar (`radial-view/components/DayCategoryBar.tsx`)
 
-Props: `{ tasks: BoardTask[]; categories?: TaskCategory[] }`. Rendered by `RadialBoard` as a sibling card above the board.
+Props: `{ tasks: BoardTask[]; categories?: TaskCategory[] }`. Rendered by `RadialBoard` above the board: bar + legend only, no card, title or summary.
 
 ```
 ┌ ui-card ─────────────────────────────────────────────┐

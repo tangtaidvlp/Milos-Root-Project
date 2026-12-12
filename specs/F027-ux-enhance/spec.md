@@ -93,7 +93,7 @@ A done task's "Done" badge on the Circle view label has a green background and w
 - **FR-001**: The Circle view MUST show a day category overview card everywhere the Circle view appears (Today, Default routine, Reflection compare).
 - **FR-002**: The bar MUST give each category one segment whose width is its total task minutes ÷ 24 h. Tasks without a category form one "Uncategorised" segment in a neutral colour.
 - **FR-003**: Unplanned time MUST show as a grey "free" segment with its hours as text. When planned time ≥ 24 h, there is no free segment and segments scale to the planned total.
-- **FR-004**: The card MUST show a title, a planned-hours summary ("X h of 24 h planned") and a legend with a colour dot and name per category in the bar, in bar order (largest first, Uncategorised last).
+- **FR-004**: The overview MUST show the bar and a legend with a colour dot and name per category, in bar order (largest first, Uncategorised last). No card, title or summary (user feedback).
 - **FR-005**: Segment and dot colours MUST match the category's colour as used on Analytics, in both themes.
 - **FR-006**: Each segment MUST show name, hours and percent on hover; the bar MUST give screen readers all shares and the free time.
 - **FR-007**: The bar MUST follow the current task data (updates after any task change, no reload).
