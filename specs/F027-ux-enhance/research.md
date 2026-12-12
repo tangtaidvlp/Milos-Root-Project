@@ -1,7 +1,7 @@
 # Research: F027
 
 ## R1 Where the overview bar lives
-- **Decision**: `DayCategoryBar` rendered inside `RadialBoard`, between the toolbar and `.rv-body`.
+- **Decision**: `RadialBoard` renders `DayCategoryBar` as a sibling card above the board (user feedback: not nested).
 - **Rationale**: `RadialBoard` is the Circle view everywhere (Today, Default routine, Reflection compare) and already gets `routine.tasks` + `categories` (`BoardProps`). One place covers FR-001 and FR-007 (it re-renders with task changes).
 - **Alternatives**: Each page renders it. Rejected: 3 call sites, same data.
 

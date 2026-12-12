@@ -2,7 +2,7 @@
 
 ## DayCategoryBar (`radial-view/components/DayCategoryBar.tsx`)
 
-Props: `{ tasks: BoardTask[]; categories?: TaskCategory[] }`. Rendered by `RadialBoard` only.
+Props: `{ tasks: BoardTask[]; categories?: TaskCategory[] }`. Rendered by `RadialBoard` as a sibling card above the board.
 
 ```
 ┌ ui-card ─────────────────────────────────────────────┐
@@ -17,6 +17,7 @@ Props: `{ tasks: BoardTask[]; categories?: TaskCategory[] }`. Rendered by `Radia
 - Free text is hidden when the free segment is under ~15% wide.
 - Segment `title`: `"<name> · <h> · <n>%"`. Bar: `role="img"`, `aria-label` = all shares + free.
 - Segments under 1% keep a minimum width of 2px.
+- Category segments show their hours inside (white text) when at least 8% of the bar.
 
 ## Analytics
 
