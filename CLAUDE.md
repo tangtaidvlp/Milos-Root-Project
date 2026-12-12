@@ -30,3 +30,4 @@ Note: My word meaning "be"=Backend, "fe"=Frontend, "root"=This folder
 - Subagent tasks: one module or file group, done in under 2–3 minutes, prompt self-contained.
 - Nothing is done until a test, typecheck or build passes.
 - Low-impact findings: note them in the project, don't fix.
+- A change to behaviour that a `CLAUDE.md` or `.claude/rules/*.md` describes updates that file in the same commit. Reviews check it.
