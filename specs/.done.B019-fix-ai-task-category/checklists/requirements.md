@@ -6,7 +6,7 @@
 - [x] Expected vs actual behavior stated
 - [x] Severity and blast radius stated
 - [x] Root cause located (code read)
-- [ ] Reproduced live (skipped: dry review)
+- [x] Reproduced live (owner's log: `LazyInitializationException`, 2026-12-12)
 - [x] Regression tests defined, testable
 - [x] Fix scoped; no API/FE/schema change
 - [x] No [NEEDS CLARIFICATION] markers

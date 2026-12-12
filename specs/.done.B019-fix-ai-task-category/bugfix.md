@@ -2,7 +2,7 @@
 
 **Bugfix Branch**: `fix/B019-fix-ai-task-category`
 **Created**: 2026-12-12
-**Status**: Fixed (main cause found in live log 2026-12-12)
+**Status**: Closed (PR #29 merged `13d2e9b`, deployed 2026-12-12, CD run 48963357888)
 **Affected project(s)**: ms-personal-routine-manager
 **Input**: "AI can't update the default task category, dry review"
 
@@ -63,4 +63,5 @@
 - [x] Regression tests pass
 - [x] Full suite: H2 468 tests, 0 failures, 7 skipped (Postgres-only)
 - [x] Build
-- [ ] Manual: Buddy changes a default-routine task's category on the Default routine page
+- [x] Manual: Buddy changes a default-routine task's category on the Default routine page (owner, local, 2026-12-12)
+- [x] CI (Postgres) green on PR and `main`
