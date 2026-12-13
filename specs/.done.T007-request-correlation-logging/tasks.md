@@ -26,6 +26,6 @@
 
 - [x] T014 Opus review of both diffs (`/code-review`), fix until no critical/high/medium findings
 - [x] T015 Merge both branches to `main`, push; FE deploys on push; run BE `CD` workflow on `main`
-- [ ] T016 Prod checks V1-V4 from [quickstart.md](quickstart.md)
+- [x] T016 Prod checks V1-V4 from [quickstart.md](quickstart.md)
 
 Phases 1 and 2 are independent and can run in parallel.
