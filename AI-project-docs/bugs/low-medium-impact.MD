@@ -1,10 +1,12 @@
-# Low-impact issues
+# Low/medium-impact issues
 
 > Parked for later; don't work on them unless asked. When one is fixed, set its Status to `Done (<date>, <PR>)`.
 > `—` = no ticket yet; file one (`/speckit-feature-init defect <name>`) when we decide to fix it.
 
 | Ticket | Bug | Description | Status |
 |---|---|---|---|
+| — | **Medium**: JWT signing key generated at startup | `AuthenticationService.java:47` builds a new HS256 key on every start, so each deploy/restart signs out every user; breaks the BE rule "JWT key must come from a secret". Fix: read it from an env var (e.g. `JWT_SECRET` in `/opt/app/.env`). Not fixed yet: only one user (the owner), and a forced sign-in after deploy is acceptable for now. | Open |
+| — | Alloy `netdev` shows the container network | `prometheus.exporter.unix` reads `/proc/net/dev` from inside the Alloy container, so `node_network_*` is Alloy's own veth, not the EC2 NIC (T008). Drop `"netdev"` from `config.alloy` or ignore those series. | Open |
 | B013 | Timeline board ignores its `label` | Screen readers always hear "Timeline board" instead of "Day plan" / "Plan" / "Reality". See `B013.MD`. | Open |
 | — | Settings kept after the session expires | When the 401 refresh fails (B014), the user is signed out but their settings stay in memory until the next sign-in reloads them (`useAuthSession.ts`). | Open |
 | — | `console.log` in onboarding submit | `completeOnboarding.ts:13` logs the user ID and default routine to the browser console. | Open |
