@@ -4,7 +4,7 @@ Read this first to continue. Updated with every merge and before long steps.
 
 ## Now
 
-- **Feature**: F035 task-form
+- **Feature**: F035 task-form (being coded)
 - **Step**: start its worktree, copy its drafted docs from `~/Projects.worktrees/_drafts/` if they are there, then code
 
 ## Progress
@@ -21,7 +21,8 @@ Read this first to continue. Updated with every merge and before long steps.
 | F038 setting-lessons | – | – | – | – | – |
 | F039 circle | ✓ | ✓ | ✓ | ✓ | ✓ |
 | F040 analytics | ✓ | ✓ | ✓ | ✓ | ✓ |
-| F041 remaining-pages | – | – | – | – | – |
+| F041 sign-in-onboarding | ✓ | ✓ | ✓ | ✓ | ✓ |
+| F042 remaining-pages | – | – | – | – | – |
 
 ## How each feature runs
 
