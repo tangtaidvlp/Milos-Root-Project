@@ -4,7 +4,7 @@ Read this first to continue. Updated with every merge and before long steps.
 
 ## Now
 
-- **Feature**: F037 todo and F042 remaining-pages (in parallel)
+- **Feature**: F042 remaining-pages: clean-up and accessibility (T004 to T006)
 - **Step**: start its worktree, copy its drafted docs from `~/Projects.worktrees/_drafts/` if they are there, then code
 
 ## Progress
@@ -17,7 +17,7 @@ Read this first to continue. Updated with every merge and before long steps.
 | F034 timeline-tasks | ✓ | ✓ | ✓ | ✓ | ✓ |
 | F035 task-form | ✓ | ✓ | ✓ | ✓ | ✓ |
 | F036 buddy-chat | ✓ | ✓ | ✓ | ✓ | ✓ |
-| F037 todo | – | – | – | – | – |
+| F037 todo | ✓ | ✓ | ✓ | ✓ | ✓ |
 | F038 setting-lessons | ✓ | ✓ | ✓ | ✓ | ✓ |
 | F039 circle | ✓ | ✓ | ✓ | ✓ | ✓ |
 | F040 analytics | ✓ | ✓ | ✓ | ✓ | ✓ |
