@@ -4,7 +4,7 @@ Read this first to continue. Updated with every merge and before long steps.
 
 ## Now
 
-- **Feature**: F033 today-header-tools
+- **Feature**: F033 today-header-tools (coded in parallel with F040)
 - **Step**: start its worktree, copy its drafted docs from `~/Projects.worktrees/_drafts/` if they are there, then code
 
 ## Progress
@@ -20,7 +20,7 @@ Read this first to continue. Updated with every merge and before long steps.
 | F037 todo | – | – | – | – | – |
 | F038 setting-lessons | – | – | – | – | – |
 | F039 circle | – | – | – | – | – |
-| F040 analytics | – | – | – | – | – |
+| F040 analytics | ✓ | ✓ | ✓ | ✓ | ✓ |
 | F041 remaining-pages | – | – | – | – | – |
 
 ## How each feature runs
