@@ -1,6 +1,6 @@
 # E003 – Milos theme
 
-**Type**: Epic | **Created**: 2026-12-31 | **Status**: In progress
+**Type**: Epic | **Created**: 2026-12-31 | **Status**: Built and merged; waiting for the owner (APPROVALS)
 
 ## Summary
 
