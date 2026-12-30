@@ -7,6 +7,8 @@ This file holds the exact wording and the step-by-step behaviour of the intro sl
 
 No open choices left. Decisions are recorded at the end of this file.
 
+**F041 (2026-12-31)**: restyled with the Milos theme (the mockups below are the old look). Slide 3 now says Analytics exists (replaces D1); "Routine Buddy" is "Buddy"; on phones a Schedule | Buddy switch at the bottom changes view.
+
 **Visual design**: the desktop mockups in [resources/](./resources/) are the source of truth for layout and look: 4 slides (`D · Slide 1–4 …png`) and 5 tour steps (`D · Tour 1–5 of 5 …png`). If this script and a mockup disagree on layout, follow the mockup. If they disagree on wording, raise it. There are no phone mockups yet, so phone behaviour follows the rules below.
 
 ---
@@ -50,21 +52,21 @@ Icon: two arrows (repeat) · Label: HOW A DAY WORKS
 
 Icon: bar chart · Label: SEE HOW YOU REALLY SPEND YOUR TIME
 
-> **Your habits, in numbers (coming soon).**
+> **Your habits, in numbers.**
 >
-> Milos keeps track of what you planned and what you actually did. Soon you'll be able to see a breakdown of how you really spend your time.
+> Milos keeps track of what you planned and what you actually did. Analytics shows you a breakdown of how you really spend your time.
 
-### Slide 4 – Let Routine Buddy do the work · What to do first
+### Slide 4 – Let Buddy do the work · What to do first
 
-Icon: sparkles · Label: LET ROUTINE BUDDY DO THE WORK
+Icon: Buddy's face · Label: LET BUDDY DO THE WORK
 
 > **You don't have to plan every detail.**
 >
-> Tell Routine Buddy about your day ("I work 9 to 5, gym at 6") and it builds your routine for you. Later, ask it to rearrange things and it will.
+> Tell Buddy about your day ("I work 9 to 5, gym at 6") and it builds your routine for you. Later, ask it to rearrange things and it will.
 
 Below the paragraph is a light-blue callout box with a small blue heading **First step**:
 
-> Set up your Weekday and Weekend routines, by hand or by chatting with Routine Buddy.
+> Set up your Weekday and Weekend routines, by hand or by chatting with Buddy.
 
 Bottom row of this slide, from left to right: **Back** · progress dots · *I'll explore myself* (text link) · **Show me around** (blue button).
 
@@ -96,7 +98,7 @@ Bottom row of this slide, from left to right: **Back** · progress dots · *I'll
 | 1 of 5 | **Weekday / Weekend switch** (top bar) | Below the switch | "You have two default routines. Switch here to set up each one." |
 | 2 of 5 | **Routine board** (whole card) | To the right of the board, near its top | "This is your default routine. Every new day starts as a copy of it." |
 | 3 of 5 | **… button** (tools row of the board) | Above the button | "Tap an empty time to add a task, or use the … menu." |
-| 4 of 5 | **Routine Buddy chat** (whole panel) | To the left of the panel, near its top | "Or just tell Buddy about your day, and it fills in the board for you." |
+| 4 of 5 | **Buddy chat** (whole panel) | To the left of the panel, near its top | "Or just tell Buddy about your day, and it fills in the board for you." |
 | 5 of 5 | **Ready to roll** button | Below the button | "When both routines look right, finish here. Your changes are already saved as you go." Button: **Got it** (ends the tour) |
 
 Step 1, step 5 and slide 4 talk about two separate routines. Weekday/Weekend separation ships with this feature (see Decisions).
@@ -117,7 +119,7 @@ The mockups also show some changes to the setup screen itself:
 |-------|-------|----------------|
 | Top bar | none | A **How it works** text link, to the left of the Weekday/Weekend switch |
 | Board header subtitle | "Drag to reorder" | "Every new weekday starts as a copy of this · drag to move" (presumably "weekend" on the Weekend tab) |
-| Routine Buddy greeting | "Hi! I'm your Routine Buddy. We can build your schedule together. Try telling me your first habit…" | "Hi! I'm your Routine Buddy. Tell me about your day, like "I wake up at 7:00 and work 9 to 5", and I'll build the routine. Or tap an empty time to add a task yourself." |
+| Buddy greeting | "Hi! I'm your Routine Buddy. We can build your schedule together. Try telling me your first habit…" | "Hi! I'm Buddy. Tell me about your day, like "I wake up at 7:00 and work 9 to 5", and I'll build the routine. Or tap an empty time to add a task yourself." |
 
 The zoom (− 100% +) and **Gap clear** controls in the mockups already exist and don't change.
 
