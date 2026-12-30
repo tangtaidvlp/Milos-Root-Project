@@ -4,7 +4,7 @@ Read this first to continue. Updated with every merge and before long steps.
 
 ## Now
 
-- **Feature**: F042 remaining-pages: clean-up and accessibility (T004 to T006)
+- **Feature**: none, all 12 are merged
 - **Step**: start its worktree, copy its drafted docs from `~/Projects.worktrees/_drafts/` if they are there, then code
 
 ## Progress
@@ -22,7 +22,7 @@ Read this first to continue. Updated with every merge and before long steps.
 | F039 circle | ✓ | ✓ | ✓ | ✓ | ✓ |
 | F040 analytics | ✓ | ✓ | ✓ | ✓ | ✓ |
 | F041 sign-in-onboarding | ✓ | ✓ | ✓ | ✓ | ✓ |
-| F042 remaining-pages | – | – | – | – | – |
+| F042 remaining-pages | ✓ | ✓ | ✓ | ✓ | ✓ |
 
 ## How each feature runs
 
