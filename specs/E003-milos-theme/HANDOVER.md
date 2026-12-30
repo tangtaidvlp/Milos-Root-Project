@@ -4,7 +4,7 @@ Read this first to continue. Updated with every merge and before long steps.
 
 ## Now
 
-- **Feature**: F033 today-header-tools (coded in parallel with F040)
+- **Feature**: F034 timeline-tasks (F039 circle in parallel)
 - **Step**: start its worktree, copy its drafted docs from `~/Projects.worktrees/_drafts/` if they are there, then code
 
 ## Progress
@@ -13,7 +13,7 @@ Read this first to continue. Updated with every merge and before long steps.
 |---|---|---|---|---|---|
 | F031 theme-foundation | ✓ | ✓ | ✓ | ✓ | ✓ |
 | F032 app-shell | ✓ | ✓ | ✓ | ✓ | ✓ |
-| F033 today-header-tools | – | – | – | – | – |
+| F033 today-header-tools | ✓ | ✓ | ✓ | ✓ | ✓ |
 | F034 timeline-tasks | – | – | – | – | – |
 | F035 task-form | – | – | – | – | – |
 | F036 buddy-chat | – | – | – | – | – |
