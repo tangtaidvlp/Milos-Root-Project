@@ -95,7 +95,7 @@ Bottom row of this slide, from left to right: **Back** · progress dots · *I'll
 |------|------------|-------------------------|-----------|
 | 1 of 5 | **Weekday / Weekend switch** (top bar) | Below the switch | "You have two default routines. Switch here to set up each one." |
 | 2 of 5 | **Routine board** (whole card) | To the right of the board, near its top | "This is your default routine. Every new day starts as a copy of it." |
-| 3 of 5 | **+ button** (bottom-right of board) | Above the button | "Add a task yourself: name, start time, length." |
+| 3 of 5 | **… button** (tools row of the board) | Above the button | "Tap an empty time to add a task, or use the … menu." |
 | 4 of 5 | **Routine Buddy chat** (whole panel) | To the left of the panel, near its top | "Or just tell Buddy about your day, and it fills in the board for you." |
 | 5 of 5 | **Ready to roll** button | Below the button | "When both routines look right, finish here. Your changes are already saved as you go." Button: **Got it** (ends the tour) |
 
@@ -117,7 +117,7 @@ The mockups also show some changes to the setup screen itself:
 |-------|-------|----------------|
 | Top bar | none | A **How it works** text link, to the left of the Weekday/Weekend switch |
 | Board header subtitle | "Drag to reorder" | "Every new weekday starts as a copy of this · drag to move" (presumably "weekend" on the Weekend tab) |
-| Routine Buddy greeting | "Hi! I'm your Routine Buddy. We can build your schedule together. Try telling me your first habit…" | "Hi! I'm your Routine Buddy. Tell me about your day, like "I wake up at 7:00 and work 9 to 5", and I'll build the routine. Or tap + to add tasks yourself." |
+| Routine Buddy greeting | "Hi! I'm your Routine Buddy. We can build your schedule together. Try telling me your first habit…" | "Hi! I'm your Routine Buddy. Tell me about your day, like "I wake up at 7:00 and work 9 to 5", and I'll build the routine. Or tap an empty time to add a task yourself." |
 
 The zoom (− 100% +) and **Gap clear** controls in the mockups already exist and don't change.
 
