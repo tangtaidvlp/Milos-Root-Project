@@ -4,7 +4,7 @@ Read this first to continue. Updated with every merge and before long steps.
 
 ## Now
 
-- **Feature**: F034 timeline-tasks (merging), then F035 task-form
+- **Feature**: F035 task-form
 - **Step**: start its worktree, copy its drafted docs from `~/Projects.worktrees/_drafts/` if they are there, then code
 
 ## Progress
@@ -14,7 +14,7 @@ Read this first to continue. Updated with every merge and before long steps.
 | F031 theme-foundation | ✓ | ✓ | ✓ | ✓ | ✓ |
 | F032 app-shell | ✓ | ✓ | ✓ | ✓ | ✓ |
 | F033 today-header-tools | ✓ | ✓ | ✓ | ✓ | ✓ |
-| F034 timeline-tasks | – | – | – | – | – |
+| F034 timeline-tasks | ✓ | ✓ | ✓ | ✓ | ✓ |
 | F035 task-form | – | – | – | – | – |
 | F036 buddy-chat | ✓ | ✓ | ✓ | ✓ | ✓ |
 | F037 todo | – | – | – | – | – |
