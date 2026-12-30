@@ -20,7 +20,7 @@ Read this first to continue. Updated with every merge and before long steps.
 | F037 todo | – | – | – | – | – |
 | F038 setting-lessons | – | – | – | – | – |
 | F039 circle | – | – | – | – | – |
-| F040 analytics | – | – | – | – | – |
+| F040 analytics | ✓ | ✓ | ✓ | ✓ | ✓ |
 | F041 remaining-pages | – | – | – | – | – |
 
 ## How each feature runs
