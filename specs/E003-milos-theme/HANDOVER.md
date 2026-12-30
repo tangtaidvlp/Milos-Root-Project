@@ -4,7 +4,7 @@ Read this first to continue. Updated with every merge and before long steps.
 
 ## Now
 
-- **Feature**: F034 timeline-tasks and F036 buddy-chat (in parallel)
+- **Feature**: F034 timeline-tasks (merging), then F035 task-form
 - **Step**: start its worktree, copy its drafted docs from `~/Projects.worktrees/_drafts/` if they are there, then code
 
 ## Progress
@@ -16,7 +16,7 @@ Read this first to continue. Updated with every merge and before long steps.
 | F033 today-header-tools | ✓ | ✓ | ✓ | ✓ | ✓ |
 | F034 timeline-tasks | – | – | – | – | – |
 | F035 task-form | – | – | – | – | – |
-| F036 buddy-chat | – | – | – | – | – |
+| F036 buddy-chat | ✓ | ✓ | ✓ | ✓ | ✓ |
 | F037 todo | – | – | – | – | – |
 | F038 setting-lessons | – | – | – | – | – |
 | F039 circle | ✓ | ✓ | ✓ | ✓ | ✓ |
