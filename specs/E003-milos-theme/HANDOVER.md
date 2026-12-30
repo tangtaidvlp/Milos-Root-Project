@@ -4,8 +4,7 @@ Read this first to continue. Updated with every merge and before long steps.
 
 ## Now
 
-- **Feature**: none, all 12 are merged
-- **Step**: start its worktree, copy its drafted docs from `~/Projects.worktrees/_drafts/` if they are there, then code
+All 12 features are built, tested, reviewed and merged (2026-12-31). Nothing was deployed. Next: the owner answers [APPROVALS.md](APPROVALS.md); each "yes" becomes a new small feature.
 
 ## Progress
 
@@ -27,7 +26,7 @@ Read this first to continue. Updated with every merge and before long steps.
 ## How each feature runs
 
 1. New worktree from `main`: `git worktree add ../Projects.worktrees/<F0NN-name> -b feat/<F0NN-name> main`, init the FE submodule, same branch name there, `pnpm install`.
-2. `specs/F0NN-name/`: spec → plan → tasks → `/speckit-analyze`.
+2. `specs/F0NN-name/` (closed ones: `specs/.done.F0NN-name/`): spec → plan → tasks → `/speckit-analyze`.
 3. Sonnet codes in small commits; Opus reviews the diff; loop until clean.
 4. FE PR, merge with `[skip ci]`; then root PR (spec + submodule bump), merge.
 5. Update this file.
@@ -39,3 +38,4 @@ Read this first to continue. Updated with every merge and before long steps.
 - The backend checkout is on `chore/ai-trace-logging`, without F028 to F030 (APPROVALS A5). E003 doesn't touch the backend; test against `~/Projects.worktrees/_e2e-backend` (backend `main`, `cb04192`):
   `APP_CORS_ALLOWED_ORIGINS=http://localhost:5174,http://localhost:5175 SPRING_PROFILES_ACTIVE=fast SPRING_AI_ACTIVE=false SERVER_PORT=8081 java -jar build/libs/routinemanager-1.0.0-beta.jar`
 - Scripts, next to the design files: `check.sh <F0NN-name> [filter]` builds, serves on 5174, runs all e2e and takes a screenshot of every page; `land.sh <F0NN-name> "<title>"` gates and merges both PRs; `render.mjs` draws the boards into `boards/*.png`.
+- Safari: `pnpm exec playwright install webkit` is done. The refresh cookie is `Secure`, so WebKit needs https or a proxy that drops the flag; the focus tests and the pinch test are Chromium only.
