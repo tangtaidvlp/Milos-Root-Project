@@ -45,10 +45,12 @@ The design leaves out or changes something the app has. Decided without asking, 
 | D5 | To-do page shows no views, search, filter, sort, edit or schedule | Row "…" menu: priority, Schedule, Edit, Delete. One quiet "Filter" button opens views, search, category and sort | F030 shipped these days ago; Todoist and TickTick keep them behind a menu too |
 | D6 | Burger menu vs phone tab bar | Tab bar; the rest under More | [NN/g](https://www.nngroup.com/articles/hamburger-menus/): hidden navigation is used less and slows people down |
 | D7 | Sketch has no date picker or routine name | Clicking the date still opens the picker. The routine name goes | The picker is the only quick way to a far date; it adds nothing to the screen |
-| D8 | Hearts and message times in chat need data the backend doesn't send | Thumbs-up, smile, grouping and typing dots now. No heart or time labels | A made-up reaction would be dishonest; see APPROVALS |
+| D8 | Hearts in the chat need data the backend doesn't send | Time labels, thumbs-up, smile, grouping and typing dots now. No heart | A made-up reaction would be dishonest; see APPROVALS A1 |
 | D9 | Analytics sketch shows figures the API doesn't have | Build what the API can answer. Leave out the rest | No invented figures; see APPROVALS |
 | D10 | Dark theme only has task colours (§15) | Derive dark values with the same roles, checked for contrast | The app already ships a dark theme, so it can't break |
 | D11 | Light task colours come from the backend and already match §2 | No backend change | Same values |
+| D12 | Task cards show only name and time (§8). Today they also show category, a to-do mark and a ✕ | Remove all three from the card. The task's dialog has the category, the to-do link and Delete | Same abilities, one place; F030 FR-016's mark is replaced by the link |
+| D13 | Lessons board says "Buddy can see them too" | Leave that sentence out | Buddy doesn't read lessons yet; see APPROVALS A7 |
 
 ## Rules for every feature
 

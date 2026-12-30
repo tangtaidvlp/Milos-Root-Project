@@ -4,15 +4,15 @@ Read this first to continue. Updated with every merge and before long steps.
 
 ## Now
 
-- **Feature**: F032 app-shell
-- **Step**: spec
+- **Feature**: F033 today-header-tools
+- **Step**: start its worktree, copy its drafted docs from `~/Projects.worktrees/_drafts/` if they are there, then code
 
 ## Progress
 
 | Feature | Spec | Code | Test | Review | Merged |
 |---|---|---|---|---|---|
 | F031 theme-foundation | ✓ | ✓ | ✓ | ✓ | ✓ |
-| F032 app-shell | – | – | – | – | – |
+| F032 app-shell | ✓ | ✓ | ✓ | ✓ | ✓ |
 | F033 today-header-tools | – | – | – | – | – |
 | F034 timeline-tasks | – | – | – | – | – |
 | F035 task-form | – | – | – | – | – |
