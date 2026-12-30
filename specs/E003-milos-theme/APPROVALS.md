@@ -11,4 +11,5 @@ Nothing here blocks the work: each has a default already in place.
 | A5 | Root `main` (`cece090`) pins the backend to `chore/ai-trace-logging` (`d54f297`), which doesn't have F028, F029 and F030: the To-do and Lessons pages fail with it. Merge backend `main` into that branch, or pin back to `cb04192`? | Not touched. E003 is tested against backend `main` (`cb04192`) | Open |
 | A6 | Some canvas colours are stronger than the rules file: to-do blocks (`#DBE8FF`, `#FFD0DB`) and category buttons (`#BEEFDA`…). Use the canvas ones? | The rules file, because it is newer by minutes and says it wins | Open |
 | A7 | Should Buddy read the user's lessons? The Lessons board says so | Not claimed on the page; no backend change | Open |
+| A9 | Please try on a real iPhone: the task form and Buddy with the keyboard open, pinch zoom, and hold-to-drag. I could only test in desktop Chromium with touch emulation | Built to the rules; not proven on a device | Open |
 | A8 | "Forgot Password?" and the Google, Facebook and Apple buttons on sign-in do nothing (they never did). Build them, or hide them until they work? | Left as they are | Open |
