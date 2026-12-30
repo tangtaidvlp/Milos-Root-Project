@@ -30,7 +30,8 @@ One branch, worktree, review and merge each, in this order.
 | 8 | F038 setting-lessons | Personal setting and Lessons pages | Web 9–13; Phone 14–18 | F035 |
 | 9 | F039 circle | Circle view | Web 6, 7; Phone 6, 7 | F034 |
 | 10 | F040 analytics | Analytics page | Web 14–18; Phone 19–23 | F031 |
-| 11 | F041 remaining-pages | Default routine, Profile, sign-in, onboarding, tour; delete dead CSS | none (rules only) | all |
+| 11 | F041 sign-in-onboarding | Sign-in, onboarding, intro slides, tour | none (rules only) | F036 |
+| 12 | F042 remaining-pages | Default routine, Profile, Reflection; delete dead CSS; accessibility pass | none (rules only) | all |
 
 ## Feature conflicts and decisions
 
