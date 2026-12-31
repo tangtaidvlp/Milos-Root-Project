@@ -21,8 +21,8 @@ Backend only. No new dependency, no migration.
 | # | Decision | Why |
 |---|---|---|
 | R1 | `RoutineViewService` checks ownership before every legacy call, through `CurrentUserGuard.requireUser(owner)`; the two delete endpoints go through it too | Every legacy endpoint passes there, inside one transaction. The services stay usable by Buddy and to-dos, which scope by user themselves |
-| R2 | Unknown or null id → 404; someone else's → 403; checked for the whole batch before any change | Spec edge case: all or nothing |
-| R3 | The services clear ids on tasks and routines they create (`addDailyTasks`, `addDefaultTasks`, `createDefaultRoutine`, `updateDefaultRoutine`) | JPA merges an entity that has an id, which overwrites that row (FR-012) |
+| R2 | Unknown or null id → 404, except on delete; someone else's → 403; checked for the whole batch before any change | Spec edge case: all or nothing |
+| R3 | The services clear ids on tasks and routines they create (`addDailyTasks`, `addDefaultTasks`, `createDefaultRoutine`, `updateDefaultRoutine`) | JPA doesn't treat an entity with an id as new (FR-012) |
 | R4 | Refresh cookie path `/api/v1/auth`; sign-out deletes the cookie's token row | Sign-out must receive the cookie |
 | R5 | Expired tokens are deleted by the existing daily retention job's schedule | No new cron setting |
 | R6 | Password shorter than 8 characters → 400 at sign-up only | Old accounts must still sign in |

@@ -109,8 +109,8 @@ The key that signs access tokens comes from a configured secret, so a redeploy d
 ### Functional Requirements
 
 - **FR-001**: Every routine/task endpoint MUST check the caller owns the user, routine or task it names; otherwise forbidden. Covers the 11 unguarded endpoints in `DailyRoutineController` and `DefaultRoutineController`.
-- **FR-012**: Creating tasks or routines MUST ignore ids sent in the body, so a request can't overwrite or take over an existing row (found 2026-12-31).
-- **FR-002**: An unknown routine or task id MUST return not-found, never a server error.
+- **FR-012**: Creating tasks or routines MUST ignore ids sent in the body, so the rows are always new (found 2026-12-31: such requests failed with a server error).
+- **FR-002**: An unknown routine or task id MUST return not-found, never a server error. Deleting a task that is already gone succeeds, as today (a stale board may delete twice; SC-007).
 - **FR-003**: A component test MUST prove user B editing A's task is refused and A's data is unchanged.
 - **FR-004**: Sign-out MUST end the current session on the server; other sessions of the same user stay valid.
 - **FR-005**: The session cookie MUST reach both the renew and the sign-out requests (and nothing else outside auth).
