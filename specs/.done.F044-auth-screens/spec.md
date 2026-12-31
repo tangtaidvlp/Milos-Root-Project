@@ -90,6 +90,6 @@ On wide screens a blue panel beside the form shows a sample day and a short Budd
 
 ## Assumptions
 
-- Changed by the owner after the merge (2026-12-31): the panel is on the left and the form on the right, mirrored from Web 19-21, each half the width, with the panel shown from 1240 px. Above 760 px each form sits in a floating card, and the links under the forms are orange (the secondary colour).
+- Changed by the owner after the merge (2026-12-31): the panel is on the left and the form on the right, mirrored from Web 19-21, each half the width, with the panel shown from 1240 px. Above 760 px each form sits in a floating card under a large centred logo and name, and the links under the forms are orange (the secondary colour).
 - The sample day, its date and chat are fixed text, as in the sketch.
 - The shared theme switch keeps its current size (also used on other screens).
