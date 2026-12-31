@@ -48,6 +48,7 @@ A new user lands on the setup screen. A blue panel says "Welcome to Milos" and l
 2. **Given** step 1, **When** Next or the dimmed area is pressed, **Then** step 2 "Do everything with Buddy support" and the Buddy chat are bright; a phone shows the chat.
 3. **Given** step 2, **When** Next or the dimmed area is pressed, **Then** step 3 "See how it's going" is current, nothing is dimmed and there is no Next; a phone shows the board.
 4. **Given** step 3 on a wide screen, **When** step 1 or 2 is pressed, **Then** that step shows again.
+   **When** "Got it" is pressed, **Then** the panel keeps the three steps as plain text, with no highlight and nothing to press; the bar on smaller screens keeps only the brand.
 5. **Given** any step where "Let's go" is bright, **When** it is pressed, **Then** onboarding is finished and Today opens. If that fails, a message shows and the user stays.
 6. **Given** an empty routine, **When** "Add your first task" is pressed, **Then** the task form opens at 07:00. The card is gone once there is a task.
 7. **Given** no message sent yet, **When** the example "I wake up at 7:00 and work 9 to 5" is pressed, **Then** it is sent to Buddy and the example disappears.
@@ -70,6 +71,7 @@ A new user lands on the setup screen. A blue panel says "Welcome to Milos" and l
 ### Edge Cases
 
 - The user leaves before finishing: the next visit starts at step 1; tasks and chat are kept.
+- The plan sweep runs while the user is still in onboarding: it skips them, so Today is copied from the finished routine.
 - Windows from 761 to 1199 px: three panels don't fit, so the steps are a bar on top (as on a phone) and the board and Buddy stay side by side.
 - Dark theme: not in the sketches; same layout in the app's dark colours.
 - Returning user with a chat history: the history shows and the example does not.
