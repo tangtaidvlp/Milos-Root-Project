@@ -4,7 +4,7 @@
 
 **Created**: 2026-12-31
 
-**Status**: Draft
+**Status**: Done
 
 **Affected project(s)**: ui-personal-routine-manager (FE), ms-personal-routine-manager (BE)
 
