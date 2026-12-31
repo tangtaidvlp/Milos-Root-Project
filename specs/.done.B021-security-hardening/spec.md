@@ -4,7 +4,7 @@
 
 **Created**: 2026-12-13
 
-**Status**: Draft
+**Status**: Done
 
 **Affected project(s)**: ms-personal-routine-manager (BE only)
 

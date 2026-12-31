@@ -4,7 +4,7 @@ Decided 2026-12-31: one VPS, not Railway or AWS. Email goes through SMTP (Resend
 
 ## Before real users
 
-- **Fix B021 first** (`specs/B021-security-hardening`, still open). User Story 1 is critical: the older routine and task endpoints don't check who owns the data. Stories 2 to 4 cover sign-out, passwords and rate limits.
+- B021 (security hardening) is merged (2026-12-31): deploy backend `main` from that day or later, with its `Caddyfile`.
 
 ## 1. Pick the VPS
 
@@ -36,6 +36,7 @@ Decided 2026-12-31: one VPS, not Railway or AWS. Email goes through SMTP (Resend
     APP_IMAGE=routinemanager:local
     DB_PASSWORD=<long random>
     GEMINI_API_KEY=<key>
+    JWT_SECRET=<output of: openssl rand -base64 48>
     API_DOMAIN=api.milosbytomm.site
     APP_CORS_ALLOWED_ORIGINS=https://milosbytomm.site
     SBA_USER=<name>
@@ -47,7 +48,8 @@ Decided 2026-12-31: one VPS, not Railway or AWS. Email goes through SMTP (Resend
     MAIL_FROM="Milos <no-reply@milosbytomm.site>"
 
 - `APP_CORS_ALLOWED_ORIGINS`: the example file says `app.milosbytomm.site`, which has no DNS record. With the wrong value the browser blocks every call.
-- The app doesn't start when `SBA_*` or `MAIL_*` is blank. SMTP must support STARTTLS (587 or 2587, not 465).
+- The app doesn't start when `JWT_SECRET`, `SBA_*` or `MAIL_*` is blank.
+- Limits per address: 5 sign-ups a day and 10 password checks per 15 minutes. People behind one shared network share them. SMTP must support STARTTLS (587 or 2587, not 465).
 - Set `DB_PASSWORD` before the first start; later changes to it don't change the database's password.
 
 ## 4. Frontend
@@ -62,6 +64,6 @@ When the backend answers: GitHub → `ui-personal-routine-manager` → Actions �
 
 ## Later
 
-- Update: `git pull`, then the last two commands of step 3.
+- Update: `git pull`, the last two commands of step 3, then `docker compose -f docker-compose.prod.yml restart caddy` if the `Caddyfile` changed.
 - Backup (the VPS holds the only copy): `docker compose -f docker-compose.prod.yml exec -T database pg_dump -U postgres -Fc postgres > milos-$(date +%F).dump`, and copy it off the server.
 - The "CD" workflow in the backend repo only works with AWS. Replace it once the VPS runs.

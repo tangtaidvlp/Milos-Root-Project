@@ -27,5 +27,6 @@ Backend only. No new dependency, no migration.
 | R5 | Expired tokens are deleted by the existing daily retention job's schedule | No new cron setting |
 | R6 | Password shorter than 8 characters → 400 at sign-up only | Old accounts must still sign in |
 | R7 | One in-memory limiter class shared by `AiRateLimiter` and the address limits; limits in config, raised in `fast` and `test` | E2E and tests sign up many users from one address |
-| R8 | Client address = `request.getRemoteAddr()`; prod already applies the proxy's forwarded headers, and Caddy replaces the ones a client sends | No spoofing by header |
+| R8 | Client address = `request.getRemoteAddr()`; prod already applies the proxy's forwarded headers, Caddy replaces a client's `X-Forwarded-For`, and the Caddyfiles drop its `Forwarded` header | No spoofing by header |
 | R9 | `JWT_SECRET` (at least 32 bytes): required in `prod`; other profiles make a random key when it is empty | No secret in the code |
+| R10 | A refresh token (no `email` claim) is refused as a bearer token | It must not outlive sign-out (SC-002) |
