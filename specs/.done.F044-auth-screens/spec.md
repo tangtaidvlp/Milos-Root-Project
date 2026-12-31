@@ -66,14 +66,14 @@ On wide screens a blue panel beside the form shows a sample day and a short Budd
 
 ### Edge Cases
 
-- Windows from 761 to 1099 px: the form without the panel, because the sample day no longer fits beside it.
+- Windows from 761 to 1239 px: the form without the panel, because the sample day no longer fits beside it.
 - Dark theme: not in the sketches; the same layout in the app's dark colours.
 - A short window: the form scrolls and is never cut off.
 - Opened from a refused sign-in: the text doesn't claim an email was just sent.
 
 ## Requirements *(mandatory)*
 
-- **FR-001**: The three screens MUST follow Web 19-21 from 1100 px and Phone 24-26 up to 760 px: texts, order, sizes.
+- **FR-001**: The three screens MUST follow Web 19-21 from 1240 px and Phone 24-26 up to 760 px: texts, order, sizes.
 - **FR-002**: Every field MUST have a visible name.
 - **FR-003**: Passwords MUST be hidden by default, with a named button to show or hide them.
 - **FR-004**: Checks and server messages MUST show between the fields and the button, and be announced.
@@ -90,6 +90,6 @@ On wide screens a blue panel beside the form shows a sample day and a short Budd
 
 ## Assumptions
 
-- Changed by the owner after the merge (2026-12-31): the panel is on the left and the form on the right, mirrored from Web 19-21.
+- Changed by the owner after the merge (2026-12-31): the panel is on the left and the form on the right, mirrored from Web 19-21, each half the width, with the panel shown from 1240 px.
 - The sample day, its date and chat are fixed text, as in the sketch.
 - The shared theme switch keeps its current size (also used on other screens).
