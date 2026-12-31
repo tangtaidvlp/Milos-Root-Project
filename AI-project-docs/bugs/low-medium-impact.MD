@@ -31,3 +31,4 @@
 | — | Today at about 1100px with both panels open | Beside the open to-do panel the timeline is narrow and task names are cut off (F037). | Open |
 | — | Focus after a dialog in Safari | Safari doesn't focus a clicked button, so closing a dialog opened by mouse leaves the focus on the page. Keyboard users are fine (E003). | Open |
 | — | Reflection e2e hides breakage | `reflection.spec.ts` only runs with `APP_REFLECTION_ENABLED=true`; run it by hand when touching Today or its CSS (E003). | Open |
+| — | E2E fails after about 09:30 | Five tests in `radial-view.spec.ts` and `today-board.spec.ts` expect a 09:00 task that is not done yet, but past tasks count as done. Run with an early browser clock, e.g. `TZ=UTC pnpm test:e2e` from Vietnam before 16:00. Fix: later start times or a fixed clock (B022). | Open |
