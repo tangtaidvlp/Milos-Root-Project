@@ -18,7 +18,7 @@ Values are for the light theme unless marked dark.
 
 | Role | Colour | Rule |
 |---|---|---|
-| Primary | Blue `#2A5FB8` | What you can press, what is selected, what is happening now |
+| Primary | Blue `#2A5FB8` | What you can press, what is selected |
 | Secondary | Orange `#D2420C` | The current time, Buddy and the links under the sign-in forms. Small spots only |
 | Background | `#EBF2FC` | A faded version of the primary, never grey or cream |
 
@@ -26,7 +26,7 @@ Values are for the light theme unless marked dark.
 
 | Name | Value | Used for |
 |---|---|---|
-| Blue | `#2A5FB8` | Current task, selected buttons, the user's messages |
+| Blue | `#2A5FB8` | Selected buttons, the user's messages |
 | Dark blue | `#1B4186` | Text on pale blue |
 | Pale blue | `#DFEAFB` | Current page in the sidebar |
 | Lightest blue | `#F3F8FF` | To-dos without a priority |
@@ -61,8 +61,8 @@ Tasks take these colours in order (round robin). After purple, start again at gr
 | 7 | pink | `#D94A6A` | `#FCEAEE` | `#EE6F8C` | `#392935` |
 | 8 | purple | `#7C5CD6` | `#F0ECFB` | `#9D84EA` | `#2C2D45` |
 
-- `bg` fills the task.
-- `accent` colours the tick circle when the task is done. No vertical bar on the left.
+- A task is filled with 22% of its `accent`, has a 5px bar of the accent on the left, and shows its name in a deep shade of it (F046).
+- `bg` fills category buttons in forms.
 
 ### Categories
 
@@ -79,6 +79,7 @@ The usage bar uses accents from the task palette. Never add a colour from outsid
 
 - Every category keeps its own colour everywhere, also in forms. Never turn them all the same colour.
 - Picked buttons use a deeper shade so white text is easy to read. Buttons that aren't picked have ink text.
+- On Personal setting every category button uses the picked shade with bold white text (F046).
 
 ### Colour rules
 
@@ -194,12 +195,12 @@ The app fills the whole screen, with no margin and no blue frame. On real phones
 ## 8. Timeline and tasks
 
 - One hour is 72px high on web and 64px on phone.
-- Tasks cover the hour lines. The lines start a little further left, so they stay visible.
+- Tasks cover the hour lines, but not the time indicator. The lines start a little further left, so they stay visible.
 - Tasks show a name and a time. No icons.
-- **Coming up:** palette `bg`, empty circle at the right.
-- **Now:** solid blue `#2A5FB8` with white text and the time left. Always this blue, whatever its turn in the palette.
-- **Done:** keeps its palette colour, with grey text and a tick in the accent colour.
-- **Time indicator:** orange label with white text, and an orange line.
+- **Coming up:** tint, bar and coloured name, empty circle at the right.
+- **Now:** solid in its own colour, in the picked shade of section 2, with white text and the time left (F046).
+- **Done:** tint and a faded bar, with grey text and a green tick.
+- **Time indicator:** orange label with white text, and an orange line over the tasks.
 
 ## 9. Usage bar
 

@@ -1,0 +1,12 @@
+# Tasks: UI colour and layout polish
+
+**Input**: [spec.md](spec.md), [plan.md](plan.md). `FE` = `ui-personal-routine-manager/`. One commit per task.
+
+- [x] T001 [US1] FE `palette/utils/taskColor.ts` (+ test), `board/components/TaskBlock.module.css`, `radial-view/components/{ClockArcs,ClockMiddle,TaskLabels}`, `task-category/components/CategoryPills`: task colours (R1 to R3)
+- [x] T002 [US2] FE `board/components/EditingBoard.module.css`: time indicator over tasks (R4)
+- [x] T003 [US3] FE `radial-view/components/RadialBoard`, `TaskLabels.module.css`, `RadialDayChart.module.css`: one scroll, with an e2e in `radial-view.spec.ts` (R5)
+- [x] T004 [US4] FE `todo/pages/TodoPage`, `todo/components/DoneTodos`: subtitle and Done card
+- [x] T005 [US5] FE `task-category/components/CategorySection.module.css`: solid buttons
+- [x] T006 [US6] FE `profile/pages/ProfilePage`: spacing, zoom, Sign out
+- [x] T007 FE `CLAUDE.md` files (each in its task's commit) and `milos-design-rules.md`
+- [x] T008 Lint, unit, build, full e2e, screenshots in both themes at 1600 and 390 px, review
