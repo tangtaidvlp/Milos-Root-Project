@@ -32,3 +32,4 @@
 | — | Focus after a dialog in Safari | Safari doesn't focus a clicked button, so closing a dialog opened by mouse leaves the focus on the page. Keyboard users are fine (E003). | Open |
 | — | Reflection e2e hides breakage | `reflection.spec.ts` only runs with `APP_REFLECTION_ENABLED=true`; run it by hand when touching Today or its CSS (E003). | Open |
 | — | E2E fails after about 09:30 | Five tests in `radial-view.spec.ts` and `today-board.spec.ts` expect a 09:00 task that is not done yet, but past tasks count as done. Run with an early browser clock, e.g. `TZ=UTC pnpm test:e2e` from Vietnam before 16:00. Fix: later start times or a fixed clock (B022). | Open |
+| — | Default routine header cut off | On wide screens the bottom of the Timeline/Circle switch and of Buddy's face is hidden: the board is pulled 8px up over the header (`DefaultRoutinePage.module.css`, `margin-bottom`). Older than F045. | Open |
