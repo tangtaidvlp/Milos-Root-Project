@@ -19,7 +19,7 @@ Values are for the light theme unless marked dark.
 | Role | Colour | Rule |
 |---|---|---|
 | Primary | Blue `#2A5FB8` | What you can press, what is selected, what is happening now |
-| Secondary | Orange `#D2420C` | The current time and Buddy. Small spots only |
+| Secondary | Orange `#D2420C` | The current time, Buddy and the links under the sign-in forms. Small spots only |
 | Background | `#EBF2FC` | A faded version of the primary, never grey or cream |
 
 ### App colours
