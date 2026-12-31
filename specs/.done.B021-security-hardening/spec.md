@@ -4,7 +4,7 @@
 
 **Created**: 2026-12-13
 
-**Status**: Draft
+**Status**: Done
 
 **Affected project(s)**: ms-personal-routine-manager (BE only)
 
@@ -98,6 +98,7 @@ The key that signs access tokens comes from a configured secret, so a redeploy d
 
 ### Edge Cases
 
+- Adding a task, or creating or replacing a routine, with an existing id in the body → a new row is made; the existing one is unchanged.
 - Legacy batch edits mixing own and foreign task ids → whole request refused, nothing changed.
 - Sign-out after the session already expired → succeeds, no error.
 - Rate-limited client behind the reverse proxy → limit is keyed on the real client address, not the proxy's.
@@ -108,14 +109,15 @@ The key that signs access tokens comes from a configured secret, so a redeploy d
 ### Functional Requirements
 
 - **FR-001**: Every routine/task endpoint MUST check the caller owns the user, routine or task it names; otherwise forbidden. Covers the 11 unguarded endpoints in `DailyRoutineController` and `DefaultRoutineController`.
-- **FR-002**: An unknown routine or task id MUST return not-found, never a server error.
+- **FR-012**: Creating tasks or routines MUST ignore ids sent in the body, so the rows are always new (found 2026-12-31: such requests failed with a server error).
+- **FR-002**: An unknown routine or task id MUST return not-found, never a server error. Deleting a task that is already gone succeeds, as today (a stale board may delete twice; SC-007).
 - **FR-003**: A component test MUST prove user B editing A's task is refused and A's data is unchanged.
 - **FR-004**: Sign-out MUST end the current session on the server; other sessions of the same user stay valid.
 - **FR-005**: The session cookie MUST reach both the renew and the sign-out requests (and nothing else outside auth).
 - **FR-006**: The daily cleanup MUST delete expired sessions.
 - **FR-007**: Unused sign-out code (unused service method, commented-out block) MUST be deleted.
-- **FR-008**: Sign-up MUST require a well-formed email and a non-blank password of at least 8 characters; violations return bad request in the standard error body.
-- **FR-009**: Sign-in MUST be limited to 10 attempts per client address per 15 minutes; sign-up to 5 per client address per day. Over the limit → too many requests.
+- **FR-008**: Sign-up MUST require a well-formed email (done in F043) and a non-blank password of at least 8 characters; violations return bad request in the standard error body.
+- **FR-009**: Password checks (sign-in, email verification and new-code requests together) MUST be limited to 10 attempts per client address per 15 minutes; sign-up to 5 per client address per day. Over the limit → too many requests.
 - **FR-010**: Buddy MUST have a global daily call cap across all users (default 500), checked with the existing per-user cap.
 - **FR-011**: The access-token signing key MUST come from a configured secret; prod MUST fail to start without a valid one.
 
@@ -145,4 +147,4 @@ The key that signs access tokens comes from a configured secret, so a redeploy d
 - Cookies set before the path change still renew until they expire (≤7 days) but are not revoked by sign-out; accepted (dev phase).
 - Prod needs a new `JWT_SECRET` (≥32 bytes) in its secret store before deploy; existing access tokens become invalid once, users recover via refresh.
 - Sign-out identifies the session from its cookie; no access token required.
-- Out of scope: password strength beyond length, account lockout, CAPTCHA, email verification.
+- Out of scope: password strength beyond length, account lockout, CAPTCHA, changing how email verification works (F043).
