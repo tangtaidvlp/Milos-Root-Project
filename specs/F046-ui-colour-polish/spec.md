@@ -112,7 +112,7 @@ Tasks are easy to tell apart by colour again, on the Timeline and the Circle.
 
 ### Functional Requirements
 
-- **FR-001**: Coming and finished tasks MUST show a left bar in the task's colour and a tint of it; coming tasks show their name and time in black (the normal light text in dark theme). Open to-dos do the same. Their tick circle has no border.
+- **FR-001**: Coming and finished tasks MUST show a left bar in the task's colour and a tint of it; coming tasks show their name and time in black (the normal light text in dark theme). Open to-dos do the same. Their tick circle has no border and, in light theme, their background is clearly tinted, not near white.
 - **FR-002**: The current task MUST be solid in its own colour on the Timeline and in the Circle (arc, label, line, middle).
 - **FR-003**: The time indicator MUST be drawn over tasks and MUST NOT take clicks or drags.
 - **FR-004**: On phones, the Circle's usage bar, clock and task list MUST share one scroll.

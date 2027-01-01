@@ -29,7 +29,7 @@ Values are for the light theme unless marked dark.
 | Blue | `#2A5FB8` | Selected buttons, the current page in the sidebar (white text and icon, F046), the user's messages |
 | Dark blue | `#1B4186` | Text on pale blue |
 | Pale blue | `#DFEAFB` | Soft fills, such as Save while it can't be used |
-| Lightest blue | `#F3F8FF` | To-dos without a priority |
+| Light blue | `#D0E1FC` | To-dos without a priority |
 | Orange | `#D2420C` | Time indicator, picked board view |
 | Hot orange | `#F94E10` | Heart |
 | Bright orange | `#FF8B48` | Logo |
@@ -212,7 +212,7 @@ The app fills the whole screen, with no margin and no blue frame. On real phones
 
 - White panel with a thin border in the primary blue (F046), radius 12px and 16px padding.
 - A small "Manage" button, grey text without a border, on the title's row opens the To-do list page (F046).
-- Each to-do is a rounded block, 8px apart, radius 12px: lightest blue, or pale pink `#FCECEF` with a flag for high priority. Names are black (the normal light text in dark theme, F046). The tick circle has no border (F046). High priority comes first, finished ones last, without a background.
+- Each to-do is a rounded block, 8px apart, radius 12px: light blue `#D0E1FC`, or with a flag by priority: high pink `#FFD0DB`, medium orange `#FFD3A8`, low blue `#C2DDFF` (F046; dark theme keeps its dark tints). Names are black (the normal light text in dark theme, F046). The tick circle has no border (F046). High priority comes first, finished ones last, without a background.
 - The add field and the to-dos look and work as on the To-do list page: tick at the left, title, flag, "…" menu (F046). No "3 left" counter.
 - A to-do just finished stays, grey and crossed out, with "Undo".
 - "Add a to-do" field sits under the title, above the list (F046).
