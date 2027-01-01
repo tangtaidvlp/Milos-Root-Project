@@ -14,3 +14,4 @@
 - [x] T010 FE `styles/{tokens,base}.css`: picked board view in the secondary colour (FR-011)
 - [x] T011 FE `task-category/components/CategoryPills`: outlined when not picked (FR-012)
 - [x] T012 FE `board/components/TimeField`, `TaskEditModal`, `todo/components/ScheduleDialog`: time picker (FR-013)
+- [x] T013 FE `board/components/EditingBoard`, `settings/utils/settingsSchema`: double hour height, zoom up to 150% (FR-014)

@@ -193,7 +193,7 @@ The app fills the whole screen, with no margin and no blue frame. On real phones
 
 ## 8. Timeline and tasks
 
-- One hour is 72px high on web and 64px on phone.
+- One hour is 144px high on web and 128px on phone at 100% zoom. Zoom goes from 50% to 150% (F046).
 - Tasks cover the hour lines, but not the time indicator. The lines start a little further left, so they stay visible.
 - Tasks show a name and a time. No icons.
 - **Coming up:** tint, bar and coloured name, empty circle at the right.
