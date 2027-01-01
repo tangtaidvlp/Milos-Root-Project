@@ -39,3 +39,4 @@
 - [x] T035 FE `auth/pages/AuthPage`: two-colour name, phone bar, centred form (FR-028)
 - [x] T036 FE `components/layout/TabBar`, `lessons/pages/LessonsPage`, `styles/base.css`: solid current tab, black Write (FR-029)
 - [x] T037 FE `components/layout/navEntries` and page titles: new names and order (FR-030)
+- [x] T038 FE `components/layout/AppShell.css`, `TabBar`: `styles/base.css`: soft blue current page and picked theme (FR-029)

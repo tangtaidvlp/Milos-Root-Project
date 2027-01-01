@@ -26,9 +26,9 @@ Values are for the light theme unless marked dark.
 
 | Name | Value | Used for |
 |---|---|---|
-| Blue | `#2A5FB8` | Selected buttons, the current page in the sidebar (white text and icon, F046), the user's messages |
-| Dark blue | `#1B4186` | Text on pale blue |
-| Pale blue | `#DFEAFB` | Soft fills, such as Save while it can't be used |
+| Blue | `#2A5FB8` | Selected buttons, the user's messages |
+| Dark blue | `#1B4186` | Text on pale blue, the current page's name and icon |
+| Pale blue | `#DFEAFB` | The current page in the sidebar and tab bar, the picked theme (F046); soft fills, such as Save while it can't be used |
 | Light blue | `#D0E1FC` | To-dos without a priority |
 | Orange | `#D2420C` | Time indicator, picked board view |
 | Hot orange | `#F94E10` | Heart |
@@ -133,7 +133,8 @@ The usage bar uses accents from the task palette. Never add a colour from outsid
 
 - **Off:** white, thin `#D8E1EE` border, grey text.
 - **On:** a single button turns solid blue with white text, filled to the edge.
-- **Switches (pick one of several):** one style everywhere. A white box with a thin `#D8E1EE` border. The picked part is solid blue with white text, radius 8px, and 3px of white around it. The rest is grey text or icons, with no lines between them. The theme switch is the example. It also applies to the lengths in "Add a task" and priority in to-dos.
+- **Switches (pick one of several):** one style everywhere. A white box with a thin `#D8E1EE` border. The picked part is solid blue with white text, radius 8px, and 3px of white around it. The rest is grey text or icons, with no lines between them. It also applies to the lengths in "Add a task" and priority in to-dos.
+- In the theme switch, the picked part is pale blue with dark blue, like the current page in the menu (F046).
 - In the priority switch, the picked part takes the priority's colour instead of blue. In Timeline/Circle it is orange, and so is the icon that isn't picked (F046). The To-do button on Today is a switch of one part: white box, blue inside while the panel is open (F046).
 - **Size:** 36px high on web, 40px on phone.
 - **Write on Lessons:** black with white text in both themes (F046).
@@ -176,7 +177,7 @@ The app fills the whole screen, with no margin and no blue frame. On real phones
 - Today, To-do List, Buddy, Lessons, More.
 - Buddy sits in the centre as a 40px face with no visible label. Keep the name "Buddy" for screen readers.
 - The space above and below the tabs is equal.
-- The current tab is solid blue with a white icon and name, like the sidebar's current page (F046).
+- The current tab is pale blue with a dark blue icon and name, like the sidebar's current page (F046).
 
 **Floating cards ("…" menu and Buddy)**
 - 16px from the edges, radius 30px, with a dark layer over the page (about 32% black).
