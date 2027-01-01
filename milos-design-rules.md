@@ -32,7 +32,7 @@ Values are for the light theme unless marked dark.
 | Lightest blue | `#F3F8FF` | To-dos without a priority |
 | Orange | `#D2420C` | Time indicator, picked board view, open To-do button |
 | Hot orange | `#F94E10` | Heart |
-| Bright orange | `#FF8B48` | Buddy's face, logo |
+| Bright orange | `#FF8B48` | Logo |
 | Pale orange | `#FFE4D3` | Buddy's messages |
 | Page | `#EBF2FC` | Page background |
 | Panel | `#FFFFFF` | Sidebar, middle panel, Buddy panel, cards |
@@ -219,6 +219,7 @@ The app fills the whole screen, with no margin and no blue frame. On real phones
 ## 11. Buddy
 
 - Buddy should feel like a friend in a chat app, not an AI tool.
+- Buddy's face is an orange ball (`#FF9A14` to `#FF5408`) with a blue glow (`#376EC5`) from the bottom left, looking right; at night the eyes are closed (F046). The same face everywhere: chat, messages, tab bar.
 - Messenger-style chat: face, name, "Active now", grouped bubbles, typing dots, heart.
 - Buddy's messages are pale orange on the left. The user's are blue on the right.
 - Short, casual messages. The thumbs-up becomes a send button when the user types.
