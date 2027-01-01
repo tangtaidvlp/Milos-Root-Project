@@ -20,3 +20,4 @@
 - [x] T016 FE `board/components/{TimeField,TimePopupField}`, `components/ModalDialog`: floating picker with `@floating-ui/react-dom`, system picker on touch (FR-013)
 - [x] T017 FE `board/utils/taskCard`, `radial-view/components/TaskLabels`: task time format (FR-017)
 - [x] T018 FE `components/icons/brand`, `styles/tokens.css`: new Buddy face (FR-018)
+- [x] T019 FE `todo/components/TodoPanel`: add field first, click opens, done in the menu (FR-019)

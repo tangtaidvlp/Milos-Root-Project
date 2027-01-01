@@ -213,8 +213,8 @@ The app fills the whole screen, with no margin and no blue frame. On real phones
 - A small "Manage" button, grey text without a border, on the title's row opens the To-do list page (F046).
 - Each to-do is a rounded block, 8px apart, radius 12px: lightest blue, or pale pink `#FCEAEE` with a flag for high priority. Names are black (the normal light text in dark theme, F046). High priority comes first, finished ones last, without a background.
 - No circles and no "3 left" counter.
-- Click a to-do to finish it. Finished to-dos are grey and crossed out.
-- "Add a to-do" field sits under the list.
+- Click a to-do to open it. "Mark as done" is in its "…" menu (F046). Finished to-dos are grey and crossed out.
+- "Add a to-do" field sits under the title, above the list (F046).
 
 ## 11. Buddy
 
