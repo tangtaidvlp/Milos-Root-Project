@@ -88,7 +88,7 @@ The usage bar uses accents from the task palette. Never add a colour from outsid
 ## 3. Type
 
 - **Font:** `-apple-system, BlinkMacSystemFont, Inter, system-ui, sans-serif`
-- **Weights:** 700 for titles, 600 for selected items, 500 for normal text and task names on the Timeline (F046), 400 for small labels.
+- **Weights:** 700 for titles, 600 for task names and selected items, 500 for normal text, 400 for small labels.
 - **Panels and forms are lighter:** 400 for everything, 600 only for what the user entered, what is picked, and the main button. See section 12.
 - **Numbers:** use `font-variant-numeric: tabular-nums` for times and hours.
 
@@ -98,7 +98,7 @@ The usage bar uses accents from the task palette. Never add a colour from outsid
 | Page title, such as More (phone) | 26px | 700 |
 | App name, Buddy, To-do panel title | 17px | 700 |
 | Menu rows, message field (phone) | 16px | 500 |
-| Normal text, task names | 15px | 500 |
+| Normal text, task names | 15px | 500, task names 600 |
 | Buttons, switches | 14px | 500 to 600 |
 | Task time | 13px | 500 |
 | Tab names (phone) | 12px | 500, current tab 700 |
