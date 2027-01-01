@@ -29,3 +29,4 @@
 - [x] T025 FE `todo`: done to-dos are read-only, count in tasks (FR-006)
 - [x] T026 FE `analytics/utils/analyticsStory`: seven labelled days (FR-024)
 - [x] T027 FE `todo/components/{TodoList,DoneRow}`: one list for the page and Today's panel (FR-019)
+- [x] T028 FE every `::placeholder` weight; `radial-view/components/ClockMiddle` (FR-025, FR-026)

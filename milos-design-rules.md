@@ -252,7 +252,7 @@ No notes field.
 | Main button | 14px on web, 15px on phone | 600 | White |
 
 **Fields**
-- **Every input field in the app** is white with a thin 1px `#D8E1EE` border and a light grey hint (`#7C8798`). This includes "Add a to-do" and Buddy's message field, which keep their own rounding.
+- **Every input field in the app** is white with a thin 1px `#D8E1EE` border and a light grey hint (`#7C8798`) in the same size and weight as the typed text (F046). This includes "Add a to-do" and Buddy's message field, which keep their own rounding.
 - The border stays the same while typing: a blue cursor shows the active field.
 - Quick picks are a switch, not a field (section 5). Their text is centred and grey, so they don't look like something to type in.
 - Name and time fields are 48px high. Quick picks are 40px. Categories are 32px, 36px on phones.
