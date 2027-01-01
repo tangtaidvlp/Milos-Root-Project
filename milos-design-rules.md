@@ -61,7 +61,7 @@ Tasks take these colours in order (round robin). After purple, start again at gr
 | 7 | pink | `#D94A6A` | `#FCEAEE` | `#EE6F8C` | `#392935` |
 | 8 | purple | `#7C5CD6` | `#F0ECFB` | `#9D84EA` | `#2C2D45` |
 
-- A task is filled with 15% of its `accent` (22% in dark theme), has a 3.75px bar of the accent on the left, and has ink text, 30% darker (`#141B2D`) in light theme (F046).
+- A task is filled with 15% of its `accent` (22% in dark theme), has a 3.75px bar of the accent on the left, and has black text (the normal light text in dark theme) (F046).
 
 ### Categories
 
