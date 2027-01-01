@@ -112,7 +112,7 @@ Tasks are easy to tell apart by colour again, on the Timeline and the Circle.
 
 ### Functional Requirements
 
-- **FR-001**: Coming and finished tasks MUST show a left bar in the task's colour and a tint of it; coming tasks show their name and time in black (the normal light text in dark theme). Open to-dos without a priority use the same text colour.
+- **FR-001**: Coming and finished tasks MUST show a left bar in the task's colour and a tint of it; coming tasks show their name and time in black (the normal light text in dark theme). Open to-dos do the same. Their tick circle has no border.
 - **FR-002**: The current task MUST be solid in its own colour on the Timeline and in the Circle (arc, label, line, middle).
 - **FR-003**: The time indicator MUST be drawn over tasks and MUST NOT take clicks or drags.
 - **FR-004**: On phones, the Circle's usage bar, clock and task list MUST share one scroll.
@@ -128,7 +128,6 @@ Tasks are easy to tell apart by colour again, on the Timeline and the Circle.
 - **FR-014**: At 100% zoom an hour MUST be twice as high as before (web 144px, phone 128px), and zoom MUST stop at 150%; a higher saved zoom shows as 150%.
 - **FR-015**: The menu entry MUST read "To-do list" and the button on Today "To-do"; the to-do panel on Today MUST have a "Manage" button on its title row that opens the To-do list page.
 - **FR-025**: A hint in an input field MUST have the same font size and weight as the typed text; only its colour differs.
-- **FR-027**: Open to-dos with a priority MUST be solid cards: high `#FFB7C9`, medium `#FFD584`, low `#9ED8FF`, in both themes, with black text. The tick circle MUST have no border.
 - **FR-026**: The middle of the Circle MUST show only the time left of the current task ("22m left"), not when it ends.
 - **FR-024**: The 7-day charts on Analytics MUST show seven days, each with a label like `Thu 03/12`, also when a day is empty. The 30-day charts MUST show one column per day, with a date under every seventh, not weekday totals.
 - **FR-023**: The Timeline/Circle switch MUST be in the board's tools row, beside the tools box, not in the page header. On phones it stays at the left of that row. It shows icons only; the names are tips and screen reader names.
