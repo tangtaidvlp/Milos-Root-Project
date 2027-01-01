@@ -113,7 +113,7 @@ The usage bar uses accents from the task palette. Never add a colour from outsid
 | Main panels, web | radius 24px |
 | Main panels, phone | no radius, edge to edge |
 | Floating cards on phone ("…" menu, Buddy) | radius 30px, 16px from the edges |
-| To-do panel | radius 18px |
+| To-do panel | radius 12px |
 | Tasks | radius 14px |
 | Buttons and switches | radius 11px |
 | Form fields, quick picks and form buttons | radius 12px |
@@ -209,7 +209,7 @@ The app fills the whole screen, with no margin and no blue frame. On real phones
 
 ## 10. To-do panel
 
-- White panel with a thin `#D8E1EE` border, radius 18px and 16px padding.
+- White panel with a thin `#D8E1EE` border, radius 12px and 16px padding.
 - A small "Manage" button, grey text without a border, on the title's row opens the To-do list page (F046).
 - Each to-do is a rounded block, 8px apart, radius 12px: lightest blue, or pale pink `#FCEAEE` with a flag for high priority. Names are black (the normal light text in dark theme, F046). High priority comes first, finished ones last, without a background.
 - No circles and no "3 left" counter.
