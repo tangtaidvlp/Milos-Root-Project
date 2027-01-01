@@ -224,7 +224,7 @@ The app fills the whole screen, with no margin and no blue frame. On real phones
 - Messenger-style chat: face, name, "Active now", grouped bubbles, typing dots, heart.
 - Buddy's messages are pale orange on the left. The user's are blue on the right.
 - Short, casual messages. The thumbs-up becomes a send button when the user types.
-- On web, Buddy is a side panel that can be hidden. While hidden, its face sits at the top right, mirrored to look at the label "Need my help?" on its left (F046). On phone, it is a floating card.
+- On web, Buddy is a side panel that can be hidden. While hidden, its face sits at the top right, mirrored to look at the label "Need me?" on its left, in orange (`#B83809`, a deeper shade of the secondary colour so it reads), both in one pale orange box (F046). On phone, it is a floating card.
 
 ## 12. Panels and forms
 

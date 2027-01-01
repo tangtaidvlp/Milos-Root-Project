@@ -30,3 +30,8 @@
 - [x] T026 FE `analytics/utils/analyticsStory`: seven labelled days (FR-024)
 - [x] T027 FE `todo/components/{TodoList,DoneRow}`: one list for the page and Today's panel (FR-019)
 - [x] T028 FE every `::placeholder` weight; `radial-view/components/ClockMiddle` (FR-025, FR-026)
+- [x] T029 FE `analytics`: 30 daily columns (FR-024)
+- [x] T030 FE `components/layout/PageHeader`: "Need me?" beside a mirrored Buddy (FR-018)
+- [x] T031 FE `utils/formatDayMonthYear`, `lessons`: dates as `01/01/27`, shared button for Write (FR-021)
+- [x] T032 FE `components/Switch`, `profile`: smaller switches, more space (FR-008)
+- [x] T033 FE `todo`: stronger light tints, "Mark as done" in the menu instead of the tick circle (FR-001, FR-019)

@@ -127,17 +127,17 @@ Tasks are easy to tell apart by colour again, on the Timeline and the Circle.
 - **FR-013**: Start and end times MUST be picked, not typed, in the task and schedule dialogs: in a floating 24-hour picker on computers, in the system's time picker on touch devices. Ends MUST offer 24:00 and no time at or before Starts.
 - **FR-014**: At 100% zoom an hour MUST be twice as high as before (web 144px, phone 128px), and zoom MUST stop at 150%; a higher saved zoom shows as 150%.
 - **FR-015**: The menu entry MUST read "To-do list" and the button on Today "To-do"; the to-do panel on Today MUST have a "Manage" button on its title row that opens the To-do list page.
+- **FR-016**: Finished tasks on the Timeline MUST look clearly fainter than coming ones, with their text still at 4.5:1 or more.
+- **FR-017**: Tasks on the Timeline and the Circle MUST show their time as `12:30-14:00 (1h30m)`.
+- **FR-018**: Buddy's face MUST match "Buddy in the chat" in the Milos theme sketches (day and night) everywhere it shows. On web, while Buddy's panel is closed, the face in the page header MUST be mirrored, with the label "Need me?" on its left, in one pale orange box; both open Buddy.
+- **FR-019**: In the to-do panel on Today, the add field MUST sit under the title, above the to-dos. Its add field and to-dos MUST be the same components as on the To-do list page: no tick circle; the title opens the edit dialog, "…" holds the same menu, where "Mark as done" finishes. One just finished MUST offer "Undo". The panel's border MUST be the primary blue, like its button.
+- **FR-020**: Task colours MUST be the backend palette: green, teal, blue, purple, pink, orange, slate. The frontend's solid fills and repeated accents MUST follow it.
+- **FR-021**: Lessons MUST be listed oldest first, with black `01/01/27` dates (light in dark theme) and orange dots. The hint MUST always be the last line, slightly transparent. Saving a new lesson MUST NOT highlight it.
+- **FR-022**: The date title on Today MUST read weekday, then day/month/year: `Friday, 01/01/27`.
+- **FR-023**: The Timeline/Circle switch MUST be in the board's tools row, beside the tools box, not in the page header. On phones it stays at the left of that row. It shows icons only; the names are tips and screen reader names.
+- **FR-024**: The 7-day charts on Analytics MUST show seven days, each with a label like `Thu 03/12`, also when a day is empty. The 30-day charts MUST show one column per day, with a date under every seventh, not weekday totals.
 - **FR-025**: A hint in an input field MUST have the same font size and weight as the typed text; only its colour differs.
 - **FR-026**: The middle of the Circle MUST show only the time left of the current task ("22m left"), not when it ends.
-- **FR-024**: The 7-day charts on Analytics MUST show seven days, each with a label like `Thu 03/12`, also when a day is empty. The 30-day charts MUST show one column per day, with a date under every seventh, not weekday totals.
-- **FR-023**: The Timeline/Circle switch MUST be in the board's tools row, beside the tools box, not in the page header. On phones it stays at the left of that row. It shows icons only; the names are tips and screen reader names.
-- **FR-022**: The date title on Today MUST read weekday, then day/month/year: `Friday, 01/01/27`.
-- **FR-021**: Lessons MUST be listed oldest first, with black `01/01/27` dates (light in dark theme) and orange dots. The hint MUST always be the last line, slightly transparent. Saving a new lesson MUST NOT highlight it.
-- **FR-020**: Task colours MUST be the backend palette: green, teal, blue, purple, pink, orange, slate. The frontend's solid fills and repeated accents MUST follow it.
-- **FR-019**: In the to-do panel on Today, the add field MUST sit under the title, above the to-dos. Its add field and to-dos MUST be the same components as on the To-do list page: no tick circle; the title opens the edit dialog, "…" holds the same menu, where "Mark as done" finishes. One just finished MUST offer "Undo". The panel's border MUST be the primary blue, like its button.
-- **FR-018**: Buddy's face MUST match "Buddy in the chat" in the Milos theme sketches (day and night) everywhere it shows. On web, while Buddy's panel is closed, the face in the page header MUST be mirrored, with the label "Need my help?" on its left; both open Buddy.
-- **FR-017**: Tasks on the Timeline and the Circle MUST show their time as `12:30-14:00 (1h30m)`.
-- **FR-016**: Finished tasks on the Timeline MUST look clearly fainter than coming ones, with their text still at 4.5:1 or more.
 
 ## Success Criteria *(mandatory)*
 
