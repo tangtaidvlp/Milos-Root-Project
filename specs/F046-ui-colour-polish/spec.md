@@ -90,6 +90,17 @@ Tasks are easy to tell apart by colour again, on the Timeline and the Circle.
 2. **Given** Board zoom, **Then** its buttons are just − and +, without background or border.
 3. **Given** Sign out, **Then** it sits at the right edge of the content column, not of the screen.
 
+### User Story 7 - Enter saves a lesson (Priority: P2)
+
+**Why this priority**: Saving a short lesson shouldn't need the mouse.
+
+**Independent Test**: Write a lesson on web and press Enter.
+
+**Acceptance Scenarios**:
+
+1. **Given** the lesson dialog on web, **When** the user presses Enter, **Then** the lesson is saved; Shift+Enter adds a line.
+2. **Given** a phone, **When** the user presses Enter, **Then** it adds a line.
+
 ### Edge Cases
 
 - A custom task or category colour, however light: white text on it stays readable.
@@ -110,6 +121,7 @@ Tasks are easy to tell apart by colour again, on the Timeline and the Circle.
 - **FR-007**: Category buttons in Personal Setting MUST be solid with bold white text.
 - **FR-008**: Profile MUST use even section spacing, plain zoom buttons and a right-aligned Sign out.
 - **FR-009**: Text contrast MUST stay at 4.5:1 or more in both themes.
+- **FR-010**: In the lesson dialog, Enter MUST save on web (Shift+Enter adds a line) and MUST add a line on phones.
 
 ## Success Criteria *(mandatory)*
 

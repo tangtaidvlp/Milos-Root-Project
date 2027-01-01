@@ -10,3 +10,4 @@
 - [x] T006 [US6] FE `profile/pages/ProfilePage`: spacing, zoom, Sign out
 - [x] T007 FE `CLAUDE.md` files (each in its task's commit) and `milos-design-rules.md`
 - [x] T008 Lint, unit, build, full e2e, screenshots in both themes at 1600 and 390 px, review
+- [x] T009 [US7] FE `lessons/components/LessonForm`: Enter saves on web, with the e2e in `lessons.spec.ts`
