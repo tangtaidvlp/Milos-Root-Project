@@ -122,7 +122,7 @@ Tasks are easy to tell apart by colour again, on the Timeline and the Circle.
 - **FR-008**: Profile MUST use even section spacing (36px), small 34×20px on/off switches (the same in every form), plain zoom buttons and a right-aligned Sign out.
 - **FR-009**: Text contrast MUST stay at 4.5:1 or more in both themes.
 - **FR-010**: In the lesson dialog, Enter MUST save on web (Shift+Enter adds a line) and MUST add a line on phones.
-- **FR-011**: The picked view in the Timeline/Circle switch MUST use the secondary colour (orange).
+- **FR-011**: The picked part of every switch MUST be pale orange with deep orange text; the priority switch keeps the priorities' colours. On/off switches MUST be a lighter solid orange when on.
 - **FR-012**: In the task and to-do dialogs, categories that aren't picked MUST have a white background (the panel colour in dark theme), with border and text in the category's colour.
 - **FR-013**: Start and end times MUST be picked, not typed, in the task and schedule dialogs: in a floating 24-hour picker on computers, in the system's time picker on touch devices. Ends MUST offer 24:00 and no time at or before Starts.
 - **FR-014**: At 100% zoom an hour MUST be twice as high as before (web 144px, phone 128px), and zoom MUST stop at 150%; a higher saved zoom shows as 150%.
@@ -140,7 +140,7 @@ Tasks are easy to tell apart by colour again, on the Timeline and the Circle.
 - **FR-026**: The middle of the Circle MUST show only the time left of the current task ("22m left"), not when it ends. Without a clock (Default routine, other days) it MUST show "10 daily tasks".
 - **FR-027**: The open sidebar MUST say "Beta version" under the app name.
 - **FR-028**: On web, the sign-in page MUST show the name under the logo in the logo's orange ("Mil") and the primary blue ("os"). On phones the brand bar MUST be the same blue in both themes, the logo MUST have a border, and the form MUST be vertically centred under the bar.
-- **FR-029**: The current page MUST be pale blue with a dark blue icon and name, in the sidebar on web and the tab bar on phones, and so MUST the picked part of the theme switch. "Write" on Lessons MUST be black with white text.
+- **FR-029**: The current page MUST be pale blue with a dark blue icon and name, in the sidebar on web and the tab bar on phones. "Write" on Lessons MUST be black with white text.
 - **FR-030**: The menu MUST read Today, To-do List, Daily Routine, Lessons, Analytics, Personal Settings, in that order. The routine page's title MUST be "Daily Routine", the sign-in greeting "Good to see you!" and the Lessons subtitle "Note your lessons".
 
 ## Success Criteria *(mandatory)*
