@@ -105,7 +105,7 @@ The usage bar uses accents from the task palette. Never add a colour from outsid
 | Task time | 13px | 500 |
 | Tab names (phone) | 12px | 500, current tab 700 |
 | Category names | 12px | 400 |
-| Hours in the usage bar | 11px | 600 |
+| Hours in the usage bar | 10px | 600 |
 
 ## 4. Shape and spacing
 
