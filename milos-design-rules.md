@@ -146,6 +146,7 @@ Three white panels on the page background: sidebar, middle, Buddy.
 
 **Sidebar**
 - 228px wide. Collapses to 72px, icons only.
+- "Beta version" in small grey text under the app name; hidden while the sidebar is folded (F046).
 - Theme switch at the bottom, always visible, icons only.
 
 **Middle panel, top to bottom**

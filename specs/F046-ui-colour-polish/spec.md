@@ -137,7 +137,8 @@ Tasks are easy to tell apart by colour again, on the Timeline and the Circle.
 - **FR-023**: The Timeline/Circle switch MUST be in the board's tools row, beside the tools box, not in the page header. On phones it stays at the left of that row. It shows icons only; the names are tips and screen reader names.
 - **FR-024**: The 7-day charts on Analytics MUST show seven days, each with a label like `Thu 03/12`, also when a day is empty. The 30-day charts MUST show one column per day, with a date under every seventh, not weekday totals.
 - **FR-025**: A hint in an input field MUST have the same font size and weight as the typed text; only its colour differs.
-- **FR-026**: The middle of the Circle MUST show only the time left of the current task ("22m left"), not when it ends.
+- **FR-026**: The middle of the Circle MUST show only the time left of the current task ("22m left"), not when it ends. Without a clock (Default routine, other days) it MUST show "10 daily tasks".
+- **FR-027**: The open sidebar MUST say "Beta version" under the app name.
 
 ## Success Criteria *(mandatory)*
 

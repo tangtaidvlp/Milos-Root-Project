@@ -35,3 +35,4 @@
 - [x] T031 FE `utils/formatDayMonthYear`, `lessons`: dates as `01/01/27`, shared button for Write (FR-021)
 - [x] T032 FE `components/Switch`, `profile`: smaller switches, more space (FR-008)
 - [x] T033 FE `todo`: stronger light tints, "Mark as done" in the menu instead of the tick circle (FR-001, FR-019)
+- [x] T034 FE `radial-view/components/ClockMiddle`: "10 daily tasks"; `components/layout/Sidebar`: "Beta version" (FR-026, FR-027)
