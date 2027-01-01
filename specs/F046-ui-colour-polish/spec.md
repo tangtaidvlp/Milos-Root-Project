@@ -112,7 +112,7 @@ Tasks are easy to tell apart by colour again, on the Timeline and the Circle.
 
 ### Functional Requirements
 
-- **FR-001**: Coming and finished tasks MUST show a left bar in the task's colour and a tint of it; coming tasks show their name and time in black (the normal light text in dark theme). Open to-dos do the same. Their tick circle has no border and, in light theme, their background is clearly tinted, not near white.
+- **FR-001**: Coming and finished tasks MUST show a left bar in the task's colour and a tint of it; coming tasks show their name and time in black (the normal light text in dark theme). Open to-dos do the same. In light theme their background is clearly tinted, not near white.
 - **FR-002**: The current task MUST be solid in its own colour on the Timeline and in the Circle (arc, label, line, middle).
 - **FR-003**: The time indicator MUST be drawn over tasks and MUST NOT take clicks or drags.
 - **FR-004**: On phones, the Circle's usage bar, clock and task list MUST share one scroll.
@@ -134,7 +134,7 @@ Tasks are easy to tell apart by colour again, on the Timeline and the Circle.
 - **FR-022**: The date title on Today MUST read weekday, then day/month/year: `Friday, 01/01/27`.
 - **FR-021**: Lessons MUST be listed oldest first, with black `01/01/27` dates (light in dark theme) and orange dots. The hint MUST always be the last line, slightly transparent. Saving a new lesson MUST NOT highlight it.
 - **FR-020**: Task colours MUST be the backend palette: green, teal, blue, purple, pink, orange, slate. The frontend's solid fills and repeated accents MUST follow it.
-- **FR-019**: In the to-do panel on Today, the add field MUST sit under the title, above the to-dos. Its add field and to-dos MUST be the same components as on the To-do list page: a tick finishes, the title opens the edit dialog, "…" holds the same menu. One just finished MUST offer "Undo". The panel's border MUST be the primary blue, like its button.
+- **FR-019**: In the to-do panel on Today, the add field MUST sit under the title, above the to-dos. Its add field and to-dos MUST be the same components as on the To-do list page: no tick circle; the title opens the edit dialog, "…" holds the same menu, where "Mark as done" finishes. One just finished MUST offer "Undo". The panel's border MUST be the primary blue, like its button.
 - **FR-018**: Buddy's face MUST match "Buddy in the chat" in the Milos theme sketches (day and night) everywhere it shows. On web, while Buddy's panel is closed, the face in the page header MUST be mirrored, with the label "Need my help?" on its left; both open Buddy.
 - **FR-017**: Tasks on the Timeline and the Circle MUST show their time as `12:30-14:00 (1h30m)`.
 - **FR-016**: Finished tasks on the Timeline MUST look clearly fainter than coming ones, with their text still at 4.5:1 or more.
