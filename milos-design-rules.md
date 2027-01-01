@@ -134,7 +134,7 @@ The usage bar uses accents from the task palette. Never add a colour from outsid
 - **Off:** white, thin `#D8E1EE` border, grey text.
 - **On:** a single button turns solid blue with white text, filled to the edge.
 - **Switches (pick one of several):** one style everywhere. A white box with a thin `#D8E1EE` border. The picked part is solid blue with white text, radius 8px, and 3px of white around it. The rest is grey text or icons, with no lines between them. The theme switch is the example. It also applies to the lengths in "Add a task" and priority in to-dos.
-- In the priority switch, the picked part takes the priority's colour instead of blue. In Timeline/Circle it is orange. The To-do button on Today is a switch of one part: white box, blue inside while the panel is open (F046).
+- In the priority switch, the picked part takes the priority's colour instead of blue. In Timeline/Circle it is orange, and so is the icon that isn't picked (F046). The To-do button on Today is a switch of one part: white box, blue inside while the panel is open (F046).
 - **Size:** 36px high on web, 40px on phone.
 - **Tools:** undo, redo, zoom, Push mode and "…" share one bordered box, split by thin lines. They are always visible on web. The phone has a shorter set, see section 7.
 - **"…" menu:** holds rare or risky actions, such as Reset day.
