@@ -76,7 +76,7 @@ The usage bar uses accents from the task palette. Never add a colour from outsid
 | No category | `#AAB3BF` | `#566074` |
 
 - Every category keeps its own colour everywhere, also in forms. Never turn them all the same colour.
-- Picked buttons use a deeper shade so white text is easy to read. Buttons that aren't picked are white, with a 1.5px border and text in that same shade (F046). In dark theme they are the panel colour, with a light shade.
+- Picked buttons use a deeper shade so white text is easy to read. Buttons that aren't picked are white, with a 1px border and text in that same shade (F046). In dark theme they are the panel colour, with a light shade.
 - On Personal setting every category button uses the picked shade with bold white text (F046).
 
 ### Colour rules
