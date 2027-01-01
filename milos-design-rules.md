@@ -47,18 +47,17 @@ Values are for the light theme unless marked dark.
 
 ### Task palette
 
-Tasks take these colours in order (round robin). After purple, start again at green.
+Tasks take these colours in order (round robin). After slate, start again at green.
 
 | # | id | Light accent | Light bg | Dark accent | Dark bg |
 |---|---|---|---|---|---|
-| 1 | green | `#10A36B` | `#E3F5EE` | `#34C98E` | `#1B3836` |
-| 2 | orange | `#E07B39` | `#FDF0E5` | `#F0954F` | `#392F2C` |
-| 3 | blue | `#1A6FD4` | `#E8F1FC` | `#5B9DF0` | `#213145` |
-| 4 | grey | `#AAB3BF` | `#F6F7F9` | `#9AA4B1` | `#2B323B` |
-| 5 | slate | `#6F7E94` | `#EEF1F5` | `#8E9CB2` | `#29303C` |
-| 6 | peach | `#EEB692` | `#FEF7F1` | `#E8B08A` | `#383435` |
-| 7 | pink | `#D94A6A` | `#FCEAEE` | `#EE6F8C` | `#392935` |
-| 8 | purple | `#7C5CD6` | `#F0ECFB` | `#9D84EA` | `#2C2D45` |
+| 1 | green | `#0D9465` | `#E7F6F0` | `#36D399` | `#183635` |
+| 2 | teal | `#0D8A9C` | `#E6F5F7` | `#38C6D9` | `#193440` |
+| 3 | blue | `#1D6FE2` | `#E9F1FD` | `#60A5FA` | `#1F3046` |
+| 4 | purple | `#7652D8` | `#F1EEFC` | `#A48BF5` | `#292C45` |
+| 5 | pink | `#D6456B` | `#FCECEF` | `#F47294` | `#362936` |
+| 6 | orange | `#D46622` | `#FDF0E7` | `#F5954E` | `#362E2C` |
+| 7 | slate | `#5D6B82` | `#EFF2F6` | `#94A3B8` | `#27303C` |
 
 - A task is filled with 15% of its `accent` (22% in dark theme), has a 3.75px bar of the accent on the left, and has black text (the normal light text in dark theme) (F046).
 
@@ -68,11 +67,11 @@ The usage bar uses accents from the task palette. Never add a colour from outsid
 
 | Category | Usage bar | Button: border and text, or fill when picked |
 |---|---|---|
-| Health & Fitness | `#10A36B` | `#0C7D53` |
-| Meals & Nutrition | `#E07B39` | `#B3561B` |
-| Work & Study | `#1A6FD4` | `#1A6FD4` |
-| Rest & Leisure | `#7C5CD6` | `#7C5CD6` |
-| Life Caring | `#6F7E94` | `#5F6D83` |
+| Health & Fitness | `#0D9465` | `#0C855B` |
+| Meals & Nutrition | `#D46622` | `#B8591E` |
+| Work & Study | `#1D6FE2` | `#1D6FE2` |
+| Rest & Leisure | `#7652D8` | `#7652D8` |
+| Life Caring | `#5D6B82` | `#5D6B82` |
 | No category | `#AAB3BF` | `#566074` |
 
 - Every category keeps its own colour everywhere, also in forms. Never turn them all the same colour.
@@ -212,7 +211,7 @@ The app fills the whole screen, with no margin and no blue frame. On real phones
 
 - White panel with a thin `#D8E1EE` border, radius 12px and 16px padding.
 - A small "Manage" button, grey text without a border, on the title's row opens the To-do list page (F046).
-- Each to-do is a rounded block, 8px apart, radius 12px: lightest blue, or pale pink `#FCEAEE` with a flag for high priority. Names are black (the normal light text in dark theme, F046). High priority comes first, finished ones last, without a background.
+- Each to-do is a rounded block, 8px apart, radius 12px: lightest blue, or pale pink `#FCECEF` with a flag for high priority. Names are black (the normal light text in dark theme, F046). High priority comes first, finished ones last, without a background.
 - No circles and no "3 left" counter.
 - Click a to-do to open it. "Mark as done" is in its "…" menu (F046). Finished to-dos are grey and crossed out.
 - "Add a to-do" field sits under the title, above the list (F046).
