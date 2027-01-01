@@ -151,7 +151,7 @@ Three white panels on the page background: sidebar, middle, Buddy.
 1. Date with previous and next arrows.
 2. Usage bar with category names below it.
 3. A dividing line.
-4. To-do button at the left; Timeline/Circle and the tools box side by side at the right (F046). No line under this row.
+4. To-do button at the left; Timeline/Circle (icons only) and the tools box side by side at the right (F046). No line under this row.
 5. To-do panel (when open) beside the timeline.
 
 **Don't add:** an Add task button, a visible scroll bar, or a Now/Next footer.
