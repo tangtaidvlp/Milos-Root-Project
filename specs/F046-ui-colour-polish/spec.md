@@ -122,6 +122,7 @@ Tasks are easy to tell apart by colour again, on the Timeline and the Circle.
 - **FR-008**: Profile MUST use even section spacing, plain zoom buttons and a right-aligned Sign out.
 - **FR-009**: Text contrast MUST stay at 4.5:1 or more in both themes.
 - **FR-010**: In the lesson dialog, Enter MUST save on web (Shift+Enter adds a line) and MUST add a line on phones.
+- **FR-011**: The picked view in the Timeline/Circle switch MUST use the secondary colour (orange).
 
 ## Success Criteria *(mandatory)*
 
