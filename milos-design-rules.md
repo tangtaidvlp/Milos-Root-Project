@@ -212,7 +212,7 @@ The app fills the whole screen, with no margin and no blue frame. On real phones
 
 - White panel with a thin border in the primary blue (F046), radius 12px and 16px padding.
 - A small "Manage" button, grey text without a border, on the title's row opens the To-do list page (F046).
-- Each to-do is a rounded block, 8px apart, radius 12px: lightest blue, or pale pink `#FCECEF` with a flag for high priority. Names are black (the normal light text in dark theme, F046). High priority comes first, finished ones last, without a background.
+- Each to-do is a rounded block, 8px apart, radius 12px, coloured by priority: high pink `#FFB7C9`, medium amber `#FFD584`, low blue `#9ED8FF`, the same in both themes, with black text and flag, and a plain white tick circle without a border (F046). Without a priority: lightest blue, name in black (the normal light text in dark theme). High priority comes first, finished ones last, without a background.
 - The add field and the to-dos look and work as on the To-do list page: tick at the left, title, flag, "…" menu (F046). No "3 left" counter.
 - A to-do just finished stays, grey and crossed out, with "Undo".
 - "Add a to-do" field sits under the title, above the list (F046).
