@@ -20,7 +20,7 @@ Tasks are easy to tell apart by colour again, on the Timeline and the Circle.
 
 **Acceptance Scenarios**:
 
-1. **Given** a coming task, **When** the Timeline shows, **Then** it has a bar on the left in its full colour, a clearly tinted background and its name in a deep shade of that colour.
+1. **Given** a coming task, **When** the Timeline shows, **Then** it has a bar on the left in its full colour, a clearly tinted background and dark text (light in the dark theme).
 2. **Given** a task happening now, **When** the Timeline or Circle shows, **Then** it is solid in its own colour, not always blue, with white text.
 3. **Given** the dark theme, **When** the board shows, **Then** the same holds and all text stays readable.
 
@@ -112,7 +112,7 @@ Tasks are easy to tell apart by colour again, on the Timeline and the Circle.
 
 ### Functional Requirements
 
-- **FR-001**: Coming and finished tasks MUST show a left bar in the task's colour and a tint of it; coming tasks show their name in a deep shade of it.
+- **FR-001**: Coming and finished tasks MUST show a left bar in the task's colour and a tint of it; coming tasks show their name and time in the normal text colour.
 - **FR-002**: The current task MUST be solid in its own colour on the Timeline and in the Circle (arc, label, line, middle).
 - **FR-003**: The time indicator MUST be drawn over tasks and MUST NOT take clicks or drags.
 - **FR-004**: On phones, the Circle's usage bar, clock and task list MUST share one scroll.
