@@ -26,9 +26,9 @@ Values are for the light theme unless marked dark.
 
 | Name | Value | Used for |
 |---|---|---|
-| Blue | `#2A5FB8` | Selected buttons, the user's messages |
+| Blue | `#2A5FB8` | Selected buttons, the current page in the sidebar (white text and icon, F046), the user's messages |
 | Dark blue | `#1B4186` | Text on pale blue |
-| Pale blue | `#DFEAFB` | Current page in the sidebar |
+| Pale blue | `#DFEAFB` | Soft fills, such as Save while it can't be used |
 | Lightest blue | `#F3F8FF` | To-dos without a priority |
 | Orange | `#D2420C` | Time indicator, picked board view, open To-do button |
 | Hot orange | `#F94E10` | Heart |
