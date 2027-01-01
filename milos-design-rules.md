@@ -173,7 +173,7 @@ The app fills the whole screen, with no margin and no blue frame. On real phones
 7. Tab bar.
 
 **Tab bar**
-- Today, To-do list, Buddy, Lessons, More.
+- Today, To-do List, Buddy, Lessons, More.
 - Buddy sits in the centre as a 40px face with no visible label. Keep the name "Buddy" for screen readers.
 - The space above and below the tabs is equal.
 - The current tab is solid blue with a white icon and name, like the sidebar's current page (F046).
@@ -190,7 +190,7 @@ The app fills the whole screen, with no margin and no blue frame. On real phones
 
 **More page**
 - Full-width white groups, split by 8px bands of the page colour.
-- Holds the account, Default routine, Personal setting, Analytics, the theme switch and Replay tour.
+- Holds the account, Daily Routine, Analytics, Personal Settings, the theme switch and Replay tour.
 
 **Don't add:** a + button, zoom buttons (people pinch the timeline to zoom), or a visible scroll bar.
 
