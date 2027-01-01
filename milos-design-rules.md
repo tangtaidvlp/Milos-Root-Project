@@ -101,7 +101,7 @@ The usage bar uses accents from the task palette. Never add a colour from outsid
 | Normal text, task names | 15px | 500, task names 600 |
 | Buttons, switches | 14px | 500 to 600 |
 | Task time | 13px | 500 |
-| Tab names (phone) | 12px | 500, current tab 700 |
+| Tab names (phone) | 12px, 11px on the narrowest phones | 500, current tab 600 |
 | Category names | 12px | 400 |
 | Hours in the usage bar | 10px | 600 |
 
@@ -136,6 +136,7 @@ The usage bar uses accents from the task palette. Never add a colour from outsid
 - **Switches (pick one of several):** one style everywhere. A white box with a thin `#D8E1EE` border. The picked part is solid blue with white text, radius 8px, and 3px of white around it. The rest is grey text or icons, with no lines between them. The theme switch is the example. It also applies to the lengths in "Add a task" and priority in to-dos.
 - In the priority switch, the picked part takes the priority's colour instead of blue. In Timeline/Circle it is orange, and so is the icon that isn't picked (F046). The To-do button on Today is a switch of one part: white box, blue inside while the panel is open (F046).
 - **Size:** 36px high on web, 40px on phone.
+- **Write on Lessons:** black with white text in both themes (F046).
 - **On/off switches:** 34×20px, blue when on, the same one everywhere (F046).
 - **Tools:** undo, redo, zoom, Push mode and "…" share one bordered box, split by thin lines. They are always visible on web. The phone has a shorter set, see section 7.
 - **"…" menu:** holds rare or risky actions, such as Reset day.
@@ -175,6 +176,7 @@ The app fills the whole screen, with no margin and no blue frame. On real phones
 - Today, To-do list, Buddy, Lessons, More.
 - Buddy sits in the centre as a 40px face with no visible label. Keep the name "Buddy" for screen readers.
 - The space above and below the tabs is equal.
+- The current tab is solid blue with a white icon and name, like the sidebar's current page (F046).
 
 **Floating cards ("…" menu and Buddy)**
 - 16px from the edges, radius 30px, with a dark layer over the page (about 32% black).
