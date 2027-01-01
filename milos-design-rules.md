@@ -19,7 +19,7 @@ Values are for the light theme unless marked dark.
 | Role | Colour | Rule |
 |---|---|---|
 | Primary | Blue `#2A5FB8` | What you can press, what is selected |
-| Secondary | Orange `#D2420C` | The current time, Buddy, the picked board view (Timeline, Circle) and the links under the sign-in forms. Small spots only |
+| Secondary | Orange `#D2420C` | The current time, Buddy, the picked board view (Timeline, Circle), the open To-do button and the links under the sign-in forms. Small spots only |
 | Background | `#EBF2FC` | A faded version of the primary, never grey or cream |
 
 ### App colours
@@ -30,7 +30,7 @@ Values are for the light theme unless marked dark.
 | Dark blue | `#1B4186` | Text on pale blue |
 | Pale blue | `#DFEAFB` | Current page in the sidebar |
 | Lightest blue | `#F3F8FF` | To-dos without a priority |
-| Orange | `#D2420C` | Time indicator, picked board view |
+| Orange | `#D2420C` | Time indicator, picked board view, open To-do button |
 | Hot orange | `#F94E10` | Heart |
 | Bright orange | `#FF8B48` | Buddy's face, logo |
 | Pale orange | `#FFE4D3` | Buddy's messages |
