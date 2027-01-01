@@ -263,7 +263,8 @@ No notes field.
 - Orange is not used for times in a form.
 
 **Times**
-- Starts and Ends open an hour and a minute column under the row, one field at a time (F046). The picked hour and minute are solid blue.
+- On a computer, Starts and Ends open a small floating panel with an hour and a minute column, without scroll bars (F046). The picked hour and minute are solid blue. Picking a minute closes it.
+- On a phone or tablet they open the system's own time picker.
 - Ends offers no time before Starts.
 
 **Length**
