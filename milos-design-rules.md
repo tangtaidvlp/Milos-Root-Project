@@ -198,7 +198,7 @@ The app fills the whole screen, with no margin and no blue frame. On real phones
 - Tasks show a name and a time. No icons.
 - **Coming up:** tint, bar and coloured name, empty circle at the right.
 - **Now:** solid in its own colour, in the picked shade of section 2, with white text and the time left (F046).
-- **Done:** tint and a faded bar, with grey text and a green tick.
+- **Done:** a much paler tint (9%) and a faded bar, with grey text and a green tick.
 - **Time indicator:** orange label with white text, and an orange line over the tasks.
 
 ## 9. Usage bar
