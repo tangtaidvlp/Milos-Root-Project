@@ -117,7 +117,7 @@ Tasks are easy to tell apart by colour again, on the Timeline and the Circle.
 - **FR-003**: The time indicator MUST be drawn over tasks and MUST NOT take clicks or drags.
 - **FR-004**: On phones, the Circle's usage bar, clock and task list MUST share one scroll.
 - **FR-005**: The To-do page MUST explain its purpose under the title, without naming an action the device lacks.
-- **FR-006**: Done MUST be a bold heading with a fold arrow beside it and the number of done to-dos under it, without a card, and its rows when unfolded.
+- **FR-006**: Done MUST be a bold heading with a fold arrow beside it and the number of done to-dos under it ("1 task", "3 tasks"), without a card. Unfolded, its rows are read-only: no click, edit, menu or reopening.
 - **FR-007**: Category buttons in Personal Setting MUST be solid with bold white text.
 - **FR-008**: Profile MUST use even section spacing, plain zoom buttons and a right-aligned Sign out.
 - **FR-009**: Text contrast MUST stay at 4.5:1 or more in both themes.

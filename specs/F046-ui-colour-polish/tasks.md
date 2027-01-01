@@ -26,3 +26,4 @@
 - [x] T022 FE `daily/components/DateNav`: day/month/year title (FR-022)
 - [x] T023 FE `daily` and `default-routine` pages, `CompareBoards`, `BoardToolbar`: view switch in the tools row (FR-023)
 - [x] T024 BE `TodoDonePage.total`; FE `todo/components/DoneTodos`: Done as a heading with the total (FR-006)
+- [x] T025 FE `todo`: done to-dos are read-only, count in tasks (FR-006)
