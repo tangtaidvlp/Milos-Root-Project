@@ -211,7 +211,7 @@ The app fills the whole screen, with no margin and no blue frame. On real phones
 ## 10. To-do panel
 
 - White panel with a thin `#D8E1EE` border, radius 18px and 16px padding.
-- A small "Manage" button on the title's row opens the To-do list page (F046).
+- A small "Manage" button, grey text without a border, on the title's row opens the To-do list page (F046).
 - Each to-do is a rounded block, 8px apart, radius 12px: lightest blue, or pale pink `#FCEAEE` with a flag for high priority. High priority comes first, finished ones last, without a background.
 - No circles and no "3 left" counter.
 - Click a to-do to finish it. Finished to-dos are grey and crossed out.
