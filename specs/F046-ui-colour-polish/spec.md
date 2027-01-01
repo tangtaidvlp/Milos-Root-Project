@@ -134,7 +134,7 @@ Tasks are easy to tell apart by colour again, on the Timeline and the Circle.
 - **FR-022**: The date title on Today MUST read weekday, then day/month/year: `Friday, 01/01/27`.
 - **FR-021**: Lessons MUST be listed oldest first, with black dates (light in dark theme) and orange dots. The hint MUST always be the last line, slightly transparent. Saving a new lesson MUST NOT highlight it.
 - **FR-020**: Task colours MUST be the backend palette: green, teal, blue, purple, pink, orange, slate. The frontend's solid fills and repeated accents MUST follow it.
-- **FR-019**: In the to-do panel on Today, the add field MUST sit under the title, above the to-dos. Its add field and to-dos MUST be the same components as on the To-do list page: a tick finishes, the title opens the edit dialog, "…" holds the same menu. One just finished MUST offer "Undo".
+- **FR-019**: In the to-do panel on Today, the add field MUST sit under the title, above the to-dos. Its add field and to-dos MUST be the same components as on the To-do list page: a tick finishes, the title opens the edit dialog, "…" holds the same menu. One just finished MUST offer "Undo". The panel's border MUST be the primary blue, like its button.
 - **FR-018**: Buddy's face MUST match "Buddy in the chat" in the Milos theme sketches (day and night) everywhere it shows.
 - **FR-017**: Tasks on the Timeline and the Circle MUST show their time as `12:30-14:00 (1h30m)`.
 - **FR-016**: Finished tasks on the Timeline MUST look clearly fainter than coming ones, with their text still at 4.5:1 or more.
