@@ -61,7 +61,7 @@ Tasks are easy to tell apart by colour again, on the Timeline and the Circle.
 **Acceptance Scenarios**:
 
 1. **Given** the To-do page, **Then** a line under the title says to keep to-dos here, put them on the day and mark them done. Wide screens say "drag"; phones, which have no drag, say "schedule".
-2. **Given** finished to-dos, **When** Done is unfolded, **Then** heading, count and rows form one card, with green ticks.
+2. **Given** finished to-dos, **When** Done is unfolded, **Then** the rows show under the heading and the count, with green ticks.
 3. **Given** an empty list, **Then** its message lines up with the page title.
 
 ---
@@ -117,7 +117,7 @@ Tasks are easy to tell apart by colour again, on the Timeline and the Circle.
 - **FR-003**: The time indicator MUST be drawn over tasks and MUST NOT take clicks or drags.
 - **FR-004**: On phones, the Circle's usage bar, clock and task list MUST share one scroll.
 - **FR-005**: The To-do page MUST explain its purpose under the title, without naming an action the device lacks.
-- **FR-006**: Done MUST be one card: heading with a tick and count, and its rows when unfolded.
+- **FR-006**: Done MUST be a bold heading with a fold arrow beside it and the number of done to-dos under it, without a card, and its rows when unfolded.
 - **FR-007**: Category buttons in Personal Setting MUST be solid with bold white text.
 - **FR-008**: Profile MUST use even section spacing, plain zoom buttons and a right-aligned Sign out.
 - **FR-009**: Text contrast MUST stay at 4.5:1 or more in both themes.
@@ -150,4 +150,4 @@ Tasks are easy to tell apart by colour again, on the Timeline and the Circle.
 - White on the raw category colours fails FR-009 (orange 3.0:1, grey 2.1:1), so solid fills use the app's deeper shade of the same colour; blue and purple are unchanged.
 - The category choice in the task and to-do dialogs shows outlined buttons with a solid picked one; all solid would hide the choice.
 - The date header and the tools row stay fixed while the Circle scrolls, as on the Timeline.
-- Backend change: the task palette only (added 2027-01-01). Tasks stored as grey or peach lose their colour; no migration. No security impact; no new requests.
+- Backend changes: the task palette, and `total` in the done to-dos page (added 2027-01-01). Tasks stored as grey or peach lose their colour; no migration. No security impact; no new requests.
