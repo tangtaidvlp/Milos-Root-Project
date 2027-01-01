@@ -127,6 +127,7 @@ Tasks are easy to tell apart by colour again, on the Timeline and the Circle.
 - **FR-013**: Start and end times MUST be picked, not typed, in the task and schedule dialogs: in a floating 24-hour picker on computers, in the system's time picker on touch devices. Ends MUST offer 24:00 and no time at or before Starts.
 - **FR-014**: At 100% zoom an hour MUST be twice as high as before (web 144px, phone 128px), and zoom MUST stop at 150%; a higher saved zoom shows as 150%.
 - **FR-015**: The menu entry MUST read "To-do list" and the button on Today "To-do"; the to-do panel on Today MUST have a "Manage" button on its title row that opens the To-do list page.
+- **FR-020**: Task colours MUST be the backend palette: green, teal, blue, purple, pink, orange, slate. The frontend's solid fills and repeated accents MUST follow it.
 - **FR-019**: In the to-do panel on Today, the add field MUST sit under the title, above the to-dos. A click on a to-do MUST open its edit dialog; marking it done or not done MUST be in its "…" menu.
 - **FR-018**: Buddy's face MUST match "Buddy in the chat" in the Milos theme sketches (day and night) everywhere it shows.
 - **FR-017**: Tasks on the Timeline and the Circle MUST show their time as `12:30-14:00 (1h30m)`.
@@ -146,4 +147,4 @@ Tasks are easy to tell apart by colour again, on the Timeline and the Circle.
 - White on the raw category colours fails FR-009 (orange 3.0:1, grey 2.1:1), so solid fills use the app's deeper shade of the same colour; blue and purple are unchanged.
 - The category choice in the task and to-do dialogs shows outlined buttons with a solid picked one; all solid would hide the choice.
 - The date header and the tools row stay fixed while the Circle scrolls, as on the Timeline.
-- Frontend only; the backend palette doesn't change. No security impact; no new requests.
+- Backend change: the task palette only (added 2027-01-01). Tasks stored as grey or peach lose their colour; no migration. No security impact; no new requests.

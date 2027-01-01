@@ -19,7 +19,7 @@ Values are for the light theme unless marked dark.
 | Role | Colour | Rule |
 |---|---|---|
 | Primary | Blue `#2A5FB8` | What you can press, what is selected |
-| Secondary | Orange `#D2420C` | The current time, Buddy, the picked board view (Timeline, Circle), the open To-do button and the links under the sign-in forms. Small spots only |
+| Secondary | Orange `#D2420C` | The current time, Buddy, the picked board view (Timeline, Circle) and the links under the sign-in forms. Small spots only |
 | Background | `#EBF2FC` | A faded version of the primary, never grey or cream |
 
 ### App colours
@@ -30,7 +30,7 @@ Values are for the light theme unless marked dark.
 | Dark blue | `#1B4186` | Text on pale blue |
 | Pale blue | `#DFEAFB` | Soft fills, such as Save while it can't be used |
 | Lightest blue | `#F3F8FF` | To-dos without a priority |
-| Orange | `#D2420C` | Time indicator, picked board view, open To-do button |
+| Orange | `#D2420C` | Time indicator, picked board view |
 | Hot orange | `#F94E10` | Heart |
 | Bright orange | `#FF8B48` | Logo |
 | Pale orange | `#FFE4D3` | Buddy's messages |
@@ -134,7 +134,7 @@ The usage bar uses accents from the task palette. Never add a colour from outsid
 - **Off:** white, thin `#D8E1EE` border, grey text.
 - **On:** a single button turns solid blue with white text, filled to the edge.
 - **Switches (pick one of several):** one style everywhere. A white box with a thin `#D8E1EE` border. The picked part is solid blue with white text, radius 8px, and 3px of white around it. The rest is grey text or icons, with no lines between them. The theme switch is the example. It also applies to the lengths in "Add a task" and priority in to-dos.
-- In the priority switch, the picked part takes the priority's colour instead of blue. In Timeline/Circle it is orange. The To-do button on Today is a switch of one part: white box, orange inside while the panel is open (F046).
+- In the priority switch, the picked part takes the priority's colour instead of blue. In Timeline/Circle it is orange. The To-do button on Today is a switch of one part: white box, blue inside while the panel is open (F046).
 - **Size:** 36px high on web, 40px on phone.
 - **Tools:** undo, redo, zoom, Push mode and "…" share one bordered box, split by thin lines. They are always visible on web. The phone has a shorter set, see section 7.
 - **"…" menu:** holds rare or risky actions, such as Reset day.
