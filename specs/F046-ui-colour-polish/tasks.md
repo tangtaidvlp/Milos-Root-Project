@@ -44,4 +44,4 @@
 - [x] T040 FE `styles/tokens.css`: to-do tints 30% lighter (FR-001)
 - [x] T041 FE `styles/base.css`, `Switch`, `LengthPicker`: lighter orange switches (FR-011)
 - [x] T042 FE `styles/tokens.css`: brighter to-do tints, high the strongest (FR-001)
-- [x] T043 FE `todo/pages/TodoPage`: half the screen wide from 1200px (FR-031)
+- [x] T043 FE `todo/pages/TodoPage`: half the page panel wide from 1200px (FR-031)

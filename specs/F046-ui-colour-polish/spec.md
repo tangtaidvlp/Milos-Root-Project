@@ -142,7 +142,7 @@ Tasks are easy to tell apart by colour again, on the Timeline and the Circle.
 - **FR-028**: On web, the sign-in page MUST show the name under the logo in the logo's orange ("Mil") and the primary blue ("os"). On phones the brand bar MUST be the same blue in both themes, the logo MUST have a border, and the form MUST be vertically centred under the bar.
 - **FR-029**: The current page MUST be pale blue with a dark blue icon and name, in the sidebar on web and the tab bar on phones. "Write" on Lessons MUST be black with white text.
 - **FR-030**: The menu MUST read Today, To-do List, Daily Routine, Lessons, Analytics, Personal Settings, in that order. The routine page's title MUST be "Daily Routine", the sign-in greeting "Good to see you!" and the Lessons subtitle "Note your lessons".
-- **FR-031**: From 1200px wide, the To-do List page's filter, add field and lists MUST be at most half the screen wide, at the left. Below that they use the full width.
+- **FR-031**: From 1200px wide, the To-do List page's filter, add field and lists MUST be half the page panel wide (at least 480px), at the left. Below that they use the full width.
 
 ## Success Criteria *(mandatory)*
 
