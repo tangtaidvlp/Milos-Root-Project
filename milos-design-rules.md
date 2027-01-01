@@ -136,6 +136,7 @@ The usage bar uses accents from the task palette. Never add a colour from outsid
 - **Switches (pick one of several):** one style everywhere. A white box with a thin `#D8E1EE` border. The picked part is solid blue with white text, radius 8px, and 3px of white around it. The rest is grey text or icons, with no lines between them. The theme switch is the example. It also applies to the lengths in "Add a task" and priority in to-dos.
 - In the priority switch, the picked part takes the priority's colour instead of blue. In Timeline/Circle it is orange, and so is the icon that isn't picked (F046). The To-do button on Today is a switch of one part: white box, blue inside while the panel is open (F046).
 - **Size:** 36px high on web, 40px on phone.
+- **On/off switches:** 34×20px, blue when on, the same one everywhere (F046).
 - **Tools:** undo, redo, zoom, Push mode and "…" share one bordered box, split by thin lines. They are always visible on web. The phone has a shorter set, see section 7.
 - **"…" menu:** holds rare or risky actions, such as Reset day.
 
@@ -223,7 +224,7 @@ The app fills the whole screen, with no margin and no blue frame. On real phones
 - Messenger-style chat: face, name, "Active now", grouped bubbles, typing dots, heart.
 - Buddy's messages are pale orange on the left. The user's are blue on the right.
 - Short, casual messages. The thumbs-up becomes a send button when the user types.
-- On web, Buddy is a side panel that can be hidden. On phone, it is a floating card.
+- On web, Buddy is a side panel that can be hidden. While hidden, its face sits at the top right, mirrored to look at the label "Need my help?" on its left (F046). On phone, it is a floating card.
 
 ## 12. Panels and forms
 
@@ -290,7 +291,7 @@ No notes field.
 - Lengths: `15m`, `1h`, `1h 30m`. No space between the number and its unit, and never "15 min" or "1 h".
 - Clock times: 24-hour, `16:05`.
 - Days under a chart: `Thu 03/12`, also for empty days (F046).
-- Date title on Today: weekday, then day/month/year, `Friday, 01/01/27` (F046). The narrowest phones shorten the weekday.
+- Date title on Today: weekday, then day/month/year, `Friday, 01/01/27` (F046). The narrowest phones shorten the weekday. Lessons show `01/01/27`.
 - When a task is, on the Timeline and the Circle: `12:30-14:00 (1h30m)`, here without a space in the length (F046). A one-line card on a phone shows only the length.
 
 ## 14. Check before showing a screen

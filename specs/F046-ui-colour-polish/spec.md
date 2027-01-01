@@ -119,7 +119,7 @@ Tasks are easy to tell apart by colour again, on the Timeline and the Circle.
 - **FR-005**: The To-do page MUST explain its purpose under the title, without naming an action the device lacks.
 - **FR-006**: Done MUST be a bold heading with a fold arrow beside it and the number of done to-dos under it ("1 task", "3 tasks"), without a card. Unfolded, its rows are read-only: no click, edit, menu or reopening.
 - **FR-007**: Category buttons in Personal Setting MUST be solid with bold white text.
-- **FR-008**: Profile MUST use even section spacing, plain zoom buttons and a right-aligned Sign out.
+- **FR-008**: Profile MUST use even section spacing (36px), small 34×20px on/off switches (the same in every form), plain zoom buttons and a right-aligned Sign out.
 - **FR-009**: Text contrast MUST stay at 4.5:1 or more in both themes.
 - **FR-010**: In the lesson dialog, Enter MUST save on web (Shift+Enter adds a line) and MUST add a line on phones.
 - **FR-011**: The picked view in the Timeline/Circle switch MUST use the secondary colour (orange).
@@ -132,10 +132,10 @@ Tasks are easy to tell apart by colour again, on the Timeline and the Circle.
 - **FR-024**: The 7-day charts on Analytics MUST show seven days, each with a label like `Thu 03/12`, also when a day is empty. The 30-day charts MUST show one column per day, with a date under every seventh, not weekday totals.
 - **FR-023**: The Timeline/Circle switch MUST be in the board's tools row, beside the tools box, not in the page header. On phones it stays at the left of that row. It shows icons only; the names are tips and screen reader names.
 - **FR-022**: The date title on Today MUST read weekday, then day/month/year: `Friday, 01/01/27`.
-- **FR-021**: Lessons MUST be listed oldest first, with black dates (light in dark theme) and orange dots. The hint MUST always be the last line, slightly transparent. Saving a new lesson MUST NOT highlight it.
+- **FR-021**: Lessons MUST be listed oldest first, with black `01/01/27` dates (light in dark theme) and orange dots. The hint MUST always be the last line, slightly transparent. Saving a new lesson MUST NOT highlight it.
 - **FR-020**: Task colours MUST be the backend palette: green, teal, blue, purple, pink, orange, slate. The frontend's solid fills and repeated accents MUST follow it.
 - **FR-019**: In the to-do panel on Today, the add field MUST sit under the title, above the to-dos. Its add field and to-dos MUST be the same components as on the To-do list page: a tick finishes, the title opens the edit dialog, "…" holds the same menu. One just finished MUST offer "Undo". The panel's border MUST be the primary blue, like its button.
-- **FR-018**: Buddy's face MUST match "Buddy in the chat" in the Milos theme sketches (day and night) everywhere it shows.
+- **FR-018**: Buddy's face MUST match "Buddy in the chat" in the Milos theme sketches (day and night) everywhere it shows. On web, while Buddy's panel is closed, the face in the page header MUST be mirrored, with the label "Need my help?" on its left; both open Buddy.
 - **FR-017**: Tasks on the Timeline and the Circle MUST show their time as `12:30-14:00 (1h30m)`.
 - **FR-016**: Finished tasks on the Timeline MUST look clearly fainter than coming ones, with their text still at 4.5:1 or more.
 
