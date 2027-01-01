@@ -19,21 +19,21 @@ Values are for the light theme unless marked dark.
 | Role | Colour | Rule |
 |---|---|---|
 | Primary | Blue `#2A5FB8` | What you can press, what is selected |
-| Secondary | Orange `#D2420C` | The current time, Buddy, the picked board view (Timeline, Circle) and the links under the sign-in forms. Small spots only |
+| Secondary | Orange `#D2420C` | The current time, Buddy, switches (in a pale or lighter shade, F046) and the links under the sign-in forms. Small spots only |
 | Background | `#EBF2FC` | A faded version of the primary, never grey or cream |
 
 ### App colours
 
 | Name | Value | Used for |
 |---|---|---|
-| Blue | `#2A5FB8` | Selected buttons, the current page in the sidebar (white text and icon, F046), the user's messages |
-| Dark blue | `#1B4186` | Text on pale blue |
-| Pale blue | `#DFEAFB` | Soft fills, such as Save while it can't be used |
-| Light blue | `#D0E1FC` | To-dos without a priority |
-| Orange | `#D2420C` | Time indicator, picked board view |
+| Blue | `#2A5FB8` | Selected buttons, the user's messages |
+| Dark blue | `#1B4186` | Text on pale blue, the current page's name and icon |
+| Pale blue | `#DFEAFB` | The current page in the sidebar and tab bar (F046); soft fills, such as Save while it can't be used |
+| Light blue | `#E6F0FF` | To-dos without a priority |
+| Orange | `#D2420C` | Time indicator |
 | Hot orange | `#F94E10` | Heart |
 | Bright orange | `#FF8B48` | Logo |
-| Pale orange | `#FFE4D3` | Buddy's messages |
+| Pale orange | `#FFE4D3` | Buddy's messages, the picked part of a switch (F046) |
 | Page | `#EBF2FC` | Page background |
 | Panel | `#FFFFFF` | Sidebar, middle panel, Buddy panel, cards |
 | Quiet fill | `#F1F5FB` | Free time in the usage bar |
@@ -82,7 +82,7 @@ The usage bar uses accents from the task palette. Never add a colour from outsid
 
 - White text on solid blue, on the time indicator and in the usage bar.
 - Colour must explain itself. If people have to ask "why is this green?", make it neutral.
-- Don't use a colour for a second meaning. Red never decorates, and orange never marks a selected button.
+- Don't use a colour for a second meaning. Red never decorates, and orange marks what is picked only in switches (F046).
 - Aim for a text contrast of at least 4.5:1. Known exception: white hours on the green (3.2:1) and orange (3.0:1) parts of the usage bar.
 
 ## 3. Type
@@ -133,11 +133,11 @@ The usage bar uses accents from the task palette. Never add a colour from outsid
 
 - **Off:** white, thin `#D8E1EE` border, grey text.
 - **On:** a single button turns solid blue with white text, filled to the edge.
-- **Switches (pick one of several):** one style everywhere. A white box with a thin `#D8E1EE` border. The picked part is solid blue with white text, radius 8px, and 3px of white around it. The rest is grey text or icons, with no lines between them. The theme switch is the example. It also applies to the lengths in "Add a task" and priority in to-dos.
-- In the priority switch, the picked part takes the priority's colour instead of blue. In Timeline/Circle it is orange, and so is the icon that isn't picked (F046). The To-do button on Today is a switch of one part: white box, blue inside while the panel is open (F046).
+- **Switches (pick one of several):** one style everywhere. A white box with a thin `#D8E1EE` border. The picked part is pale orange `#FFE4D3` with deep orange `#B83809` text (dark `#47301F`, `#F5954E`, F046), radius 8px, and 3px of white around it. The rest is grey text or icons, with no lines between them. It also applies to the lengths in "Add a task" and priority in to-dos.
+- In the priority switch, the picked part takes the priority's colour with white text. In Timeline/Circle the icon that isn't picked is orange too (F046). The To-do button on Today is a switch of one part: white box, pale orange inside while the panel is open (F046).
 - **Size:** 36px high on web, 40px on phone.
 - **Write on Lessons:** black with white text in both themes (F046).
-- **On/off switches:** 34×20px, blue when on, the same one everywhere (F046).
+- **On/off switches:** 34×20px, lighter orange `#D46622` when on, the same one everywhere (F046).
 - **Tools:** undo, redo, zoom, Push mode and "…" share one bordered box, split by thin lines. They are always visible on web. The phone has a shorter set, see section 7.
 - **"…" menu:** holds rare or risky actions, such as Reset day.
 
@@ -176,7 +176,7 @@ The app fills the whole screen, with no margin and no blue frame. On real phones
 - Today, To-do List, Buddy, Lessons, More.
 - Buddy sits in the centre as a 40px face with no visible label. Keep the name "Buddy" for screen readers.
 - The space above and below the tabs is equal.
-- The current tab is solid blue with a white icon and name, like the sidebar's current page (F046).
+- The current tab is pale blue with a dark blue icon and name, like the sidebar's current page (F046).
 
 **Floating cards ("…" menu and Buddy)**
 - 16px from the edges, radius 30px, with a dark layer over the page (about 32% black).
@@ -213,9 +213,9 @@ The app fills the whole screen, with no margin and no blue frame. On real phones
 
 ## 10. To-do panel
 
-- White panel with a thin border in the primary blue (F046), radius 12px and 16px padding.
+- Very pale orange panel (`#FFF5EE`, dark `#211F26`) without a border, and a white add field (F046), radius 12px and 16px padding.
 - A small "Manage" button, grey text without a border, on the title's row opens the To-do list page (F046).
-- Each to-do is a rounded block, 8px apart, radius 12px: light blue `#D0E1FC`, or with a flag by priority: high pink `#FFD0DB`, medium orange `#FFD3A8`, low blue `#C2DDFF` (F046; dark theme keeps its dark tints). Names are black (the normal light text in dark theme, F046). There is no tick circle: "Mark as done" is in the "…" menu (F046). High priority comes first, finished ones last, without a background.
+- Each to-do is a rounded block, 8px apart, radius 12px: light blue `#E6F0FF`, or with a flag by priority: high pink `#FFD0DB`, medium orange `#FFE9CC`, low blue `#D9EAFF` (F046; high is the strongest tint; dark theme keeps its dark tints). Names are black (the normal light text in dark theme, F046). There is no tick circle: "Mark as done" is in the "…" menu (F046). High priority comes first, finished ones last, without a background.
 - The add field and the to-dos look and work as on the To-do list page: title, flag, "…" menu (F046). No "3 left" counter.
 - A to-do just finished stays, grey and crossed out, with "Undo".
 - "Add a to-do" field sits under the title, above the list (F046).
@@ -263,7 +263,7 @@ No notes field.
 - Names always show in full. Never cut one off with "…".
 
 **Colour**
-- Solid blue is for what is picked and for the main button, never orange. Quick picks that aren't picked have grey text.
+- Solid blue is for the picked time and the main button. The quick picks are a switch, so pale orange when picked (F046). Quick picks that aren't picked have grey text.
 - Orange is not used for times in a form.
 
 **Times**
@@ -274,7 +274,7 @@ No notes field.
 **Length**
 - The lengths are a switch (section 5). The tap area stays the full 40px.
 - Quick picks: 15m, 30m, 45m, 1h. Then a separate **Custom** button on the same line, white with the same thin border.
-- Custom takes minutes and then shows the result, such as "1h 30m", in solid blue. Ends updates while typing.
+- Custom takes minutes and then shows the result, such as "1h 30m", in pale orange like the quick picks (F046). Ends updates while typing.
 - Any length outside the quick picks shows on Custom, so something is always selected.
 
 **When something is wrong**
