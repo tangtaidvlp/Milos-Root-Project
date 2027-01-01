@@ -123,6 +123,7 @@ Tasks are easy to tell apart by colour again, on the Timeline and the Circle.
 - **FR-009**: Text contrast MUST stay at 4.5:1 or more in both themes.
 - **FR-010**: In the lesson dialog, Enter MUST save on web (Shift+Enter adds a line) and MUST add a line on phones.
 - **FR-011**: The picked view in the Timeline/Circle switch MUST use the secondary colour (orange).
+- **FR-012**: In the task and to-do dialogs, categories that aren't picked MUST have a white background (the panel colour in dark theme), with border and text in the category's colour.
 
 ## Success Criteria *(mandatory)*
 
@@ -136,6 +137,6 @@ Tasks are easy to tell apart by colour again, on the Timeline and the Circle.
 
 - "Before the restyle" means before E003 (F031, 2026-12-31): left bar, and the current task in its own colour.
 - White on the raw category colours fails FR-009 (orange 3.0:1, grey 2.1:1), so solid fills use the app's deeper shade of the same colour; blue and purple are unchanged.
-- The category choice in the task and to-do dialogs keeps pale buttons with a solid picked one; all solid would hide the choice.
+- The category choice in the task and to-do dialogs shows outlined buttons with a solid picked one; all solid would hide the choice.
 - The date header and the tools row stay fixed while the Circle scrolls, as on the Timeline.
 - Frontend only; the backend palette doesn't change. No security impact; no new requests.

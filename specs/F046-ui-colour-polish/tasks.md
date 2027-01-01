@@ -12,3 +12,4 @@
 - [x] T008 Lint, unit, build, full e2e, screenshots in both themes at 1600 and 390 px, review
 - [x] T009 [US7] FE `lessons/components/LessonForm`: Enter saves on web, with the e2e in `lessons.spec.ts`
 - [x] T010 FE `styles/{tokens,base}.css`: picked board view in the secondary colour (FR-011)
+- [x] T011 FE `task-category/components/CategoryPills`: outlined when not picked (FR-012)

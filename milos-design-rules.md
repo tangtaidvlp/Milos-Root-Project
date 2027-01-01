@@ -62,23 +62,22 @@ Tasks take these colours in order (round robin). After purple, start again at gr
 | 8 | purple | `#7C5CD6` | `#F0ECFB` | `#9D84EA` | `#2C2D45` |
 
 - A task is filled with 22% of its `accent`, has a 5px bar of the accent on the left, and shows its name in a deep shade of it (F046).
-- `bg` fills category buttons in forms.
 
 ### Categories
 
 The usage bar uses accents from the task palette. Never add a colour from outside it, apart from the deeper picked shades below.
 
-| Category | Usage bar | Button, not picked | Button, picked |
-|---|---|---|---|
-| Health & Fitness | `#10A36B` | `#E3F5EE` | `#0C7D53` |
-| Meals & Nutrition | `#E07B39` | `#FDF0E5` | `#B3561B` |
-| Work & Study | `#1A6FD4` | `#E8F1FC` | `#1A6FD4` |
-| Rest & Leisure | `#7C5CD6` | `#F0ECFB` | `#7C5CD6` |
-| Life Caring | `#6F7E94` | `#EEF1F5` | `#5F6D83` |
-| No category | `#AAB3BF` | `#F6F7F9` | `#566074` |
+| Category | Usage bar | Button: border and text, or fill when picked |
+|---|---|---|
+| Health & Fitness | `#10A36B` | `#0C7D53` |
+| Meals & Nutrition | `#E07B39` | `#B3561B` |
+| Work & Study | `#1A6FD4` | `#1A6FD4` |
+| Rest & Leisure | `#7C5CD6` | `#7C5CD6` |
+| Life Caring | `#6F7E94` | `#5F6D83` |
+| No category | `#AAB3BF` | `#566074` |
 
 - Every category keeps its own colour everywhere, also in forms. Never turn them all the same colour.
-- Picked buttons use a deeper shade so white text is easy to read. Buttons that aren't picked have ink text.
+- Picked buttons use a deeper shade so white text is easy to read. Buttons that aren't picked are white, with a 1px border and text in that same shade (F046). In dark theme they are the panel colour, with a light shade.
 - On Personal setting every category button uses the picked shade with bold white text (F046).
 
 ### Colour rules
@@ -135,8 +134,8 @@ The usage bar uses accents from the task palette. Never add a colour from outsid
 
 - **Off:** white, thin `#D8E1EE` border, grey text.
 - **On:** a single button turns solid blue with white text, filled to the edge.
-- **Switches (pick one of several):** one style everywhere. A white box with a thin `#D8E1EE` border. The picked part is solid blue with white text, radius 8px, and 3px of white around it. The rest is grey text or icons, with no lines between them. The theme switch is the example. It also applies to Timeline/Circle, the lengths in "Add a task" and priority in to-dos.
-- In the priority switch, the picked part takes the priority's colour instead of blue.
+- **Switches (pick one of several):** one style everywhere. A white box with a thin `#D8E1EE` border. The picked part is solid blue with white text, radius 8px, and 3px of white around it. The rest is grey text or icons, with no lines between them. The theme switch is the example. It also applies to the lengths in "Add a task" and priority in to-dos.
+- In the priority switch, the picked part takes the priority's colour instead of blue. In Timeline/Circle it is orange.
 - **Size:** 36px high on web, 40px on phone.
 - **Tools:** undo, redo, zoom, Push mode and "…" share one bordered box, split by thin lines. They are always visible on web. The phone has a shorter set, see section 7.
 - **"…" menu:** holds rare or risky actions, such as Reset day.
@@ -248,7 +247,7 @@ No notes field.
 | Starts, Ends | 14px | 400 | Mid grey |
 | What the user entered (name, times) | 15px | 600 | Ink |
 | Quick picks | 14px | 400, picked 600 | Grey, picked white |
-| Categories | 14px | 400, picked 600 | Ink, picked white |
+| Categories | 14px | 400, picked 600 | Their own colour, picked white |
 | Main button | 14px on web, 15px on phone | 600 | White |
 
 **Fields**
