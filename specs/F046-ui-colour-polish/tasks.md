@@ -23,3 +23,5 @@
 - [x] T019 FE `todo/components/TodoPanel`: add field first, click opens, done in the menu (FR-019)
 - [x] T020 BE `application.yml` `task-palette`, `TaskColorService`; FE `styles/tokens.css`: new palette (FR-020)
 - [x] T021 FE `lessons/pages/LessonsPage`: order, hint, black dates, no highlight (FR-021)
+- [x] T022 FE `daily/components/DateNav`: day/month/year title (FR-022)
+- [x] T023 FE `daily` and `default-routine` pages, `CompareBoards`, `BoardToolbar`: view switch in the tools row (FR-023)

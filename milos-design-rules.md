@@ -148,10 +148,10 @@ Three white panels on the page background: sidebar, middle, Buddy.
 - Theme switch at the bottom, always visible, icons only.
 
 **Middle panel, top to bottom**
-1. Date with previous and next arrows. Timeline/Circle at the top right.
+1. Date with previous and next arrows.
 2. Usage bar with category names below it.
 3. A dividing line.
-4. To-do button at the left, tools box at the right. No line under this row.
+4. To-do button and Timeline/Circle at the left, tools box at the right (F046). No line under this row.
 5. To-do panel (when open) beside the timeline.
 
 **Don't add:** an Add task button, a visible scroll bar, or a Now/Next footer.
@@ -289,6 +289,7 @@ No notes field.
 
 - Lengths: `15m`, `1h`, `1h 30m`. No space between the number and its unit, and never "15 min" or "1 h".
 - Clock times: 24-hour, `16:05`.
+- Date title on Today: weekday, then day/month/year, `Friday, 01/01/27` (F046). The narrowest phones shorten the weekday.
 - When a task is, on the Timeline and the Circle: `12:30-14:00 (1h30m)`, here without a space in the length (F046). A one-line card on a phone shows only the length.
 
 ## 14. Check before showing a screen
