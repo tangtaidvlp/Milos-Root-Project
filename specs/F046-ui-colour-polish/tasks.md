@@ -28,3 +28,4 @@
 - [x] T024 BE `TodoDonePage.total`; FE `todo/components/DoneTodos`: Done as a heading with the total (FR-006)
 - [x] T025 FE `todo`: done to-dos are read-only, count in tasks (FR-006)
 - [x] T026 FE `analytics/utils/analyticsStory`: seven labelled days (FR-024)
+- [x] T027 FE `todo/components/{TodoList,DoneRow}`: one list for the page and Today's panel (FR-019)
