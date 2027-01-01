@@ -18,21 +18,21 @@ Values are for the light theme unless marked dark.
 
 | Role | Colour | Rule |
 |---|---|---|
-| Primary | Blue `#2A5FB8` | What you can press, what is selected, what is happening now |
-| Secondary | Orange `#D2420C` | The current time, Buddy and the links under the sign-in forms. Small spots only |
+| Primary | Blue `#2A5FB8` | What you can press, what is selected |
+| Secondary | Orange `#D2420C` | The current time, Buddy, the picked board view (Timeline, Circle) and the links under the sign-in forms. Small spots only |
 | Background | `#EBF2FC` | A faded version of the primary, never grey or cream |
 
 ### App colours
 
 | Name | Value | Used for |
 |---|---|---|
-| Blue | `#2A5FB8` | Current task, selected buttons, the user's messages |
+| Blue | `#2A5FB8` | Selected buttons, the current page in the sidebar (white text and icon, F046), the user's messages |
 | Dark blue | `#1B4186` | Text on pale blue |
-| Pale blue | `#DFEAFB` | Current page in the sidebar |
-| Lightest blue | `#F3F8FF` | To-dos without a priority |
-| Orange | `#D2420C` | Time indicator |
+| Pale blue | `#DFEAFB` | Soft fills, such as Save while it can't be used |
+| Light blue | `#D0E1FC` | To-dos without a priority |
+| Orange | `#D2420C` | Time indicator, picked board view |
 | Hot orange | `#F94E10` | Heart |
-| Bright orange | `#FF8B48` | Buddy's face, logo |
+| Bright orange | `#FF8B48` | Logo |
 | Pale orange | `#FFE4D3` | Buddy's messages |
 | Page | `#EBF2FC` | Page background |
 | Panel | `#FFFFFF` | Sidebar, middle panel, Buddy panel, cards |
@@ -42,43 +42,41 @@ Values are for the light theme unless marked dark.
 | Ink | `#1C2740` | Main text |
 | Grey | `#566074` | Secondary text, icons, finished tasks |
 | Mid grey | `#7C8798` | Disabled icons, hints in empty fields, labels inside a field (Starts, Ends) |
-| Light grey | `#B3BECD` | Empty task circles, 1.2px line |
 | Red | `#A32A1C` | "Reset day" only |
 | Green | `#2FA66A` | "Buddy is active" dot only |
 
 ### Task palette
 
-Tasks take these colours in order (round robin). After purple, start again at green.
+Tasks take these colours in order (round robin). After slate, start again at green.
 
 | # | id | Light accent | Light bg | Dark accent | Dark bg |
 |---|---|---|---|---|---|
-| 1 | green | `#10A36B` | `#E3F5EE` | `#34C98E` | `#1B3836` |
-| 2 | orange | `#E07B39` | `#FDF0E5` | `#F0954F` | `#392F2C` |
-| 3 | blue | `#1A6FD4` | `#E8F1FC` | `#5B9DF0` | `#213145` |
-| 4 | grey | `#AAB3BF` | `#F6F7F9` | `#9AA4B1` | `#2B323B` |
-| 5 | slate | `#6F7E94` | `#EEF1F5` | `#8E9CB2` | `#29303C` |
-| 6 | peach | `#EEB692` | `#FEF7F1` | `#E8B08A` | `#383435` |
-| 7 | pink | `#D94A6A` | `#FCEAEE` | `#EE6F8C` | `#392935` |
-| 8 | purple | `#7C5CD6` | `#F0ECFB` | `#9D84EA` | `#2C2D45` |
+| 1 | green | `#0D9465` | `#E7F6F0` | `#36D399` | `#183635` |
+| 2 | teal | `#0D8A9C` | `#E6F5F7` | `#38C6D9` | `#193440` |
+| 3 | blue | `#1D6FE2` | `#E9F1FD` | `#60A5FA` | `#1F3046` |
+| 4 | purple | `#7652D8` | `#F1EEFC` | `#A48BF5` | `#292C45` |
+| 5 | pink | `#D6456B` | `#FCECEF` | `#F47294` | `#362936` |
+| 6 | orange | `#D46622` | `#FDF0E7` | `#F5954E` | `#362E2C` |
+| 7 | slate | `#5D6B82` | `#EFF2F6` | `#94A3B8` | `#27303C` |
 
-- `bg` fills the task.
-- `accent` colours the tick circle when the task is done. No vertical bar on the left.
+- A task is filled with 15% of its `accent` (22% in dark theme), has a 3.75px bar of the accent on the left, and has black text (the normal light text in dark theme) (F046).
 
 ### Categories
 
 The usage bar uses accents from the task palette. Never add a colour from outside it, apart from the deeper picked shades below.
 
-| Category | Usage bar | Button, not picked | Button, picked |
-|---|---|---|---|
-| Health & Fitness | `#10A36B` | `#E3F5EE` | `#0C7D53` |
-| Meals & Nutrition | `#E07B39` | `#FDF0E5` | `#B3561B` |
-| Work & Study | `#1A6FD4` | `#E8F1FC` | `#1A6FD4` |
-| Rest & Leisure | `#7C5CD6` | `#F0ECFB` | `#7C5CD6` |
-| Life Caring | `#6F7E94` | `#EEF1F5` | `#5F6D83` |
-| No category | `#AAB3BF` | `#F6F7F9` | `#566074` |
+| Category | Usage bar | Button: border and text, or fill when picked |
+|---|---|---|
+| Health & Fitness | `#0D9465` | `#0C855B` |
+| Meals & Nutrition | `#D46622` | `#B8591E` |
+| Work & Study | `#1D6FE2` | `#1D6FE2` |
+| Rest & Leisure | `#7652D8` | `#7652D8` |
+| Life Caring | `#5D6B82` | `#5D6B82` |
+| No category | `#AAB3BF` | `#566074` |
 
 - Every category keeps its own colour everywhere, also in forms. Never turn them all the same colour.
-- Picked buttons use a deeper shade so white text is easy to read. Buttons that aren't picked have ink text.
+- Picked buttons use a deeper shade so white text is easy to read. Buttons that aren't picked are white, with a 1px border and text in that same shade (F046). In dark theme they are the panel colour, with a light shade.
+- On Personal setting every category button uses the picked shade with bold white text (F046).
 
 ### Colour rules
 
@@ -105,7 +103,7 @@ The usage bar uses accents from the task palette. Never add a colour from outsid
 | Task time | 13px | 500 |
 | Tab names (phone) | 12px | 500, current tab 700 |
 | Category names | 12px | 400 |
-| Hours in the usage bar | 11px | 600 |
+| Hours in the usage bar | 10px | 600 |
 
 ## 4. Shape and spacing
 
@@ -114,11 +112,12 @@ The usage bar uses accents from the task palette. Never add a colour from outsid
 | Main panels, web | radius 24px |
 | Main panels, phone | no radius, edge to edge |
 | Floating cards on phone ("…" menu, Buddy) | radius 30px, 16px from the edges |
-| To-do panel | radius 18px |
+| To-do panel | radius 12px |
 | Tasks | radius 14px |
 | Buttons and switches | radius 11px |
+| Pages and account in the sidebar | radius 10px (F046) |
 | Form fields, quick picks and form buttons | radius 12px |
-| Category buttons | radius 12px, never fully rounded |
+| Category buttons | fully rounded in forms, radius 12px on Personal setting (F046) |
 | Dialogs on web | radius 24px, 24px padding, 460px wide |
 | Gap between panels | 12px on web, none on phone |
 | Side padding | 28px in the middle panel on web, 16px on phone |
@@ -134,9 +133,10 @@ The usage bar uses accents from the task palette. Never add a colour from outsid
 
 - **Off:** white, thin `#D8E1EE` border, grey text.
 - **On:** a single button turns solid blue with white text, filled to the edge.
-- **Switches (pick one of several):** one style everywhere. A white box with a thin `#D8E1EE` border. The picked part is solid blue with white text, radius 8px, and 3px of white around it. The rest is grey text or icons, with no lines between them. The theme switch is the example. It also applies to Timeline/Circle, the lengths in "Add a task" and priority in to-dos.
-- In the priority switch, the picked part takes the priority's colour instead of blue.
+- **Switches (pick one of several):** one style everywhere. A white box with a thin `#D8E1EE` border. The picked part is solid blue with white text, radius 8px, and 3px of white around it. The rest is grey text or icons, with no lines between them. The theme switch is the example. It also applies to the lengths in "Add a task" and priority in to-dos.
+- In the priority switch, the picked part takes the priority's colour instead of blue. In Timeline/Circle it is orange, and so is the icon that isn't picked (F046). The To-do button on Today is a switch of one part: white box, blue inside while the panel is open (F046).
 - **Size:** 36px high on web, 40px on phone.
+- **On/off switches:** 34×20px, blue when on, the same one everywhere (F046).
 - **Tools:** undo, redo, zoom, Push mode and "…" share one bordered box, split by thin lines. They are always visible on web. The phone has a shorter set, see section 7.
 - **"…" menu:** holds rare or risky actions, such as Reset day.
 
@@ -146,13 +146,14 @@ Three white panels on the page background: sidebar, middle, Buddy.
 
 **Sidebar**
 - 228px wide. Collapses to 72px, icons only.
+- "Beta version" in small grey text under the app name; hidden while the sidebar is folded (F046).
 - Theme switch at the bottom, always visible, icons only.
 
 **Middle panel, top to bottom**
-1. Date with previous and next arrows. Timeline/Circle at the top right.
+1. Date with previous and next arrows.
 2. Usage bar with category names below it.
 3. A dividing line.
-4. To-do list button at the left, tools box at the right. No line under this row.
+4. To-do button at the left; Timeline/Circle (icons only) and the tools box side by side at the right (F046). No line under this row.
 5. To-do panel (when open) beside the timeline.
 
 **Don't add:** an Add task button, a visible scroll bar, or a Now/Next footer.
@@ -171,7 +172,7 @@ The app fills the whole screen, with no margin and no blue frame. On real phones
 7. Tab bar.
 
 **Tab bar**
-- Today, To-do, Buddy, Lessons, More.
+- Today, To-do list, Buddy, Lessons, More.
 - Buddy sits in the centre as a 40px face with no visible label. Keep the name "Buddy" for screen readers.
 - The space above and below the tabs is equal.
 
@@ -193,13 +194,13 @@ The app fills the whole screen, with no margin and no blue frame. On real phones
 
 ## 8. Timeline and tasks
 
-- One hour is 72px high on web and 64px on phone.
-- Tasks cover the hour lines. The lines start a little further left, so they stay visible.
+- One hour is 144px high on web and 128px on phone at 100% zoom. Zoom goes from 50% to 150% (F046).
+- Tasks cover the hour lines, but not the time indicator. The lines start a little further left, so they stay visible.
 - Tasks show a name and a time. No icons.
-- **Coming up:** palette `bg`, empty circle at the right.
-- **Now:** solid blue `#2A5FB8` with white text and the time left. Always this blue, whatever its turn in the palette.
-- **Done:** keeps its palette colour, with grey text and a tick in the accent colour.
-- **Time indicator:** orange label with white text, and an orange line.
+- **Coming up:** tint, bar and black text, a white rounded square (22px, radius 6px, no border) at the right.
+- **Now:** solid in its own colour, in the picked shade of section 2, with white text and the time left (F046).
+- **Done:** a much paler tint (6%, 9% in dark theme) and a faded bar, with grey text and a white tick in a green rounded square.
+- **Time indicator:** orange label with white text, and an orange line over the tasks.
 
 ## 9. Usage bar
 
@@ -210,19 +211,21 @@ The app fills the whole screen, with no margin and no blue frame. On real phones
 
 ## 10. To-do panel
 
-- White panel with a thin `#D8E1EE` border, radius 18px and 16px padding.
-- Each to-do is a rounded block, 8px apart, radius 12px: lightest blue, or pale pink `#FCEAEE` with a flag for high priority. High priority comes first, finished ones last, without a background.
-- No circles and no "3 left" counter.
-- Click a to-do to finish it. Finished to-dos are grey and crossed out.
-- "Add a to-do" field sits under the list.
+- White panel with a thin border in the primary blue (F046), radius 12px and 16px padding.
+- A small "Manage" button, grey text without a border, on the title's row opens the To-do list page (F046).
+- Each to-do is a rounded block, 8px apart, radius 12px: light blue `#D0E1FC`, or with a flag by priority: high pink `#FFD0DB`, medium orange `#FFD3A8`, low blue `#C2DDFF` (F046; dark theme keeps its dark tints). Names are black (the normal light text in dark theme, F046). There is no tick circle: "Mark as done" is in the "…" menu (F046). High priority comes first, finished ones last, without a background.
+- The add field and the to-dos look and work as on the To-do list page: title, flag, "…" menu (F046). No "3 left" counter.
+- A to-do just finished stays, grey and crossed out, with "Undo".
+- "Add a to-do" field sits under the title, above the list (F046).
 
 ## 11. Buddy
 
 - Buddy should feel like a friend in a chat app, not an AI tool.
+- Buddy's face is an orange ball (`#FF9A14` to `#FF5408`) with a blue glow (`#376EC5`) from the bottom left, looking right; at night the eyes are closed (F046). The same face everywhere: chat, messages, tab bar.
 - Messenger-style chat: face, name, "Active now", grouped bubbles, typing dots, heart.
 - Buddy's messages are pale orange on the left. The user's are blue on the right.
 - Short, casual messages. The thumbs-up becomes a send button when the user types.
-- On web, Buddy is a side panel that can be hidden. On phone, it is a floating card.
+- On web, Buddy is a side panel that can be hidden. While hidden, its face sits at the top right, mirrored to look at the label "Need me?" on its left, in orange (`#B83809`, a deeper shade of the secondary colour so it reads), both in one pale orange box (F046). On phone, it is a floating card.
 
 ## 12. Panels and forms
 
@@ -231,7 +234,7 @@ The app fills the whole screen, with no margin and no blue frame. On real phones
 **Layout, top to bottom**
 1. Small title at the left, X at the right.
 2. Name, then Starts and Ends side by side, then quick picks. These three rows are one group, 8px apart.
-3. Category, as equal buttons in a grid: 3 per row on web, 2 on phone.
+3. Category, as round pills as wide as their name, 8px apart, wrapping to the next row (F046).
 4. Colour, as one row of dots with a + for the user's own colour.
 5. "Can overlap other tasks" switch.
 6. Save task. On web, Cancel sits next to it. On phone, Save fills the width and the X closes.
@@ -247,19 +250,24 @@ No notes field.
 | Starts, Ends | 14px | 400 | Mid grey |
 | What the user entered (name, times) | 15px | 600 | Ink |
 | Quick picks | 14px | 400, picked 600 | Grey, picked white |
-| Categories | 14px | 400, picked 600 | Ink, picked white |
+| Categories | 14px | 500, also when picked | Their own colour, picked white |
 | Main button | 14px on web, 15px on phone | 600 | White |
 
 **Fields**
-- **Every input field in the app** is white with a thin 1px `#D8E1EE` border and a light grey hint (`#7C8798`). This includes "Add a to-do" and Buddy's message field, which keep their own rounding.
+- **Every input field in the app** is white with a thin 1px `#D8E1EE` border and a light grey hint (`#7C8798`) in the same size and weight as the typed text (F046). This includes "Add a to-do" and Buddy's message field, which keep their own rounding.
 - The border stays the same while typing: a blue cursor shows the active field.
 - Quick picks are a switch, not a field (section 5). Their text is centred and grey, so they don't look like something to type in.
-- Name and time fields are 48px high. Quick picks and categories are 40px.
+- Name and time fields are 48px high. Quick picks are 40px. Categories are 32px, 36px on phones.
 - Names always show in full. Never cut one off with "…".
 
 **Colour**
 - Solid blue is for what is picked and for the main button, never orange. Quick picks that aren't picked have grey text.
 - Orange is not used for times in a form.
+
+**Times**
+- On a computer, Starts and Ends open a small floating panel with an hour and a minute column, without scroll bars (F046). The picked hour and minute are solid blue. Picking a minute closes it.
+- On a phone or tablet they open the system's own time picker.
+- Ends offers no time before Starts.
 
 **Length**
 - The lengths are a switch (section 5). The tap area stays the full 40px.
@@ -273,7 +281,7 @@ No notes field.
 **With the phone keyboard open**
 - The card moves up and sits 16px above the keyboard. The X and Save always stay visible; the middle scrolls.
 - The card ends cleanly between two groups. Never cut a label in half or leave one without its content.
-- Times and lengths open a number keyboard. After Starts, move on to Ends.
+- Lengths open a number keyboard. Starts and Ends need no keyboard.
 - The first tap outside closes only the keyboard, so nothing typed is lost.
 - iPhones zoom in on fields with text under 16px. Prevent that zoom when building.
 
@@ -283,6 +291,9 @@ No notes field.
 
 - Lengths: `15m`, `1h`, `1h 30m`. No space between the number and its unit, and never "15 min" or "1 h".
 - Clock times: 24-hour, `16:05`.
+- Days under a chart: `Thu 03/12`, also for empty days (F046).
+- Date title on Today: weekday, then day/month/year, `Friday, 01/01/27` (F046). The narrowest phones shorten the weekday. Lessons show `01/01/27`.
+- When a task is, on the Timeline and the Circle: `12:30-14:00 (1h30m)`, here without a space in the length (F046). A one-line card on a phone shows only the length.
 
 ## 14. Check before showing a screen
 
