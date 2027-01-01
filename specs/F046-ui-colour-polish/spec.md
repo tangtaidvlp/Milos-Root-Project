@@ -127,6 +127,7 @@ Tasks are easy to tell apart by colour again, on the Timeline and the Circle.
 - **FR-013**: Start and end times MUST be picked, not typed, in the task and schedule dialogs: in a floating 24-hour picker on computers, in the system's time picker on touch devices. Ends MUST offer 24:00 and no time at or before Starts.
 - **FR-014**: At 100% zoom an hour MUST be twice as high as before (web 144px, phone 128px), and zoom MUST stop at 150%; a higher saved zoom shows as 150%.
 - **FR-015**: The menu entry MUST read "To-do list" and the button on Today "To-do"; the to-do panel on Today MUST have a "Manage" button on its title row that opens the To-do list page.
+- **FR-024**: The 7-day charts on Analytics MUST show seven days, each with a label like `Thu 03/12`, also when a day is empty.
 - **FR-023**: The Timeline/Circle switch MUST be in the board's tools row, beside the tools box, not in the page header. On phones it stays at the left of that row.
 - **FR-022**: The date title on Today MUST read weekday, then day/month/year: `Friday, 01/01/27`.
 - **FR-021**: Lessons MUST be listed oldest first, with black dates (light in dark theme) and orange dots. The hint MUST always be the last line, slightly transparent. Saving a new lesson MUST NOT highlight it.
