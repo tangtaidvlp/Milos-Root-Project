@@ -124,6 +124,7 @@ Tasks are easy to tell apart by colour again, on the Timeline and the Circle.
 - **FR-010**: In the lesson dialog, Enter MUST save on web (Shift+Enter adds a line) and MUST add a line on phones.
 - **FR-011**: The picked view in the Timeline/Circle switch MUST use the secondary colour (orange).
 - **FR-012**: In the task and to-do dialogs, categories that aren't picked MUST have a white background (the panel colour in dark theme), with border and text in the category's colour.
+- **FR-013**: Start and end times MUST be picked from an hour and a minute list (24-hour), not typed, in the task and schedule dialogs. Ends MUST offer 24:00 and no time at or before Starts.
 
 ## Success Criteria *(mandatory)*
 

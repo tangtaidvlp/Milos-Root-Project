@@ -261,6 +261,10 @@ No notes field.
 - Solid blue is for what is picked and for the main button, never orange. Quick picks that aren't picked have grey text.
 - Orange is not used for times in a form.
 
+**Times**
+- Starts and Ends open an hour and a minute column under the row, one field at a time (F046). The picked hour and minute are solid blue.
+- Ends offers no time before Starts.
+
 **Length**
 - The lengths are a switch (section 5). The tap area stays the full 40px.
 - Quick picks: 15m, 30m, 45m, 1h. Then a separate **Custom** button on the same line, white with the same thin border.
@@ -273,7 +277,7 @@ No notes field.
 **With the phone keyboard open**
 - The card moves up and sits 16px above the keyboard. The X and Save always stay visible; the middle scrolls.
 - The card ends cleanly between two groups. Never cut a label in half or leave one without its content.
-- Times and lengths open a number keyboard. After Starts, move on to Ends.
+- Lengths open a number keyboard. Starts and Ends need no keyboard.
 - The first tap outside closes only the keyboard, so nothing typed is lost.
 - iPhones zoom in on fields with text under 16px. Prevent that zoom when building.
 
