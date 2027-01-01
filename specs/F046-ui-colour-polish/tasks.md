@@ -18,3 +18,4 @@
 - [x] T014 FE `components/layout/navEntries`, `daily/pages/DailyRoutinePage`, `todo/components/TodoPanel`: to-do labels and Manage (FR-015)
 - [x] T015 FE `board/components/TaskBlock.module.css`: fainter finished tasks (FR-016)
 - [x] T016 FE `board/components/{TimeField,TimePopupField}`, `components/ModalDialog`: floating picker with `@floating-ui/react-dom`, system picker on touch (FR-013)
+- [x] T017 FE `board/utils/taskCard`, `radial-view/components/TaskLabels`: task time format (FR-017)
