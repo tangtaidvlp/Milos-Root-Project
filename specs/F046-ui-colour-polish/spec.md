@@ -129,7 +129,7 @@ Tasks are easy to tell apart by colour again, on the Timeline and the Circle.
 - **FR-015**: The menu entry MUST read "To-do list" and the button on Today "To-do"; the to-do panel on Today MUST have a "Manage" button on its title row that opens the To-do list page.
 - **FR-025**: A hint in an input field MUST have the same font size and weight as the typed text; only its colour differs.
 - **FR-026**: The middle of the Circle MUST show only the time left of the current task ("22m left"), not when it ends.
-- **FR-024**: The 7-day charts on Analytics MUST show seven days, each with a label like `Thu 03/12`, also when a day is empty.
+- **FR-024**: The 7-day charts on Analytics MUST show seven days, each with a label like `Thu 03/12`, also when a day is empty. The 30-day charts MUST show one column per day, with a date under every seventh, not weekday totals.
 - **FR-023**: The Timeline/Circle switch MUST be in the board's tools row, beside the tools box, not in the page header. On phones it stays at the left of that row. It shows icons only; the names are tips and screen reader names.
 - **FR-022**: The date title on Today MUST read weekday, then day/month/year: `Friday, 01/01/27`.
 - **FR-021**: Lessons MUST be listed oldest first, with black dates (light in dark theme) and orange dots. The hint MUST always be the last line, slightly transparent. Saving a new lesson MUST NOT highlight it.
