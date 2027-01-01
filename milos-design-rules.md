@@ -42,7 +42,6 @@ Values are for the light theme unless marked dark.
 | Ink | `#1C2740` | Main text |
 | Grey | `#566074` | Secondary text, icons, finished tasks |
 | Mid grey | `#7C8798` | Disabled icons, hints in empty fields, labels inside a field (Starts, Ends) |
-| Light grey | `#B3BECD` | Empty task tick boxes, 1.2px line |
 | Red | `#A32A1C` | "Reset day" only |
 | Green | `#2FA66A` | "Buddy is active" dot only |
 
@@ -196,7 +195,7 @@ The app fills the whole screen, with no margin and no blue frame. On real phones
 - One hour is 144px high on web and 128px on phone at 100% zoom. Zoom goes from 50% to 150% (F046).
 - Tasks cover the hour lines, but not the time indicator. The lines start a little further left, so they stay visible.
 - Tasks show a name and a time. No icons.
-- **Coming up:** tint, bar and black text, an empty rounded square (22px, radius 6px) at the right.
+- **Coming up:** tint, bar and black text, a white rounded square (22px, radius 6px, no border) at the right.
 - **Now:** solid in its own colour, in the picked shade of section 2, with white text and the time left (F046).
 - **Done:** a much paler tint (6%, 9% in dark theme) and a faded bar, with grey text and a white tick in a green rounded square.
 - **Time indicator:** orange label with white text, and an orange line over the tasks.
