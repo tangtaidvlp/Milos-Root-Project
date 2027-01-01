@@ -126,7 +126,7 @@ Tasks are easy to tell apart by colour again, on the Timeline and the Circle.
 - **FR-012**: In the task and to-do dialogs, categories that aren't picked MUST have a white background (the panel colour in dark theme), with border and text in the category's colour.
 - **FR-013**: Start and end times MUST be picked, not typed, in the task and schedule dialogs: in a floating 24-hour picker on computers, in the system's time picker on touch devices. Ends MUST offer 24:00 and no time at or before Starts.
 - **FR-014**: At 100% zoom an hour MUST be twice as high as before (web 144px, phone 128px), and zoom MUST stop at 150%; a higher saved zoom shows as 150%.
-- **FR-015**: The menu entry MUST read "To-do list" and the button on Today "To-do"; the to-do panel on Today MUST have a "Manage" button on its title row that opens the To-do list page.
+- **FR-015**: The menu entry MUST read "To-do List" and the button on Today "To-do"; the to-do panel on Today MUST have a "Manage" button on its title row that opens the To-do list page.
 - **FR-016**: Finished tasks on the Timeline MUST look clearly fainter than coming ones, with their text still at 4.5:1 or more.
 - **FR-017**: Tasks on the Timeline and the Circle MUST show their time as `12:30-14:00 (1h30m)`.
 - **FR-018**: Buddy's face MUST match "Buddy in the chat" in the Milos theme sketches (day and night) everywhere it shows. On web, while Buddy's panel is closed, the face in the page header MUST be mirrored, with the label "Need me?" on its left, in one pale orange box; both open Buddy.
@@ -141,6 +141,7 @@ Tasks are easy to tell apart by colour again, on the Timeline and the Circle.
 - **FR-027**: The open sidebar MUST say "Beta version" under the app name.
 - **FR-028**: On web, the sign-in page MUST show the name under the logo in the logo's orange ("Mil") and the primary blue ("os"). On phones the brand bar MUST be the same blue in both themes, the logo MUST have a border, and the form MUST be vertically centred under the bar.
 - **FR-029**: On phones the current tab MUST be solid blue with a white icon and name, like the sidebar on web. "Write" on Lessons MUST be black with white text.
+- **FR-030**: The menu MUST read Today, To-do List, Daily Routine, Lessons, Analytics, Personal Settings, in that order. The routine page's title MUST be "Daily Routine", the sign-in greeting "Good to see you!" and the Lessons subtitle "Note your lessons".
 
 ## Success Criteria *(mandatory)*
 
