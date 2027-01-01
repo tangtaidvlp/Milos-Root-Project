@@ -43,3 +43,4 @@
 - [x] T039 FE `todo/components/TodoPanel`, `styles/tokens.css`: very pale orange panel without a border (FR-019)
 - [x] T040 FE `styles/tokens.css`: to-do tints 30% lighter (FR-001)
 - [x] T041 FE `styles/base.css`, `Switch`, `LengthPicker`: lighter orange switches (FR-011)
+- [x] T042 FE `styles/tokens.css`: brighter to-do tints, high the strongest (FR-001)
