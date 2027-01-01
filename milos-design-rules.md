@@ -117,7 +117,7 @@ The usage bar uses accents from the task palette. Never add a colour from outsid
 | Tasks | radius 14px |
 | Buttons and switches | radius 11px |
 | Form fields, quick picks and form buttons | radius 12px |
-| Category buttons | radius 12px, never fully rounded |
+| Category buttons | fully rounded in forms, radius 12px on Personal setting (F046) |
 | Dialogs on web | radius 24px, 24px padding, 460px wide |
 | Gap between panels | 12px on web, none on phone |
 | Side padding | 28px in the middle panel on web, 16px on phone |
@@ -231,7 +231,7 @@ The app fills the whole screen, with no margin and no blue frame. On real phones
 **Layout, top to bottom**
 1. Small title at the left, X at the right.
 2. Name, then Starts and Ends side by side, then quick picks. These three rows are one group, 8px apart.
-3. Category, as equal buttons in a grid: 3 per row on web, 2 on phone.
+3. Category, as round pills as wide as their name, 8px apart, wrapping to the next row (F046).
 4. Colour, as one row of dots with a + for the user's own colour.
 5. "Can overlap other tasks" switch.
 6. Save task. On web, Cancel sits next to it. On phone, Save fills the width and the X closes.
@@ -247,14 +247,14 @@ No notes field.
 | Starts, Ends | 14px | 400 | Mid grey |
 | What the user entered (name, times) | 15px | 600 | Ink |
 | Quick picks | 14px | 400, picked 600 | Grey, picked white |
-| Categories | 14px | 400, picked 600 | Their own colour, picked white |
+| Categories | 14px | 500, also when picked | Their own colour, picked white |
 | Main button | 14px on web, 15px on phone | 600 | White |
 
 **Fields**
 - **Every input field in the app** is white with a thin 1px `#D8E1EE` border and a light grey hint (`#7C8798`). This includes "Add a to-do" and Buddy's message field, which keep their own rounding.
 - The border stays the same while typing: a blue cursor shows the active field.
 - Quick picks are a switch, not a field (section 5). Their text is centred and grey, so they don't look like something to type in.
-- Name and time fields are 48px high. Quick picks and categories are 40px.
+- Name and time fields are 48px high. Quick picks are 40px. Categories are 32px, 36px on phones.
 - Names always show in full. Never cut one off with "…".
 
 **Colour**
