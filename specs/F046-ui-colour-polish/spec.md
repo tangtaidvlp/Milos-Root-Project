@@ -126,6 +126,7 @@ Tasks are easy to tell apart by colour again, on the Timeline and the Circle.
 - **FR-012**: In the task and to-do dialogs, categories that aren't picked MUST have a white background (the panel colour in dark theme), with border and text in the category's colour.
 - **FR-013**: Start and end times MUST be picked from an hour and a minute list (24-hour), not typed, in the task and schedule dialogs. Ends MUST offer 24:00 and no time at or before Starts.
 - **FR-014**: At 100% zoom an hour MUST be twice as high as before (web 144px, phone 128px), and zoom MUST stop at 150%; a higher saved zoom shows as 150%.
+- **FR-015**: The menu entry MUST read "To-do list" and the button on Today "To-do"; the to-do panel on Today MUST have a "Manage" button on its title row that opens the To-do list page.
 
 ## Success Criteria *(mandatory)*
 

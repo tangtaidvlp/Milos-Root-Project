@@ -152,7 +152,7 @@ Three white panels on the page background: sidebar, middle, Buddy.
 1. Date with previous and next arrows. Timeline/Circle at the top right.
 2. Usage bar with category names below it.
 3. A dividing line.
-4. To-do list button at the left, tools box at the right. No line under this row.
+4. To-do button at the left, tools box at the right. No line under this row.
 5. To-do panel (when open) beside the timeline.
 
 **Don't add:** an Add task button, a visible scroll bar, or a Now/Next footer.
@@ -171,7 +171,7 @@ The app fills the whole screen, with no margin and no blue frame. On real phones
 7. Tab bar.
 
 **Tab bar**
-- Today, To-do, Buddy, Lessons, More.
+- Today, To-do list, Buddy, Lessons, More.
 - Buddy sits in the centre as a 40px face with no visible label. Keep the name "Buddy" for screen readers.
 - The space above and below the tabs is equal.
 
@@ -211,6 +211,7 @@ The app fills the whole screen, with no margin and no blue frame. On real phones
 ## 10. To-do panel
 
 - White panel with a thin `#D8E1EE` border, radius 18px and 16px padding.
+- A small "Manage" button on the title's row opens the To-do list page (F046).
 - Each to-do is a rounded block, 8px apart, radius 12px: lightest blue, or pale pink `#FCEAEE` with a flag for high priority. High priority comes first, finished ones last, without a background.
 - No circles and no "3 left" counter.
 - Click a to-do to finish it. Finished to-dos are grey and crossed out.
