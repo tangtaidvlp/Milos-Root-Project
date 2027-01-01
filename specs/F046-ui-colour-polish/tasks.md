@@ -22,3 +22,4 @@
 - [x] T018 FE `components/icons/brand`, `styles/tokens.css`: new Buddy face (FR-018)
 - [x] T019 FE `todo/components/TodoPanel`: add field first, click opens, done in the menu (FR-019)
 - [x] T020 BE `application.yml` `task-palette`, `TaskColorService`; FE `styles/tokens.css`: new palette (FR-020)
+- [x] T021 FE `lessons/pages/LessonsPage`: order, hint, black dates, no highlight (FR-021)
