@@ -139,6 +139,7 @@ Tasks are easy to tell apart by colour again, on the Timeline and the Circle.
 - **FR-025**: A hint in an input field MUST have the same font size and weight as the typed text; only its colour differs.
 - **FR-026**: The middle of the Circle MUST show only the time left of the current task ("22m left"), not when it ends. Without a clock (Default routine, other days) it MUST show "10 daily tasks".
 - **FR-027**: The open sidebar MUST say "Beta version" under the app name.
+- **FR-028**: On web, the sign-in page MUST show the name under the logo in the logo's orange ("Mil") and the primary blue ("os"). On phones the brand bar MUST be the same blue in both themes, the logo MUST have a border, and the form MUST be vertically centred under the bar.
 
 ## Success Criteria *(mandatory)*
 
