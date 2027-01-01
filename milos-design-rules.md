@@ -61,7 +61,7 @@ Tasks take these colours in order (round robin). After purple, start again at gr
 | 7 | pink | `#D94A6A` | `#FCEAEE` | `#EE6F8C` | `#392935` |
 | 8 | purple | `#7C5CD6` | `#F0ECFB` | `#9D84EA` | `#2C2D45` |
 
-- A task is filled with 22% of its `accent`, has a 5px bar of the accent on the left, and has ink text (F046).
+- A task is filled with 15% of its `accent` (22% in dark theme), has a 5px bar of the accent on the left, and has ink text (F046).
 
 ### Categories
 
@@ -198,7 +198,7 @@ The app fills the whole screen, with no margin and no blue frame. On real phones
 - Tasks show a name and a time. No icons.
 - **Coming up:** tint, bar and coloured name, empty circle at the right.
 - **Now:** solid in its own colour, in the picked shade of section 2, with white text and the time left (F046).
-- **Done:** a much paler tint (9%) and a faded bar, with grey text and a green tick.
+- **Done:** a much paler tint (6%, 9% in dark theme) and a faded bar, with grey text and a green tick.
 - **Time indicator:** orange label with white text, and an orange line over the tasks.
 
 ## 9. Usage bar
